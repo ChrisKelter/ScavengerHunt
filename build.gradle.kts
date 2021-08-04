@@ -12,9 +12,9 @@ plugins {
 
 val packageStatics by tasks.registering(Copy::class) {
     dependsOn(":frontend:buildProd")
-    delete("backend/src/main/resources/static")
+    delete("backend/src/main/resources/frontend")
     from("frontend/dist/")
-    into("backend/src/main/resources/static")
+    into("backend/src/main/resources/")
 }
 
 val moveToBuildDir by tasks.registering(Copy::class){

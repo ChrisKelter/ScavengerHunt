@@ -36,4 +36,4 @@ out/
 .vscode/
 
 # compiled frontend
-/src/main/resources/static/frontend/
+/src/main/resources/frontend/
