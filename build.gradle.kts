@@ -18,11 +18,19 @@ val packageStatics by tasks.registering(Copy::class) {
 }
 
 val moveToBuildDir by tasks.registering(Copy::class){
-    from("backend/build/libs/backend-0.0.1-SNAPSHOT.jar")
+    val inputJar = "backend/build/libs/backend-0.0.1-SNAPSHOT.jar"
+    val outputJar = "app.jar"
+
+    inputs.files(inputJar)
+    outputs.file("$buildDir/$outputJar")
+
+    from(inputJar)
     into("$buildDir/")
-    val jarName = "libapp.jar"
-    rename { jarName }
-    println("full stack built and packed into $buildDir/$jarName")
+    rename { outputJar }
+
+    doLast {
+        println("full stack built and packed into $buildDir/$outputJar")
+    }
 }
 
 val buildFullStack = task("buildFullStack") {
