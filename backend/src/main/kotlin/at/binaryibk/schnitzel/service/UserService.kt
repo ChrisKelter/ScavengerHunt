@@ -1,0 +1,29 @@
+package at.binaryibk.schnitzel.service
+
+import at.binaryibk.schnitzel.controller.InvalidInputException
+import at.binaryibk.schnitzel.model.User
+import at.binaryibk.schnitzel.model.UserRole
+import at.binaryibk.schnitzel.repository.UserRepository
+import org.springframework.data.repository.findByIdOrNull
+import org.springframework.security.core.userdetails.UsernameNotFoundException
+import org.springframework.security.crypto.password.PasswordEncoder
+import org.springframework.stereotype.Service
+
+@Service
+class UserService(private val repo: UserRepository, private val passwordEncoder: PasswordEncoder) {
+    fun create(username: String, password: String, roles: MutableSet<UserRole> = mutableSetOf(UserRole.USER)) {
+        if(password.length < 6) throw InvalidInputException("password too short")
+        if(username.isEmpty()) throw InvalidInputException("username required")
+        if(repo.existsById(username)) throw InvalidInputException("user already exists")
+
+        val encodedPassword = passwordEncoder.encode(password)
+
+        val user = User(username, encodedPassword, roles)
+
+        repo.save(user)
+    }
+
+    fun exists(username: String) = repo.existsById(username)
+    fun find(username: String) = repo.findByIdOrNull(username)
+    fun require(username: String) = find(username)?:throw UsernameNotFoundException(username)
+}

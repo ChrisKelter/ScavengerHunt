@@ -14,7 +14,8 @@ class SwaggerConfig : WebMvcConfigurer {
     @Bean
     fun api(): Docket = Docket(DocumentationType.SWAGGER_2)
         .select()
-        .apis(RequestHandlerSelectors.basePackage("at.binaryibk.schnitzel.controlle"))
+//        .apis(RequestHandlerSelectors.basePackage("at.binaryibk.schnitzel.controller"))
+        .apis(RequestHandlerSelectors.any())
         .paths(PathSelectors.any())
         .build()
 }
