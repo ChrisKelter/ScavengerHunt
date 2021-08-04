@@ -10,28 +10,26 @@ plugins {
     id("com.github.ben-manes.versions") version "0.39.0"
 }
 
+val packageStatics by tasks.registering(Copy::class) {
+    dependsOn(":frontend:buildProd")
+    delete("backend/src/main/resources/static")
+    from("frontend/dist/")
+    into("backend/src/main/resources/static")
+}
 
-//
-//task<Copy>("packageStatics") {
-//    dependsOn(":frontend:buildProd")
-//    delete("backend/src/main/resources/static")
-//    from("frontend/www/")
-//    into("backend/src/main/resources/static")
-//}
-//
-//task<Copy>("moveToBuildDir") {
-//    from("backend/build/libs/backend-0.0.1-SNAPSHOT.jar")
-//    into("$buildDir/")
-//    val jarName = "libapp.jar"
-//    rename { jarName }
-//    println("full stack built and packed into $buildDir/$jarName")
-//}
-//
-//val buildFullStack = task("buildFullStack") {
-//    group = "build"
-//    dependsOn("packageStatics")
-//    dependsOn(":backend:bootJar").mustRunAfter("packageStatics")
-//    dependsOn("moveToBuildDir").mustRunAfter(":backend:bootJar")
-//}
+val moveToBuildDir by tasks.registering(Copy::class){
+    from("backend/build/libs/backend-0.0.1-SNAPSHOT.jar")
+    into("$buildDir/")
+    val jarName = "libapp.jar"
+    rename { jarName }
+    println("full stack built and packed into $buildDir/$jarName")
+}
 
-//apply(from = "deployment.gradle")
+val buildFullStack = task("buildFullStack") {
+    group = "build"
+    dependsOn(packageStatics)
+    dependsOn(":backend:bootJar").mustRunAfter(packageStatics)
+    dependsOn(moveToBuildDir).mustRunAfter(":backend:bootJar")
+}
+
+// apply(from = "deployment.gradle")
