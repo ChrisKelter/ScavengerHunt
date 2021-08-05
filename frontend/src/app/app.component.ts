@@ -6,22 +6,8 @@ import {HttpClient} from "@angular/common/http";
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })
-export class AppComponent implements OnInit{
+export class AppComponent{
   title = 'frontend';
-  greet: string = "loaing...";
-  constructor(private http:HttpClient) {
-  }
-  ngOnInit(){
-    this.http.get("/api/hello", {responseType: "text"})
-      .subscribe(
-      value => {
-        console.info("hello success: ", value)
-        this.greet = value
-      },
-      error => {
-        console.info("hello failed: ", JSON.stringify(error))
-        this.greet = error?.error ?? JSON.stringify(error)
-      }
-    )
+  constructor() {
   }
 }

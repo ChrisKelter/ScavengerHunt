@@ -16,11 +16,12 @@ class AuthController(private val userService: UserService, private val authentic
         userService.create(request.username, request.password)
 
     @PostMapping("refresh")
-    fun refresh(@RequestParam refreshToken: String): AuthResponse =
-        authenticationService.refresh(refreshToken)
+    fun refresh(@RequestBody refreshRequest: RefreshRequest): AuthResponse =
+        authenticationService.refresh(refreshRequest.refreshToken)
 
 }
 
+data class RefreshRequest(val refreshToken: String)
 data class RegisterRequest(val username: String, val password: String)
 
 open class InvalidInputException(message: String = "Invalid Input") :

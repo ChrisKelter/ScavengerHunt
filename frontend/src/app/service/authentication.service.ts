@@ -1,0 +1,113 @@
+import {Injectable} from '@angular/core';
+import {HttpClient, HttpErrorResponse, HttpRequest, HttpStatusCode} from "@angular/common/http";
+import {catchError, map} from "rxjs/operators";
+import {Observable, of, throwError} from "rxjs";
+import {AuthService} from "ngx-auth";
+import {UserRole} from "../model/UserRole";
+
+const accessTokenKey = "accessToken";
+const refreshTokenKey = "refreshToken";
+const jwtBodyKey = "jwtBody"
+const subKey = "sub"
+
+@Injectable({
+  providedIn: 'root'
+})
+export class AuthenticationService implements AuthService {
+
+  constructor(private http: HttpClient) {
+  }
+
+  isAuthorized(): Observable<boolean> {
+    return of(!!sessionStorage.getItem(refreshTokenKey));
+  }
+
+  getAccessToken(): Observable<string> {
+    return of(sessionStorage.getItem(accessTokenKey) ?? '');
+  }
+
+  refreshToken(): Observable<any> {
+    const refreshToken = sessionStorage.getItem('refreshToken');
+    return this.http
+      .post<AuthResponse>('/auth/refresh', {refreshToken})
+      .pipe(
+        map(success => {
+          AuthenticationService.storeTokens(success);
+          return success;
+        }),
+        catchError(
+          (err) => {
+            this.logout();
+            return throwError(err);
+          }
+        ));
+  }
+
+  refreshShouldHappen(response: HttpErrorResponse, request?: HttpRequest<any>): boolean {
+    return response.status === HttpStatusCode.Unauthorized;
+  }
+
+  verifyRefreshToken(request: HttpRequest<any>): boolean {
+    return request.url.includes('/auth/')
+  }
+
+  public login(username: string, password: string): Observable<AuthResponse> {
+    return this.http
+      .post<AuthResponse>('/auth/login', {username, password})
+      .pipe(
+        map(success => {
+          AuthenticationService.storeTokens(success);
+          return success;
+        })
+      );
+  }
+
+  public logout() {
+    sessionStorage.removeItem(accessTokenKey);
+    sessionStorage.removeItem(refreshTokenKey);
+    sessionStorage.removeItem(jwtBodyKey);
+  }
+
+  public hasRoles(roles: UserRole[]): Observable<boolean> {
+    return this.getAccessToken().pipe(map(accessToken => {
+        if (!accessToken) return false
+        const jwt = AuthenticationService.parseJwt(accessToken)
+        return roles.some(role => jwt.roles.includes(role))
+      }
+    ))
+  }
+
+  public getName():Observable<string>{
+    return this.getAccessToken().pipe(map(accessToken => {
+        if (!accessToken) return ""
+        const jwt = AuthenticationService.parseJwt(accessToken)
+        return jwt.sub
+      }
+    ))
+  }
+
+  private static storeTokens(response: AuthResponse): void {
+    sessionStorage.setItem(accessTokenKey, response.accessToken);
+    sessionStorage.setItem(refreshTokenKey, response.refreshToken);
+  }
+
+  private static parseJwt(jwt: string): JwtBody {
+    return JSON.parse(atob(jwt.split('.')[1]))
+  }
+}
+
+class AuthResponse {
+  constructor(
+    readonly accessToken: string,
+    readonly refreshToken: string) {
+  }
+}
+
+class JwtBody {
+  constructor(
+    readonly exp: number = 0,
+    readonly iat: number = 0,
+    readonly roles: UserRole[] = [],
+    readonly sub: string = "") {
+  }
+}
