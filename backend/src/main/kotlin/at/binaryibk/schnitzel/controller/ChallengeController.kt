@@ -1,0 +1,13 @@
+package at.binaryibk.schnitzel.controller
+
+import at.binaryibk.schnitzel.service.ChallengeService
+import org.springframework.web.bind.annotation.*
+
+@RestController("api/challenge")
+class ChallengeController(private val challengeService: ChallengeService) {
+    @GetMapping
+    fun status() = challengeService.status()
+
+    @PostMapping
+    fun handIn(@RequestParam qr:String) = challengeService.handIn(qr)
+}

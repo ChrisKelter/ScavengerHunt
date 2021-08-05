@@ -5,7 +5,7 @@ import at.binaryibk.schnitzel.service.PlaceService
 import org.springframework.web.bind.annotation.*
 
 @RestController
-@RequestMapping("api/place")
+@RequestMapping("api/admin/place")
 class PlaceController(val placeService: PlaceService) {
     @GetMapping
     fun load() = placeService.findAll()

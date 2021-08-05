@@ -12,7 +12,7 @@ import org.springframework.security.crypto.password.PasswordEncoder
 import org.springframework.stereotype.Service
 
 @Service
-class UserService(private val repo: UserRepository, private val passwordEncoder: PasswordEncoder) : UserDetailsService {
+class UserService(private val repository: UserRepository, private val passwordEncoder: PasswordEncoder) : UserDetailsService {
     fun create(username: String, password: String, roles: MutableSet<UserRole> = mutableSetOf(UserRole.USER)): User {
         if (password.length < 6) throw InvalidInputException("password too short")
         if (username.isEmpty()) throw InvalidInputException("username required")
@@ -22,11 +22,11 @@ class UserService(private val repo: UserRepository, private val passwordEncoder:
 
         val user = User(username, encodedPassword, roles)
 
-        return repo.save(user)
+        return repository.save(user)
     }
 
-    fun exists(username: String) = repo.existsById(username)
-    fun find(username: String?) = repo.findByIdOrNull(username)
+    fun exists(username: String) = repository.existsById(username)
+    fun find(username: String?) = repository.findByIdOrNull(username)
     fun require(username: String) = find(username) ?: throw UsernameNotFoundException(username)
     override fun loadUserByUsername(username: String?): UserDetails = username?.let {
         return require(username).toUserDetails()
