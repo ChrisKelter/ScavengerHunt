@@ -9,9 +9,9 @@ import org.springframework.web.util.HtmlUtils
 import java.time.LocalDateTime
 
 @RestController
-@RequestMapping("api")
+@RequestMapping("api/hello")
 class HelloController(val authService: AuthService) {
-    @GetMapping("hello")
+    @GetMapping
     fun hello(@RequestParam(required = false) name: String?): String {
         val displayName = HtmlUtils.htmlEscape(name ?: authService.current().username).trim()
         return "Hello $displayName, the time is ${LocalDateTime.now()}"

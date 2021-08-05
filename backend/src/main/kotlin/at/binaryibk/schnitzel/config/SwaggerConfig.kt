@@ -9,7 +9,7 @@ import springfox.documentation.spi.DocumentationType
 import springfox.documentation.spring.web.plugins.Docket
 
 @Configuration
-class SwaggerConfig : WebMvcConfigurer {
+class SwaggerConfig {
 
     @Bean
     fun api(): Docket = Docket(DocumentationType.SWAGGER_2)

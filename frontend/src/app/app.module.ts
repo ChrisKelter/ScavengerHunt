@@ -12,6 +12,7 @@ import {AUTH_SERVICE, AuthModule, PROTECTED_FALLBACK_PAGE_URI, PUBLIC_FALLBACK_P
 import { SecuredComponent } from './secured/secured.component';
 import { HelloComponent } from './secured/hello/hello.component';
 import { MenuComponent } from './secured/menu/menu.component';
+import { AdminComponent } from './secured/admin/admin.component';
 
 @NgModule({
   declarations: [
@@ -20,7 +21,8 @@ import { MenuComponent } from './secured/menu/menu.component';
     RegisterComponent,
     SecuredComponent,
     HelloComponent,
-    MenuComponent
+    MenuComponent,
+    AdminComponent
   ],
   imports: [
     AuthModule,
