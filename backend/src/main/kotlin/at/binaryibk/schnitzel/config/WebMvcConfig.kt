@@ -14,26 +14,20 @@ import org.springframework.web.servlet.view.InternalResourceViewResolver
 @Configuration
 @EnableWebMvc
 class WebMvcConfig : WebMvcConfigurer {
+    val cacheSeconds = 60 * 15
     override fun addResourceHandlers(registry: ResourceHandlerRegistry) {
-        val cacheSeconds = 60 * 15
-        registry
-            .addResourceHandler("/**/*", "/")
+        registry.addResourceHandler("/**/*", "/")
             .addResourceLocations("classpath:/frontend/")
             .setCachePeriod(cacheSeconds)
             .resourceChain(true)
             .addResolver(SpaResolver)
-
-        super.addResourceHandlers(registry)
     }
 
     object SpaResolver : PathResourceResolver() {
         override fun getResource(resourcePath: String, location: Resource): Resource {
-            println("trying to get resource: path:$resourcePath location: ${location.description}")
             val requestedResource = location.createRelative(resourcePath)
-            return when {
-                requestedResource.exists() && requestedResource.isReadable -> requestedResource
-                else -> ClassPathResource("/frontend/index.html")
-            }
+            return if (requestedResource.exists() && requestedResource.isReadable) requestedResource
+            else ClassPathResource("/frontend/index.html")
         }
     }
 
@@ -44,4 +38,3 @@ class WebMvcConfig : WebMvcConfigurer {
         super.configureViewResolvers(registry)
     }
 }
-

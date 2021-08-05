@@ -1,6 +1,6 @@
 logging:
   level:
-    root: debug
+    root: info
 
 spring:
   jpa:
@@ -12,5 +12,6 @@ spring:
     username: root
     password: dbpass
     driver-class-name: org.mariadb.jdbc.Driver
+
 
 

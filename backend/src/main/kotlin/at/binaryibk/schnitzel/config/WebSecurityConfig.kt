@@ -1,63 +1,56 @@
 package at.binaryibk.schnitzel.config
 
-import at.binaryibk.schnitzel.filter.JWTRequestFilter
+import at.binaryibk.schnitzel.filter.AuthenticationFilter
+import at.binaryibk.schnitzel.filter.AuthorizationFilter
 import at.binaryibk.schnitzel.model.UserRole
-import org.springframework.beans.factory.annotation.Autowired
+import at.binaryibk.schnitzel.service.AuthService
+import at.binaryibk.schnitzel.service.UserService
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.security.authentication.AuthenticationManager
-import org.springframework.security.config.Customizer
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder
 import org.springframework.security.config.annotation.web.builders.HttpSecurity
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity
 import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter
 import org.springframework.security.config.http.SessionCreationPolicy
-import org.springframework.security.core.userdetails.User
-import org.springframework.security.core.userdetails.UserDetailsService
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder
 import org.springframework.security.crypto.password.PasswordEncoder
-import org.springframework.security.provisioning.InMemoryUserDetailsManager
-import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter
 import javax.servlet.http.HttpServletResponse
-import javax.sql.DataSource
 
 
 @Configuration
 @EnableWebSecurity
-class WebSecurityConfig(val dataSource: DataSource, val jwtFilter: JWTRequestFilter) : WebSecurityConfigurerAdapter() {
-    @Throws(Exception::class)
+class WebSecurityConfig(
+    private val userService: UserService,
+    private val authService: AuthService,
+) : WebSecurityConfigurerAdapter() {
     override fun configure(http: HttpSecurity) {
         http.run {
             csrf().disable()
 
             sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS)
-            addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter::class.java)
 
             authorizeRequests()
-                .antMatchers("/api/**").fullyAuthenticated()
+                .antMatchers("/api/**").hasAnyAuthority(UserRole.USER.name, UserRole.ADMIN.name)
                 .anyRequest().permitAll()
-
-            formLogin(Customizer.withDefaults())
-
+            addFilter(AuthenticationFilter(authService, authenticationManager()))
+            addFilter(AuthorizationFilter(authService, authenticationManager()))
             exceptionHandling().authenticationEntryPoint { _, response, authException ->
                 response.sendError(HttpServletResponse.SC_UNAUTHORIZED, authException.message)
             }
         }
     }
 
-    @Autowired
-    fun configureGlobal(auth: AuthenticationManagerBuilder) { //Configure roles and passwords via datasource
-        //Configure roles and passwords via datasource
-        auth.jdbcAuthentication().dataSource(dataSource)
-            .usersByUsernameQuery("select username, encoded_password, enabled from user where username=?")
-            .authoritiesByUsernameQuery("select user_username, roles from user_roles where user_username=?")
-            .passwordEncoder(passwordEncoder())
+    override fun configure(auth: AuthenticationManagerBuilder) {
+        auth.userDetailsService(userService)
     }
 
     @Bean
-    fun passwordEncoder(): PasswordEncoder = BCryptPasswordEncoder()
-
-    @Bean
     override fun authenticationManagerBean(): AuthenticationManager = super.authenticationManagerBean()
+}
 
+@Configuration
+class Encoder {
+    @Bean
+    fun passwordEncoder(): PasswordEncoder = BCryptPasswordEncoder()
 }

@@ -8,16 +8,17 @@ import io.jsonwebtoken.SignatureAlgorithm
 import io.jsonwebtoken.security.Keys
 import logger
 import org.springframework.beans.factory.annotation.Value
+import org.springframework.security.core.GrantedAuthority
 import org.springframework.stereotype.Component
+import org.springframework.stereotype.Service
 import java.util.*
-import kotlin.collections.ArrayList
 
 
 /**
  * JWTTokenUtil is responsible for performing JWT operations.
  */
-@Component
-class JWTTokenUtil(
+@Service
+class JwtService(
     /**
      * access token validity in minutes
      */
@@ -28,12 +29,9 @@ class JWTTokenUtil(
     private val jwtParser = Jwts.parserBuilder().setSigningKey(key).build()
 
     /**
-     * Generates and returns token for user
-     * @param username to add to token
-     * @param roles list of roles of user
-     * @return String
+     * Generates and returns token for user with given [username] and [roles].
      */
-    fun generateToken(username: String, roles: Set<UserRole>): String {
+    fun generateToken(username: String, roles: Collection<GrantedAuthority>): String {
         val claims = mutableMapOf("roles" to roles)
         val now = System.currentTimeMillis()
         return Jwts.builder()
@@ -46,8 +44,8 @@ class JWTTokenUtil(
     }
 
     /**
-     * Parses a token and returns a Parsed token if valid and not expired
-     * returns null if the token signature is invalid or token is otherwise malformed
+     * Parses a token and returns a Parsed token if valid and not expired.
+     * Returns null if the token signature is invalid or token is otherwise malformed.
      */
     fun parseToken(token: String): ParsedToken? {
         try {

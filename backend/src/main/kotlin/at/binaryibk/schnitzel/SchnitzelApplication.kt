@@ -9,5 +9,5 @@ import springfox.documentation.swagger2.annotations.EnableSwagger2
 class SchnitzelApplication
 
 fun main(args: Array<String>) {
-	runApplication<SchnitzelApplication>(*args)
+    runApplication<SchnitzelApplication>(*args)
 }

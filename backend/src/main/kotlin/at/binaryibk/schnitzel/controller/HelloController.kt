@@ -12,7 +12,7 @@ import java.time.LocalDateTime
 @RequestMapping("api")
 class HelloController(val authService: AuthService) {
     @GetMapping("hello")
-    fun hello(@RequestParam name: String?): String {
+    fun hello(@RequestParam(required = false) name: String?): String {
         val displayName = HtmlUtils.htmlEscape(name ?: authService.current().username).trim()
         return "Hello $displayName, the time is ${LocalDateTime.now()}"
     }
