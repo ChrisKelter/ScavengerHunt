@@ -5,18 +5,30 @@ import {ProtectedGuard} from "ngx-auth";
 import {AppComponent} from "./app.component";
 import {HelloComponent} from "./secured/hello/hello.component";
 import {SecuredComponent} from "./secured/secured.component";
+import {AdminComponent} from "./secured/admin/admin.component";
+import {AdminGuard} from "./guard/admin-guard.service";
+import {UserRole} from "./model/UserRole";
+import {PlaceComponent} from "./secured/admin/place/place.component";
+import {RegisterComponent} from "./public/register/register.component";
+import {ChallengeComponent} from "./secured/challenge/challenge.component";
 
 const routes: Routes = [
 
   {path: 'login', component: LoginComponent},
+  {path: 'register', component: RegisterComponent},
   {
     path: 'secured', component: SecuredComponent, canActivate: [ProtectedGuard], canActivateChild: [ProtectedGuard],
     children: [
       {path: 'hello', component: HelloComponent},
-      {path: '', redirectTo: 'hello', pathMatch: 'full'}
+      {path: 'challenge', component: ChallengeComponent},
+      {path: 'admin', component: AdminComponent, canActivate: [AdminGuard], canActivateChild:[AdminGuard], children: [
+          {path: 'places', component: PlaceComponent},
+          {path: '**', redirectTo: 'places'}
+        ]},
+      {path: '**', redirectTo: 'challenge'}
     ]
   },
-  {path: '', redirectTo: 'secured', pathMatch: 'full'}
+  {path: '**', redirectTo: 'secured'},
 ];
 
 @NgModule({

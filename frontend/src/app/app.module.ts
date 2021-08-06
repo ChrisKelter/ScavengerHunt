@@ -13,6 +13,13 @@ import { SecuredComponent } from './secured/secured.component';
 import { HelloComponent } from './secured/hello/hello.component';
 import { MenuComponent } from './secured/menu/menu.component';
 import { AdminComponent } from './secured/admin/admin.component';
+import { PlaceComponent } from './secured/admin/place/place.component';
+import {InputTextModule} from "primeng/inputtext";
+import {ButtonModule} from "primeng/button";
+import {CardModule} from "primeng/card";
+import { ChallengeComponent } from './secured/challenge/challenge.component';
+import {MenubarModule} from "primeng/menubar";
+import {ToolbarModule} from "primeng/toolbar";
 
 @NgModule({
   declarations: [
@@ -22,7 +29,9 @@ import { AdminComponent } from './secured/admin/admin.component';
     SecuredComponent,
     HelloComponent,
     MenuComponent,
-    AdminComponent
+    AdminComponent,
+    PlaceComponent,
+    ChallengeComponent
   ],
   imports: [
     AuthModule,
@@ -30,6 +39,11 @@ import { AdminComponent } from './secured/admin/admin.component';
     AppRoutingModule,
     HttpClientModule,
     FormsModule,
+    InputTextModule,
+    ButtonModule,
+    CardModule,
+    MenubarModule,
+    ToolbarModule
   ],
   providers: [
     {provide: PROTECTED_FALLBACK_PAGE_URI, useValue: '/secured'},

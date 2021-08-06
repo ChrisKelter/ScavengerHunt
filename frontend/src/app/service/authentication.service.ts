@@ -4,6 +4,7 @@ import {catchError, map} from "rxjs/operators";
 import {Observable, of, throwError} from "rxjs";
 import {AuthService} from "ngx-auth";
 import {UserRole} from "../model/UserRole";
+import {User} from "../model/User";
 
 const accessTokenKey = "accessToken";
 const refreshTokenKey = "refreshToken";
@@ -51,6 +52,11 @@ export class AuthenticationService implements AuthService {
     return request.url.includes('/auth/')
   }
 
+  register(username: string, password: string): Observable<User> {
+    return this.http
+      .post<User>('/auth/register', {username, password});
+  }
+
   public login(username: string, password: string): Observable<AuthResponse> {
     return this.http
       .post<AuthResponse>('/auth/login', {username, password})
@@ -68,16 +74,20 @@ export class AuthenticationService implements AuthService {
     sessionStorage.removeItem(jwtBodyKey);
   }
 
+  public isAdmin(){
+    return this.hasRoles([UserRole.ADMIN])
+  }
+
   public hasRoles(roles: UserRole[]): Observable<boolean> {
     return this.getAccessToken().pipe(map(accessToken => {
         if (!accessToken) return false
         const jwt = AuthenticationService.parseJwt(accessToken)
-        return roles.some(role => jwt.roles.includes(role))
+        return roles.every(role => jwt.roles.includes(role))
       }
     ))
   }
 
-  public getName():Observable<string>{
+  public getName(): Observable<string> {
     return this.getAccessToken().pipe(map(accessToken => {
         if (!accessToken) return ""
         const jwt = AuthenticationService.parseJwt(accessToken)

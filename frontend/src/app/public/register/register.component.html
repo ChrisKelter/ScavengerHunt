@@ -1,11 +1,28 @@
-<p>register works!</p>
+<main>
+  <form #form="ngForm" (ngSubmit)="onSubmit(form)">
+    <p-card header="Registrieren">
+      <span class="p-float-label">
+        <input id="username" name="username" type="text" autocomplete="username" required ngModel pInputText>
+        <label for="username">Username</label>
+      </span>
+      <span class="p-float-label">
+        <input id="password" name="password" type="password" autocomplete="new-password" required minlength="6" ngModel
+               pInputText>
+        <label for="password">Password</label>
+      </span>
+      <span class="p-float-label">
+        <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required
+               minlength="6" ngModel pInputText>
+        <label for="password">Password wiederholen</label>
+      </span>
+      <p class="p-error">{{error}}</p>
+      <ng-template pTemplate="footer">
+        <button type="submit" [disabled]="form.invalid || loading" icon="pi {{loading?'pi-spin pi-spinner':'pi-check'}}
+" pButton label="Registrieren"></button>
+        <a routerLink="/login" class="p-button-text" pButton>Login</a>
+      </ng-template>
+    </p-card>
 
-<form>
-  <label for="username">Username</label>
-  <input id="username" name="username" type="text" autocomplete="username" required>
-  <label for="password">Password</label>
-  <input id="password" name="password" type="password" autocomplete="new-password" required>
-  <label for="password">Password wiederholen</label>
-  <input id="password-repeat" name="password-repeat" type="password" autocomplete="new-password" required>
-  <input type="submit" value="Registrieren">
-</form>
+  </form>
+</main>
+

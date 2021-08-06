@@ -1,0 +1,6 @@
+<div *ngIf="status?.completedPlaces?.length">
+  <h2>gefunden</h2>
+  <ol>
+    <li *ngFor="let item of status?.completedPlaces"></li>
+  </ol>
+</div>

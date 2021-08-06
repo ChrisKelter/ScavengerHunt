@@ -1,13 +1,22 @@
-<h1>Login</h1>
-<p *ngIf="error!=null">{{error}}</p>
-<form #form="ngForm" (ngSubmit)="onSubmit(form)">
-  <div>
-    <label for="username">Username</label>
-    <input id="username" name="username" type="text" autocomplete="username" required ngModel>
-  </div>
-  <div>
-    <label for="password">Password</label>
-    <input id="password" name="password" type="password" autocomplete="current-password" required minlength="6" ngModel>
-  </div>
-  <input type="submit" value="Login" [disabled]="form.invalid">
-</form>
+<main>
+  <form #form="ngForm" (ngSubmit)="onSubmit(form)">
+    <p-card header="Login">
+      <span class="p-float-label">
+      <input id="username" name="username" type="text" autocomplete="username" required ngModel pInputText>
+      <label for="username">Username</label>
+    </span>
+      <span class="p-float-label">
+      <input id="password" name="password" type="password" autocomplete="current-password" required minlength="6"
+             ngModel pInputText>
+      <label for="password">Password</label>
+    </span>
+      <p class="p-error">{{error}}</p>
+      <ng-template pTemplate="footer">
+        <button type="submit" [disabled]="form.invalid || loading" icon="pi {{loading?'pi-spin pi-spinner':'pi-sign-in'}}
+" pButton label="Login"></button>
+        <a routerLink="/register" class="p-button-text" pButton>Registrieren</a>
+      </ng-template>
+    </p-card>
+  </form>
+</main>
+

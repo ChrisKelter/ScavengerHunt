@@ -18,9 +18,11 @@ class ChallengeService(
         val challenge: Challenge = repository.findById(username).orElseGet { generateChallenge(username) }
 
         return ChallengeStatus(
-            challenge.currentPlace,
-            challenge.completedPlaces,
-            challenge.totalCount
+            challenge.currentPlace?.name,
+            challenge.currentPlace?.description,
+            challenge.completedPlaces.map(Place::name),
+            challenge.totalCount,
+            challenge.isCompleted
         )
     }
 

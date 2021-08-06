@@ -1,0 +1,23 @@
+import {Component, OnInit} from '@angular/core';
+import {ChallengeService} from "../../service/challenge.service";
+import {ChallengeStatus} from "../../model/ChallengeStatus";
+
+@Component({
+  selector: 'app-challenge',
+  templateUrl: './challenge.component.html',
+  styleUrls: ['./challenge.component.scss']
+})
+export class ChallengeComponent implements OnInit {
+  status: ChallengeStatus | null = null;
+
+  constructor(private challengeService: ChallengeService) {
+  }
+
+  ngOnInit(): void {
+    this.challengeService.status().subscribe(
+      (status) => this.status = status,
+      (error)=>console.error(error)
+    )
+  }
+
+}

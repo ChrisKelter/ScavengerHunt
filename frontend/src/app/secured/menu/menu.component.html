@@ -1,6 +1,8 @@
-<menu>
-  <ul>
-    <li>Hello {{name}}</li>
-    <li><input type="button" (click)="doLogout()" value="Logout"></li>
-  </ul>
-</menu>
+<p-toolbar>
+  <div class="p-toolbar-group-left">
+    <p>{{name}}</p>
+  </div>
+  <div class="p-toolbar-group-right">
+    <button pButton  class="p-button-icon-only" icon="pi pi-power-off" (click)="doLogout()"></button>
+  </div>
+</p-toolbar>

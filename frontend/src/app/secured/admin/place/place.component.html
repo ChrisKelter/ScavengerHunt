@@ -1,0 +1,20 @@
+<h1>Orte</h1>
+
+<table>
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Beschreibung</th>
+    <th>QR</th>
+    <th>Letzter</th>
+  </tr>
+  </thead>
+  <tr *ngFor="let place of places">
+    <td>{{place.id}}</td>
+    <td>{{place.name}}</td>
+    <td>{{place.description}}</td>
+    <td>{{place.qr}}</td>
+    <td>{{place.isLast}}</td>
+  </tr>
+</table>
