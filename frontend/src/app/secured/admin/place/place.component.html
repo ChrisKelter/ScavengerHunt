@@ -52,9 +52,10 @@
         <p-cellEditor>
           <ng-template pTemplate="input">
             <input pInputText type="text" [(ngModel)]="place.qr" required>
+            <button pButton type="button" icon="pi pi-camera" (click)="scanQr(place)"></button>
           </ng-template>
           <ng-template pTemplate="output">
-            <qrcode *ngIf="place.qr.length>0" [qrdata]="place.qr" [scale]="1" [width]="10"></qrcode>
+          <qrcode (click)="shownQr=place.qr;showQrDialog=true" *ngIf="place.qr.length>0" [qrdata]="place.qr" [scale]="1" [width]="10"></qrcode>
           </ng-template>
         </p-cellEditor>
       </td>
@@ -72,3 +73,17 @@
     </tr>
   </ng-template>
 </p-table>
+
+<app-scanner #scanner (onSuccess)="scanSuccess($event)"></app-scanner>
+
+<p-dialog [header]="shownQr??''" [(visible)]="showQrDialog" (onHide)="shownQr=null" position="bottom"
+          [draggable]="false" [modal]="true" [dismissableMask]="true" [style]="{width:'100vw'}">
+  <qrcode *ngIf="shownQr!=null" [qrdata]="shownQr" [scale]="8"></qrcode>
+</p-dialog>
+
+
+
+<!--<p-dialog #dialog [header]="shownQr" [(visible)]="shownQr!=null" position="bottom"-->
+<!--          [draggable]="false" [modal]="true" [dismissableMask]="true" [style]="{width:'100vw'}">-->
+<!--  <qrcode *ngIf="shownQr!=null" [qrdata]="shownQr"></qrcode>-->
+<!--</p-dialog>-->

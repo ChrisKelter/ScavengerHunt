@@ -1,7 +1,8 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ViewChild} from '@angular/core';
 import {Place} from "../../../model/Place";
 import {PlaceService} from "../../../service/place.service";
 import {Table} from "primeng/table";
+import {ScannerComponent} from "../../../scanner/scanner.component";
 
 @Component({
   selector: 'app-places',
@@ -17,6 +18,10 @@ export class PlaceComponent implements OnInit {
   places: Place[] = []
   private clonedPlaces: { [id: number]: Place; } = {};
 
+  @ViewChild('scanner') scanner: ScannerComponent | undefined;
+  private scanningFor: Place | undefined;
+  shownQr: string | null = null;
+  showQrDialog = false;
 
   ngOnInit(): void {
     this.loading = true
@@ -61,5 +66,18 @@ export class PlaceComponent implements OnInit {
 
   private removePlace(place: Place) {
     this.places = this.places.filter(p => p !== place)
+  }
+
+
+
+  scanQr(place: Place) {
+    this.scanningFor = place
+    this.scanner!.start()
+  }
+
+  scanSuccess(qr: string) {
+    if (this.scanningFor != null) {
+      this.scanningFor.qr = qr
+    }
   }
 }

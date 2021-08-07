@@ -28,7 +28,7 @@ const routes: Routes = [
       {path: '**', redirectTo: 'challenge'}
     ]
   },
-  {path: '**', redirectTo: 'secured'},
+  {path: '**', redirectTo: 'secured/admin'},
 ];
 
 @NgModule({

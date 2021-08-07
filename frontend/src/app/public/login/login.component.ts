@@ -17,7 +17,7 @@ export class LoginComponent implements OnInit{
 
   ngOnInit(): void {
     this.authService.isAuthorized().subscribe(auth=> {
-      if(auth) this.navigateToSecured();
+      if(auth) this.navigate();
     })
   }
 
@@ -26,14 +26,14 @@ export class LoginComponent implements OnInit{
     this.error = null
     this.loading = true
     this.authService.login(form.value.username, form.value.password).subscribe(() => {
-      this.navigateToSecured()
+      this.navigate()
     }, error => {
       this.error = "Username oder Passwort inkorrekt"
       this.loading = false
     })
   }
 
-  private navigateToSecured() {
-    this.router.navigate(["secured"], {replaceUrl: true})
+  private navigate() {
+    this.router.navigate([""], {replaceUrl: true})
   }
 }
