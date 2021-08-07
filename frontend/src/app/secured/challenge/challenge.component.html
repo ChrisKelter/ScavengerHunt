@@ -12,13 +12,8 @@
     <p>{{status.currentDescription}}</p>
   </div>
 
-  <p-button label="Scannen" icon="pi pi-camera" (onClick)="onScanStart()"></p-button>
-
-  <p-dialog #dialog header="QR Code des Ortes Scannen" [(visible)]="isScanning" position="bottom"
-            [draggable]="false" [modal]="true" [dismissableMask]="true" [style]="{width:'100vw'}">
-    <zxing-scanner [enable]="isScanning" [formats]="[QR_CODE]"
-                   (scanSuccess)="onScanSuccess($event)"></zxing-scanner>
-  </p-dialog>
-
-
+  <div *ngIf="!status.isCompleted" class="scan-button-container">
+    <button pButton id="scan-button" label="Scannen" icon="pi pi-camera" (click)="scanner.start()"></button>
+    <app-scanner #scanner (onSuccess)="onScanSuccess($event)" header="QR Code des Ortes Scannen"></app-scanner>
+  </div>
 </main>

@@ -1,7 +1,6 @@
-import {Component, OnInit} from '@angular/core';
+ import {Component, OnInit} from '@angular/core';
 import {ChallengeService} from "../../service/challenge.service";
 import {ChallengeStatus} from "../../model/ChallengeStatus";
-import BarcodeFormat from "@zxing/library/esm/core/BarcodeFormat";
 
 @Component({
   selector: 'app-challenge',
@@ -10,8 +9,6 @@ import BarcodeFormat from "@zxing/library/esm/core/BarcodeFormat";
 })
 export class ChallengeComponent implements OnInit {
   status: ChallengeStatus | null = null;
-  isScanning = false;
-  QR_CODE = BarcodeFormat.QR_CODE;
 
   constructor(private challengeService: ChallengeService) {
   }
@@ -27,13 +24,7 @@ export class ChallengeComponent implements OnInit {
     )
   }
 
-  onScanStart() {
-    this.isScanning = true
-  }
-
   onScanSuccess(qr: string) {
-    console.log(qr)
-    this.isScanning = false
     this.challengeService.handIn(qr).subscribe((success)=>{
       if(success) this.loadStatus()
       else console.log("invalid code")

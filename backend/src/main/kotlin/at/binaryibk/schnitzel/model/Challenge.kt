@@ -1,17 +1,14 @@
 package at.binaryibk.schnitzel.model
 
-import javax.persistence.Entity
-import javax.persistence.Id
-import javax.persistence.OneToMany
-import javax.persistence.OrderColumn
+import javax.persistence.*
 
 @Entity
 class Challenge(
     @Id
     val username: String,
 
-    @OneToMany
-    @OrderColumn
+    @ManyToMany(cascade = [CascadeType.ALL], fetch = FetchType.EAGER)
+    @OrderColumn()
     val places: List<Place>,
 
     var current: Int = 0

@@ -28,6 +28,7 @@ import {ProgressBarModule} from "primeng/progressbar";
 import {DialogModule} from "primeng/dialog";
 import {BrowserAnimationsModule} from "@angular/platform-browser/animations";
 import {ZXingScannerModule} from "@zxing/ngx-scanner";
+import { ScannerComponent } from './scanner/scanner.component';
 
 @NgModule({
   declarations: [
@@ -40,6 +41,7 @@ import {ZXingScannerModule} from "@zxing/ngx-scanner";
     AdminComponent,
     PlaceComponent,
     ChallengeComponent,
+    ScannerComponent,
   ],
   imports: [
     AuthModule,
