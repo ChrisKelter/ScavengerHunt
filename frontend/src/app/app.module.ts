@@ -25,6 +25,9 @@ import {CheckboxModule} from "primeng/checkbox";
 import {QRCodeModule} from "angularx-qrcode";
 import {InputTextareaModule} from "primeng/inputtextarea";
 import {ProgressBarModule} from "primeng/progressbar";
+import {DialogModule} from "primeng/dialog";
+import {BrowserAnimationsModule} from "@angular/platform-browser/animations";
+import {ZXingScannerModule} from "@zxing/ngx-scanner";
 
 @NgModule({
   declarations: [
@@ -41,6 +44,7 @@ import {ProgressBarModule} from "primeng/progressbar";
   imports: [
     AuthModule,
     BrowserModule,
+    BrowserAnimationsModule,
     AppRoutingModule,
     HttpClientModule,
     FormsModule,
@@ -54,6 +58,8 @@ import {ProgressBarModule} from "primeng/progressbar";
     QRCodeModule,
     InputTextareaModule,
     ProgressBarModule,
+    DialogModule,
+    ZXingScannerModule,
   ],
   providers: [
     {provide: PROTECTED_FALLBACK_PAGE_URI, useValue: '/secured'},

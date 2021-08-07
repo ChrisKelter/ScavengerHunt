@@ -14,4 +14,8 @@ export class ChallengeService {
   status(): Observable<ChallengeStatus> {
     return this.http.get<ChallengeStatus>("api/challenge")
   }
+
+  handIn(qr: string): Observable<boolean> {
+    return this.http.post<boolean>("api/challenge", {qr})
+  }
 }

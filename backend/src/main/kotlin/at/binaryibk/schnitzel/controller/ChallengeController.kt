@@ -10,5 +10,7 @@ class ChallengeController(private val challengeService: ChallengeService) {
     fun status() = challengeService.status()
 
     @PostMapping
-    fun handIn(@RequestParam qr:String) = challengeService.handIn(qr)
+    fun handIn(@RequestBody request: HandInRequest) = challengeService.handIn(request.qr)
 }
+
+data class HandInRequest(val qr: String)

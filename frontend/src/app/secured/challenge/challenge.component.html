@@ -1,7 +1,6 @@
 <p-progressBar *ngIf="status==null" mode="indeterminate"></p-progressBar>
 
-<div *ngIf="status!=null">
-  <div></div>
+<main *ngIf="status!=null">
   <h2 *ngIf="status.isCompleted">Gratuliere du hast alle Orte gefunden</h2>
   <h2> {{status.completedPlaces.length}}/{{status.total}} Gefundene Orte</h2>
   <ol>
@@ -12,4 +11,14 @@
     <h3>{{status.currentName}}</h3>
     <p>{{status.currentDescription}}</p>
   </div>
-</div>
+
+  <p-button label="Scannen" icon="pi pi-camera" (onClick)="onScanStart()"></p-button>
+
+  <p-dialog #dialog header="QR Code des Ortes Scannen" [(visible)]="isScanning" position="bottom"
+            [draggable]="false" [modal]="true" [dismissableMask]="true" [style]="{width:'100vw'}">
+    <zxing-scanner [enable]="isScanning" [formats]="[QR_CODE]"
+                   (scanSuccess)="onScanSuccess($event)"></zxing-scanner>
+  </p-dialog>
+
+
+</main>
