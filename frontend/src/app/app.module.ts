@@ -29,6 +29,7 @@ import {DialogModule} from "primeng/dialog";
 import {BrowserAnimationsModule} from "@angular/platform-browser/animations";
 import {ZXingScannerModule} from "@zxing/ngx-scanner";
 import { ScannerComponent } from './scanner/scanner.component';
+import {AccordionModule} from "primeng/accordion";
 
 @NgModule({
   declarations: [
@@ -43,26 +44,27 @@ import { ScannerComponent } from './scanner/scanner.component';
     ChallengeComponent,
     ScannerComponent,
   ],
-  imports: [
-    AuthModule,
-    BrowserModule,
-    BrowserAnimationsModule,
-    AppRoutingModule,
-    HttpClientModule,
-    FormsModule,
-    InputTextModule,
-    ButtonModule,
-    CardModule,
-    MenubarModule,
-    ToolbarModule,
-    TableModule,
-    CheckboxModule,
-    QRCodeModule,
-    InputTextareaModule,
-    ProgressBarModule,
-    DialogModule,
-    ZXingScannerModule,
-  ],
+    imports: [
+        AuthModule,
+        BrowserModule,
+        BrowserAnimationsModule,
+        AppRoutingModule,
+        HttpClientModule,
+        FormsModule,
+        InputTextModule,
+        ButtonModule,
+        CardModule,
+        MenubarModule,
+        ToolbarModule,
+        TableModule,
+        CheckboxModule,
+        QRCodeModule,
+        InputTextareaModule,
+        ProgressBarModule,
+        DialogModule,
+        ZXingScannerModule,
+        AccordionModule,
+    ],
   providers: [
     {provide: PROTECTED_FALLBACK_PAGE_URI, useValue: '/secured'},
     {provide: PUBLIC_FALLBACK_PAGE_URI, useValue: '/login'},
