@@ -10,12 +10,14 @@ import {Router} from "@angular/router";
 export class MenuComponent implements OnInit {
 
   name: string = ""
+  isAdmin=false;
 
   constructor(private authService: AuthenticationService, private router: Router) {
   }
 
   ngOnInit(): void {
     this.authService.getName().subscribe(name => this.name = name)
+    this.authService.isAdmin().subscribe(isAdmin=>this.isAdmin=isAdmin)
   }
 
   doLogout() {

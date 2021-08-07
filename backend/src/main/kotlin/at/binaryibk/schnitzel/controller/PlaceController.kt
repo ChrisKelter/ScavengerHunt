@@ -12,4 +12,7 @@ class PlaceController(val placeService: PlaceService) {
 
     @PostMapping
     fun create(@RequestBody place: Place) = placeService.create(place)
+
+    @DeleteMapping
+    fun delete(@RequestParam id:Long) = placeService.delete(id)
 }

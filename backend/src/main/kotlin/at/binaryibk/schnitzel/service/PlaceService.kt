@@ -7,6 +7,6 @@ import org.springframework.stereotype.Service
 @Service
 class PlaceService(val repo: PlaceRepository) {
     fun findAll(): List<Place> = repo.findAll()
-
     fun create(place: Place) = repo.save(place)
+    fun delete(id: Long) = repo.deleteById(id)
 }

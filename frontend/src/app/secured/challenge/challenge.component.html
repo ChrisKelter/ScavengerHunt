@@ -1,6 +1,15 @@
-<div *ngIf="status?.completedPlaces?.length">
-  <h2>gefunden</h2>
+<p-progressBar *ngIf="status==null" mode="indeterminate"></p-progressBar>
+
+<div *ngIf="status!=null">
+  <div></div>
+  <h2 *ngIf="status.isCompleted">Gratuliere du hast alle Orte gefunden</h2>
+  <h2> {{status.completedPlaces.length}}/{{status.total}} Gefundene Orte</h2>
   <ol>
-    <li *ngFor="let item of status?.completedPlaces"></li>
+    <li *ngFor="let item of status?.completedPlaces">{{item}}</li>
   </ol>
+  <div *ngIf="!status.isCompleted">
+    <h2>Nächster Ort</h2>
+    <h3>{{status.currentName}}</h3>
+    <p>{{status.currentDescription}}</p>
+  </div>
 </div>

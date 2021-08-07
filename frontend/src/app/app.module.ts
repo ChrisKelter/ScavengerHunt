@@ -20,6 +20,11 @@ import {CardModule} from "primeng/card";
 import { ChallengeComponent } from './secured/challenge/challenge.component';
 import {MenubarModule} from "primeng/menubar";
 import {ToolbarModule} from "primeng/toolbar";
+import {TableModule} from "primeng/table";
+import {CheckboxModule} from "primeng/checkbox";
+import {QRCodeModule} from "angularx-qrcode";
+import {InputTextareaModule} from "primeng/inputtextarea";
+import {ProgressBarModule} from "primeng/progressbar";
 
 @NgModule({
   declarations: [
@@ -31,7 +36,7 @@ import {ToolbarModule} from "primeng/toolbar";
     MenuComponent,
     AdminComponent,
     PlaceComponent,
-    ChallengeComponent
+    ChallengeComponent,
   ],
   imports: [
     AuthModule,
@@ -43,7 +48,12 @@ import {ToolbarModule} from "primeng/toolbar";
     ButtonModule,
     CardModule,
     MenubarModule,
-    ToolbarModule
+    ToolbarModule,
+    TableModule,
+    CheckboxModule,
+    QRCodeModule,
+    InputTextareaModule,
+    ProgressBarModule,
   ],
   providers: [
     {provide: PROTECTED_FALLBACK_PAGE_URI, useValue: '/secured'},
