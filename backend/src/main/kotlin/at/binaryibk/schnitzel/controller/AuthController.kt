@@ -4,7 +4,10 @@ import at.binaryibk.schnitzel.dto.AuthResponse
 import at.binaryibk.schnitzel.service.AuthService
 import at.binaryibk.schnitzel.service.UserService
 import org.springframework.http.HttpStatus
-import org.springframework.web.bind.annotation.*
+import org.springframework.web.bind.annotation.PostMapping
+import org.springframework.web.bind.annotation.RequestBody
+import org.springframework.web.bind.annotation.RequestMapping
+import org.springframework.web.bind.annotation.RestController
 import org.springframework.web.server.ResponseStatusException
 
 @RestController

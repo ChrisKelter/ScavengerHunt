@@ -1,9 +1,9 @@
 package at.binaryibk.schnitzel.service
 
+import at.binaryibk.schnitzel.config.JwtConfig
 import at.binaryibk.schnitzel.model.RefreshToken
 import at.binaryibk.schnitzel.model.User
 import at.binaryibk.schnitzel.repository.RefreshTokenRepository
-import org.springframework.beans.factory.annotation.Value
 import org.springframework.data.repository.findByIdOrNull
 import org.springframework.stereotype.Service
 import java.security.SecureRandom
@@ -15,10 +15,7 @@ import java.util.*
 @Service
 class RefreshTokenService(
     private val repository: RefreshTokenRepository,
-    @Value("\${jwt.refreshtoken.length:64}")
-    private var tokenLength: Int,
-    @Value("\${jwt.refreshtoken.validityDays:30}")
-    private var validityDays: Long
+    private val config: JwtConfig,
 ) {
     fun delete(refreshToken: String) = repository.deleteById(refreshToken)
 
@@ -38,14 +35,14 @@ class RefreshTokenService(
      * Creates and saves a refreshToken for a given [user]
      */
     fun create(user: User): String {
-        val expireDate = Date.from(Instant.now().plus(validityDays, ChronoUnit.DAYS))
+        val expireDate = Date.from(Instant.now().plus(config.refreshToken.validity, ChronoUnit.DAYS))
         val tokenString = generateTokenString()
         val refreshToken = RefreshToken(tokenString, user, expireDate)
         return repository.save(refreshToken).token
     }
 
     private fun generateTokenString(): String {
-        val randomBytes = ByteArray(tokenLength)
+        val randomBytes = ByteArray(config.refreshToken.length)
         SecureRandom().nextBytes(randomBytes)
         return String(Base64.getEncoder().encode(randomBytes))
     }

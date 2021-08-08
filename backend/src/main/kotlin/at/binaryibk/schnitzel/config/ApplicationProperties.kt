@@ -1,0 +1,21 @@
+package at.binaryibk.schnitzel.config
+
+import org.springframework.boot.context.properties.ConfigurationProperties
+import org.springframework.boot.context.properties.ConstructorBinding
+
+
+@ConstructorBinding
+@ConfigurationProperties(prefix = "jwt")
+class JwtConfig(
+    val refreshToken: RefreshToken = RefreshToken(),
+    val accessToken: AccessToken = AccessToken()
+) {
+    class RefreshToken(
+        val validity: Long = 30,
+        val length: Int = 64
+    )
+
+    class AccessToken(
+        val validity: Long = 30
+    )
+}

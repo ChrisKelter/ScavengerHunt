@@ -2,3 +2,6 @@ logging:
   level:
     root: info
 
+jwt:
+  accessToken:
+    validity: 1

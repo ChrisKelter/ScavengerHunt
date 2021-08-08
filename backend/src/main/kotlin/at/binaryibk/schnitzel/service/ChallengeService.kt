@@ -1,7 +1,9 @@
 package at.binaryibk.schnitzel.service
 
 import at.binaryibk.schnitzel.dto.ChallengeStatus
-import at.binaryibk.schnitzel.model.*
+import at.binaryibk.schnitzel.model.Challenge
+import at.binaryibk.schnitzel.model.Place
+import at.binaryibk.schnitzel.model.currentPlace
 import at.binaryibk.schnitzel.repository.ChallengeRepository
 import org.springframework.data.repository.findByIdOrNull
 import org.springframework.stereotype.Service

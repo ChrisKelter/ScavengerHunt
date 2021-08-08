@@ -10,13 +10,13 @@ import javax.persistence.*
 @Entity
 class User(
     @Id
-    var username: String = "",
+    var username: String,
     @JsonIgnore
-    var encodedPassword: String = "",
+    var encodedPassword: String,
 
     @Enumerated(EnumType.STRING)
     @ElementCollection(fetch = FetchType.EAGER)
-    var roles: MutableSet<UserRole> = mutableSetOf(),
+    var roles: MutableSet<UserRole>,
 
     @ColumnDefault("true")
     var enabled: Boolean = true,

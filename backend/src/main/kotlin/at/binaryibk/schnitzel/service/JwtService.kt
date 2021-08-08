@@ -1,5 +1,6 @@
 package at.binaryibk.schnitzel.util
 
+import at.binaryibk.schnitzel.config.JwtConfig
 import at.binaryibk.schnitzel.model.UserRole
 import io.jsonwebtoken.Claims
 import io.jsonwebtoken.JwtException
@@ -7,9 +8,7 @@ import io.jsonwebtoken.Jwts
 import io.jsonwebtoken.SignatureAlgorithm
 import io.jsonwebtoken.security.Keys
 import logger
-import org.springframework.beans.factory.annotation.Value
 import org.springframework.security.core.GrantedAuthority
-import org.springframework.stereotype.Component
 import org.springframework.stereotype.Service
 import java.util.*
 
@@ -19,11 +18,7 @@ import java.util.*
  */
 @Service
 class JwtService(
-    /**
-     * access token validity in minutes
-     */
-    @Value("\${jwt.accesstoken.validity:30}")
-    private val jwtValidity: Long
+    private val config: JwtConfig
 ) {
     private val key = Keys.secretKeyFor(SignatureAlgorithm.HS256)
     private val jwtParser = Jwts.parserBuilder().setSigningKey(key).build()
@@ -38,7 +33,7 @@ class JwtService(
             .setClaims(claims)
             .setSubject(username)
             .setIssuedAt(Date(now))
-            .setExpiration(Date(now + jwtValidity * 60 * 1000))
+            .setExpiration(Date(now + config.accessToken.validity * 60 * 1000))
             .signWith(key)
             .compact()
     }
