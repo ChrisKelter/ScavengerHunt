@@ -30,6 +30,9 @@ import {BrowserAnimationsModule} from "@angular/platform-browser/animations";
 import {ZXingScannerModule} from "@zxing/ngx-scanner";
 import { ScannerComponent } from './scanner/scanner.component';
 import {AccordionModule} from "primeng/accordion";
+import {InjectableRxStompConfig, RxStompService, rxStompServiceFactory} from "@stomp/ng2-stompjs";
+import {RxStompConfig} from "./stomp.config";
+import { LobbyComponent } from './secured/challenge/lobby/lobby.component';
 
 @NgModule({
   declarations: [
@@ -43,6 +46,7 @@ import {AccordionModule} from "primeng/accordion";
     PlaceComponent,
     ChallengeComponent,
     ScannerComponent,
+    LobbyComponent,
   ],
     imports: [
         AuthModule,
@@ -69,6 +73,8 @@ import {AccordionModule} from "primeng/accordion";
     {provide: PROTECTED_FALLBACK_PAGE_URI, useValue: '/secured'},
     {provide: PUBLIC_FALLBACK_PAGE_URI, useValue: '/login'},
     {provide: AUTH_SERVICE, useClass: AuthenticationService},
+    {provide: InjectableRxStompConfig, useValue: RxStompConfig},
+    {provide: RxStompService, useFactory: rxStompServiceFactory, deps: [InjectableRxStompConfig]}
   ], bootstrap: [AppComponent]
 })
 export class AppModule {

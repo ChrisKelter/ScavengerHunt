@@ -19,6 +19,7 @@
     "@angular/platform-browser": "~12.1.0",
     "@angular/platform-browser-dynamic": "~12.1.0",
     "@angular/router": "~12.1.0",
+    "@stomp/ng2-stompjs": "^8.0.0",
     "@zxing/ngx-scanner": "^3.2.0",
     "angularx-qrcode": "^11.0.0",
     "ngx-auth": "^5.4.0",
