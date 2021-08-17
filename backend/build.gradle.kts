@@ -26,6 +26,8 @@ dependencies {
 	implementation("org.jetbrains.kotlin:kotlin-reflect")
 	implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8")
 	implementation("io.springfox:springfox-boot-starter:3.0.0")
+	implementation("org.springframework.boot:spring-boot-starter-websocket")
+	implementation("org.springframework.security:spring-security-messaging")
 	runtimeOnly("io.springfox:springfox-swagger-ui:3.0.0")
 	runtimeOnly("org.mariadb.jdbc:mariadb-java-client:2.2.0")
 	testImplementation("org.springframework.boot:spring-boot-starter-test")

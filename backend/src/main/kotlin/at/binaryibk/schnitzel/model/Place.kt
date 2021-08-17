@@ -6,23 +6,23 @@ import javax.persistence.*
 
 @Entity
 class Place(
-    @Id
-    @GeneratedValue
-    val id: Long,
+    @Column(unique = true)
+    var name: String,
+
+    var description: String,
 
     @Column(unique = true)
-    val name: String,
-
-    val description: String,
-
-    @Column(unique = true)
-    val qr: String,
+    var qr: String,
 
     @ManyToOne
-    val subject: Subject,
+    var subject: Subject,
 
     @ColumnDefault("false")
-    val isLast: Boolean = false,
+    var isLast: Boolean = false,
+
+    @Id
+    @GeneratedValue
+    var id: Long = 0L
 ) : Serializable {
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
@@ -34,5 +34,6 @@ class Place(
 
         return true
     }
+
     override fun hashCode() = id.hashCode()
 }

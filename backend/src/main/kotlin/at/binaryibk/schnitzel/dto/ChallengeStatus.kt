@@ -9,13 +9,15 @@ data class ChallengeStatus(
     val completedPlaces: List<String>,
     val total: Int,
     val isCompleted: Boolean,
+    val teamId: String
 ) {
-    constructor(challenge: Challenge) : this(
+    constructor(challenge: Challenge, teamId: String) : this(
         challenge.currentPlace?.name,
         challenge.currentPlace?.description,
         challenge.completedPlaces.map(Place::name),
         challenge.totalCount,
-        challenge.isCompleted
+        challenge.isCompleted,
+        teamId
     )
 }
 

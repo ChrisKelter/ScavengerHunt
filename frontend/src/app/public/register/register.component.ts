@@ -1,6 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {NgForm} from "@angular/forms";
-import {AuthenticationService} from "../../service/authentication.service";
+import {AuthenticationService, RegisterRequest} from "../../service/authentication.service";
 import {Router} from "@angular/router";
 
 @Component({
@@ -21,13 +21,18 @@ export class RegisterComponent implements OnInit {
   onSubmit(form: NgForm) {
     if (this.loading || form.invalid) return
     if (form.value.password !== form.value.confirmPassword) {
-      this.error = "Passwörter stimmen nicht überein"
+      this.error = "Passwörter stimmen nicht überein";
+      return;
+    }
+    if (!form.value.subjectId) {
+      this.error = "Studienrichtung benötigt";
       return;
     }
 
     this.error = null
     this.loading = true
-    this.authService.register(form.value.username, form.value.password).subscribe(() => {
+    let registerRequest = new RegisterRequest(form.value.username, form.value.password, form.value.subjectId);
+    this.authService.register(registerRequest).subscribe(() => {
         this.router.navigate(["login"])
       }, error => {
         console.error(error?.error?.message)

@@ -1,19 +1,17 @@
 package at.binaryibk.schnitzel.model
 
+import java.io.Serializable
 import javax.persistence.Entity
 import javax.persistence.GeneratedValue
 import javax.persistence.Id
-import javax.persistence.OneToMany
 
 @Entity
-class Subject (
+class Subject(
+    var name: String,
     @Id
     @GeneratedValue
-    val id: Long,
-    val name: String,
-    @OneToMany
-    val places: MutableSet<Place> = mutableSetOf()
-){
+    val id: Long = 0L
+) : Serializable {
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
         if (javaClass != other?.javaClass) return false

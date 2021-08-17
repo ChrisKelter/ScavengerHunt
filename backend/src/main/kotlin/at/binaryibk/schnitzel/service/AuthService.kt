@@ -2,8 +2,6 @@ package at.binaryibk.schnitzel.service
 
 import at.binaryibk.schnitzel.dto.AuthResponse
 import at.binaryibk.schnitzel.model.User
-import at.binaryibk.schnitzel.util.JwtService
-import at.binaryibk.schnitzel.util.ParsedToken
 import logger
 import org.springframework.http.HttpStatus
 import org.springframework.security.access.prepost.PreAuthorize

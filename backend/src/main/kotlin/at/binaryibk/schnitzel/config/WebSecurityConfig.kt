@@ -31,6 +31,7 @@ class WebSecurityConfig(
             sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS)
 
             authorizeRequests()
+                .antMatchers("/api/public/**").permitAll()
                 .antMatchers("/api/admin/**").hasAuthority(UserRole.ADMIN.name)
                 .antMatchers("/api/**").hasAnyAuthority(UserRole.USER.name, UserRole.ADMIN.name)
                 .anyRequest().permitAll()

@@ -8,7 +8,9 @@ import org.springframework.stereotype.Service
 @Service
 class PlaceService(val repository: PlaceRepository) {
     fun findAll(): List<Place> = repository.findAll()
+    fun findBySubject(subject: Subject) = findBySubject(subject.id)
     fun findBySubject(subjectId: Long) = repository.findBySubjectId(subjectId)
     fun create(place: Place) = repository.save(place)
     fun delete(id: Long) = repository.deleteById(id)
+
 }

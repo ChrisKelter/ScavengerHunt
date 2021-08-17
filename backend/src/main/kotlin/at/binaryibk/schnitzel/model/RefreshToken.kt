@@ -1,6 +1,5 @@
 package at.binaryibk.schnitzel.model
 
-import org.hibernate.Hibernate
 import java.io.Serializable
 import java.util.*
 import javax.persistence.*
@@ -10,8 +9,10 @@ class RefreshToken(
     @Id
     @Column(unique = true)
     val token: String,
+
     @OneToOne
     val user: User,
+
     @Temporal(TemporalType.TIMESTAMP)
     val expireDate: Date
 ) : Serializable {

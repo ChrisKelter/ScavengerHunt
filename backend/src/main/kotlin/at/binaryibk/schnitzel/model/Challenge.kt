@@ -1,30 +1,33 @@
 package at.binaryibk.schnitzel.model
 
+import java.io.Serializable
 import javax.persistence.*
 
 @Entity
 class Challenge(
-    @Id
-    val username: String,
-
     @ManyToMany(cascade = [CascadeType.ALL], fetch = FetchType.EAGER)
-    @OrderColumn()
+    @OrderColumn
     val places: List<Place>,
 
-    var current: Int = 0
-){
+    var current: Int = 0,
+
+    @Id
+    @GeneratedValue
+    val id: Long = 0L,
+) : Serializable {
+
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
         if (javaClass != other?.javaClass) return false
 
         other as Challenge
 
-        if (username != other.username) return false
+        if (id != other.id) return false
 
         return true
     }
 
-    override fun hashCode() = username.hashCode()
+    override fun hashCode() = id.hashCode()
 }
 
 val Challenge.currentPlace get() = if (isCompleted) null else places[current]

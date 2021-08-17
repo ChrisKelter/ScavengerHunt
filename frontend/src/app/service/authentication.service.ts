@@ -9,7 +9,6 @@ import {User} from "../model/User";
 const accessTokenKey = "accessToken";
 const refreshTokenKey = "refreshToken";
 const jwtBodyKey = "jwtBody"
-const subKey = "sub"
 
 @Injectable({
   providedIn: 'root'
@@ -52,9 +51,9 @@ export class AuthenticationService implements AuthService {
     return request.url.includes('/auth/')
   }
 
-  register(username: string, password: string): Observable<User> {
+  register(request:RegisterRequest): Observable<User> {
     return this.http
-      .post<User>('/auth/register', {username, password});
+      .post<User>('/auth/register', request);
   }
 
   public login(username: string, password: string): Observable<AuthResponse> {
@@ -103,6 +102,15 @@ export class AuthenticationService implements AuthService {
 
   private static parseJwt(jwt: string): JwtBody {
     return JSON.parse(atob(jwt.split('.')[1]))
+  }
+}
+
+export class RegisterRequest{
+  constructor(
+    readonly username:string,
+    readonly password:string,
+    readonly subjectId:number
+  ) {
   }
 }
 

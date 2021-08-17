@@ -13,7 +13,7 @@ class User(
     var username: String,
     @JsonIgnore
     var encodedPassword: String,
-    
+
     @ManyToOne
     var subject: Subject,
 
@@ -23,6 +23,10 @@ class User(
 
     @ColumnDefault("true")
     var enabled: Boolean = true,
+
+    @ManyToOne(fetch = FetchType.EAGER,cascade = [CascadeType.ALL])
+    var team: Team? = null
+
 ) : Serializable {
     override fun equals(other: Any?): Boolean = when {
         this === other -> true

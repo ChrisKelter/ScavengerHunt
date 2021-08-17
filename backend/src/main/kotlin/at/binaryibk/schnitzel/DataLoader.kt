@@ -15,7 +15,7 @@ class DataLoader(private val userService: UserService, private val placeService:
     override fun run(args: ApplicationArguments?) {
 
         if(subjectService.findAll().isEmpty()){
-            subjectService.create(Subject(1, "Informatik"))
+            subjectService.create(Subject("Informatik"))
         }
         val subject = subjectService.findAll().first()
 
@@ -23,8 +23,8 @@ class DataLoader(private val userService: UserService, private val placeService:
             userService.create("admin", "Passwd1!", subject.id,  roles = mutableSetOf(UserRole.USER, UserRole.ADMIN))
         }
         if (placeService.findAll().isEmpty()) {
-            ('a'..'f').forEachIndexed { id, name ->
-                placeService.create(Place(id + 1L, "Ort $name", "Beschreibung für Ort $name", "$name", subject,name == 'a'))
+            ('a'..'f').forEach { name ->
+                placeService.create(Place("Ort $name", "Beschreibung für Ort $name", "$name", subject,name == 'a'))
             }
         }
     }
