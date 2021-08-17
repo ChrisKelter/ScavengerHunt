@@ -1,1 +1,8 @@
-<p>place works!</p>
+<p-card *ngIf="!status.isCompleted" header="Finde den folgenden Ort">
+  <h3>{{status.currentName}}</h3>
+  <p>{{status.currentDescription}}</p>
+</p-card>
+<div *ngIf="!status.isCompleted" class="scan-button-container">
+  <button pButton id="scan-button" label="Scannen" icon="pi pi-camera" (click)="scanner.start()"></button>
+  <app-scanner #scanner (onSuccess)="onScanSuccess($event)" header="QR Code des Ortes Scannen"></app-scanner>
+</div>

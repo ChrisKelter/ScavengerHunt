@@ -1,6 +1,8 @@
 import {Component, OnInit} from '@angular/core';
 import {AuthenticationService} from "../../service/authentication.service";
 import {Router} from "@angular/router";
+import {MenuItem} from "primeng/api";
+import {Menu} from "primeng/menu";
 
 @Component({
   selector: 'app-menu',
@@ -8,7 +10,8 @@ import {Router} from "@angular/router";
   styleUrls: ['./menu.component.scss']
 })
 export class MenuComponent implements OnInit {
-
+  items: MenuItem[] | any;
+  logoutMenu: MenuItem[] | any;
   name: string = ""
   isAdmin=false;
 
@@ -16,12 +19,29 @@ export class MenuComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.authService.getName().subscribe(name => this.name = name)
-    this.authService.isAdmin().subscribe(isAdmin=>this.isAdmin=isAdmin)
+    this.authService.getName().subscribe(name => this.name = name);
+    this.authService.isAdmin().subscribe(isAdmin=>this.isAdmin=isAdmin);
+
+    this.items = [
+      {
+        label:'Orte',
+        icon:'pi pi-fw pi-map-marker',
+        routerLink: '/secured/admin/places',
+        visible: this.isAdmin
+      }
+    ];
+
+    this.logoutMenu = [
+      {
+        label:'Abmelden',
+        icon:'pi pi-fw pi-sign-out',
+        command: () => { this.doLogout() },
+      }
+    ];
   }
 
   doLogout() {
-    this.authService.logout()
+    this.authService.logout();
     this.router.navigate(['/login']);
   }
 }

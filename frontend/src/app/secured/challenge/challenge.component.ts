@@ -6,6 +6,7 @@ import {ChallengeStatus} from "../../model/ChallengeStatus";
  import {Subscription} from "rxjs";
  import {Router} from "@angular/router";
  import {environment} from "../../../environments/environment";
+ import {MenuItem} from "primeng/api";
 
 @Component({
   selector: 'app-challenge',
@@ -45,16 +46,7 @@ export class ChallengeComponent implements OnInit, OnDestroy {
     )
   }
 
-  onScanSuccess(qr: string) {
-    this.challengeService.handIn(qr).subscribe((success)=>{
-      if(success) this.loadStatus()
-      else console.log("invalid code")
-    })
-  }
-
-
-
-  // NEW
+   // NEW
   private syncDataWithChildComponent() {
     this.dataSubscription = this.challengeDataRouteService.notifyParent$.subscribe(sync => {
       if (sync && this.status) {

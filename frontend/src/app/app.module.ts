@@ -33,6 +33,15 @@ import {AccordionModule} from "primeng/accordion";
 import {InjectableRxStompConfig, RxStompService, rxStompServiceFactory} from "@stomp/ng2-stompjs";
 import {RxStompConfig} from "./stomp.config";
 import { LobbyComponent } from './secured/challenge/lobby/lobby.component';
+import { WelcomeComponent } from './secured/welcome/welcome.component';
+import { ChallengeMenuComponent } from './secured/challenge/challenge-menu/challenge-menu.component';
+import {AvatarModule} from 'primeng/avatar';
+import {AvatarGroupModule} from 'primeng/avatargroup';
+import {SplitButtonModule} from 'primeng/splitbutton';
+import {MenuModule} from 'primeng/menu';
+import {PanelModule} from "primeng/panel";
+import { FinishedComponent } from './secured/challenge/finished/finished.component';
+import { FindPlaceComponent } from './secured/challenge/find-place/find-place.component';
 
 @NgModule({
   declarations: [
@@ -47,6 +56,10 @@ import { LobbyComponent } from './secured/challenge/lobby/lobby.component';
     ChallengeComponent,
     ScannerComponent,
     LobbyComponent,
+    WelcomeComponent,
+    ChallengeMenuComponent,
+    FinishedComponent,
+    FindPlaceComponent,
   ],
     imports: [
         AuthModule,
@@ -68,6 +81,11 @@ import { LobbyComponent } from './secured/challenge/lobby/lobby.component';
         DialogModule,
         ZXingScannerModule,
         AccordionModule,
+      AvatarModule,
+      AvatarGroupModule,
+      SplitButtonModule,
+      MenuModule,
+      PanelModule
     ],
   providers: [
     {provide: PROTECTED_FALLBACK_PAGE_URI, useValue: '/secured'},
