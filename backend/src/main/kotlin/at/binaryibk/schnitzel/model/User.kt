@@ -13,6 +13,9 @@ class User(
     var username: String,
     @JsonIgnore
     var encodedPassword: String,
+    
+    @ManyToOne
+    var subject: Subject,
 
     @Enumerated(EnumType.STRING)
     @ElementCollection(fetch = FetchType.EAGER)

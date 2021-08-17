@@ -16,7 +16,7 @@ class AuthController(private val userService: UserService, private val authentic
 
     @PostMapping("register")
     fun register(@RequestBody request: RegisterRequest) =
-        userService.create(request.username, request.password)
+        userService.create(request.username, request.password, request.subject)
 
     @PostMapping("refresh")
     fun refresh(@RequestBody refreshRequest: RefreshRequest): AuthResponse =
@@ -25,7 +25,7 @@ class AuthController(private val userService: UserService, private val authentic
 }
 
 data class RefreshRequest(val refreshToken: String)
-data class RegisterRequest(val username: String, val password: String)
+data class RegisterRequest(val username: String, val password: String, val subject: Long)
 
 open class InvalidInputException(message: String = "Invalid Input") :
     ResponseStatusException(HttpStatus.UNPROCESSABLE_ENTITY, message)

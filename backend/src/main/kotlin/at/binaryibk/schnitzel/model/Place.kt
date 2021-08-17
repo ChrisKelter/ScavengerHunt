@@ -2,13 +2,10 @@ package at.binaryibk.schnitzel.model
 
 import org.hibernate.annotations.ColumnDefault
 import java.io.Serializable
-import javax.persistence.Column
-import javax.persistence.Entity
-import javax.persistence.GeneratedValue
-import javax.persistence.Id
+import javax.persistence.*
 
 @Entity
-data class Place(
+class Place(
     @Id
     @GeneratedValue
     val id: Long,
@@ -21,14 +18,21 @@ data class Place(
     @Column(unique = true)
     val qr: String,
 
+    @ManyToOne
+    val subject: Subject,
+
     @ColumnDefault("false")
     val isLast: Boolean = false,
 ) : Serializable {
-    override fun equals(other: Any?) = when {
-        this === other -> true
-        javaClass != other?.javaClass -> false
-        else -> id == (other as Place).id
-    }
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (javaClass != other?.javaClass) return false
 
-    override fun hashCode(): Int = id.hashCode()
+        other as Place
+
+        if (id != other.id) return false
+
+        return true
+    }
+    override fun hashCode() = id.hashCode()
 }

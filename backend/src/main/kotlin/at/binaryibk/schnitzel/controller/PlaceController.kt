@@ -8,7 +8,8 @@ import org.springframework.web.bind.annotation.*
 @RequestMapping("api/admin/place")
 class PlaceController(val placeService: PlaceService) {
     @GetMapping
-    fun load() = placeService.findAll()
+    fun load(@RequestParam(required = false) subjectId: Long? = null) =
+        if (subjectId != null) placeService.findBySubject(subjectId) else placeService.findAll()
 
     @PostMapping
     fun create(@RequestBody place: Place) = placeService.create(place)

@@ -12,7 +12,20 @@ class Challenge(
     val places: List<Place>,
 
     var current: Int = 0
-)
+){
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (javaClass != other?.javaClass) return false
+
+        other as Challenge
+
+        if (username != other.username) return false
+
+        return true
+    }
+
+    override fun hashCode() = username.hashCode()
+}
 
 val Challenge.currentPlace get() = if (isCompleted) null else places[current]
 
