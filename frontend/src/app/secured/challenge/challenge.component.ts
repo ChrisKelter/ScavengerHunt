@@ -1,4 +1,4 @@
- import {Component, OnInit} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {ChallengeService} from "../../service/challenge.service";
 import {ChallengeStatus} from "../../model/ChallengeStatus";
 
@@ -9,6 +9,7 @@ import {ChallengeStatus} from "../../model/ChallengeStatus";
 })
 export class ChallengeComponent implements OnInit {
   status: ChallengeStatus | null = null;
+  error: string | null = null;
 
   constructor(private challengeService: ChallengeService) {
   }
@@ -18,15 +19,19 @@ export class ChallengeComponent implements OnInit {
   }
 
   private loadStatus() {
+    this.error = null
     this.challengeService.status().subscribe(
       (status) => this.status = status,
-      (error) => console.error(error)
+      (error) => {
+        this.error = error.error?.message ?? error.error ?? error
+        console.error(error)
+      }
     )
   }
 
   onScanSuccess(qr: string) {
-    this.challengeService.handIn(qr).subscribe((success)=>{
-      if(success) this.loadStatus()
+    this.challengeService.handIn(qr).subscribe((success) => {
+      if (success) this.loadStatus()
       else console.log("invalid code")
     })
   }

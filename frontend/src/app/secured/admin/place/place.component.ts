@@ -3,6 +3,8 @@ import {Place} from "../../../model/Place";
 import {PlaceService} from "../../../service/place.service";
 import {Table} from "primeng/table";
 import {ScannerComponent} from "../../../scanner/scanner.component";
+import {SubjectService} from "../../../service/subject.service";
+import {Subject} from "../../../model/Subject";
 
 @Component({
   selector: 'app-places',
@@ -11,8 +13,9 @@ import {ScannerComponent} from "../../../scanner/scanner.component";
 })
 export class PlaceComponent implements OnInit {
   loading: boolean = false;
+  subjects: Subject[] = [];
 
-  constructor(private placeService: PlaceService) {
+  constructor(private placeService: PlaceService, private subjectService:SubjectService) {
   }
 
   places: Place[] = []
@@ -29,6 +32,9 @@ export class PlaceComponent implements OnInit {
       result => this.places = result,
       error => console.error(error),
       () => this.loading = false)
+    this.subjectService.loadAll().subscribe(
+      result=>this.subjects = result
+    )
   }
 
   onRowEditSave(place: Place, ri: number) {
@@ -36,13 +42,14 @@ export class PlaceComponent implements OnInit {
       this.places[ri] = success
       delete this.clonedPlaces[place.id]
     }, (error) => {
+      console.error(error)
       delete this.clonedPlaces[place.id]
       if (place.id < 0) this.removePlace(place)
       else this.places[ri] = place
     })
   }
 
-  onRowEditInit(place: Place, ri: number) {
+  onRowEditInit(place: Place) {
     this.clonedPlaces[place.id] = place
   }
 
@@ -55,7 +62,7 @@ export class PlaceComponent implements OnInit {
     let place = new Place(-Math.random());
     dt.value.push(place)
     dt.initRowEdit(place)
-    this.onRowEditInit(place, dt.value.length)
+    this.onRowEditInit(place)
   }
 
   onDelete(place: Place) {

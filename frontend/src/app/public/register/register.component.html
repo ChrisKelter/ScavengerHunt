@@ -5,6 +5,9 @@
         <input id="username" name="username" type="text" autocomplete="username" required ngModel pInputText>
         <label for="username">Username</label>
       </span>
+
+      <p-dropdown id="subject" name="subject" [options]="subjects" ngModel placeholder="Studienrichtung" optionLabel="name"></p-dropdown>
+
       <span class="p-float-label">
         <input id="password" name="password" type="password" autocomplete="new-password" required minlength="6" ngModel
                pInputText>

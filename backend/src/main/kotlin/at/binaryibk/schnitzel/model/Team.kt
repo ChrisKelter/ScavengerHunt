@@ -12,7 +12,7 @@ class Team(
     @OneToMany(mappedBy = "team", cascade = [CascadeType.ALL])
     val users: MutableSet<User> = mutableSetOf(),
 
-    @OneToOne
+    @OneToOne(cascade = [CascadeType.ALL],orphanRemoval = true)
     var challenge: Challenge? = null,
 
     @Id

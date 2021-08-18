@@ -2,6 +2,8 @@ import {Component, OnInit} from '@angular/core';
 import {NgForm} from "@angular/forms";
 import {AuthenticationService, RegisterRequest} from "../../service/authentication.service";
 import {Router} from "@angular/router";
+import {SubjectService} from "../../service/subject.service";
+import {Subject} from "../../model/Subject";
 
 @Component({
   selector: 'app-register',
@@ -11,11 +13,15 @@ import {Router} from "@angular/router";
 export class RegisterComponent implements OnInit {
   error: null | string = null;
   loading = false;
+  subjects: Subject[] = [];
 
-  constructor(private authService: AuthenticationService, private router: Router) {
+  constructor(private authService: AuthenticationService, private subjectService: SubjectService, private router: Router) {
   }
 
   ngOnInit(): void {
+    this.subjectService.loadAll().subscribe(
+      value => this.subjects = value
+    )
   }
 
   onSubmit(form: NgForm) {
@@ -24,14 +30,14 @@ export class RegisterComponent implements OnInit {
       this.error = "Passwörter stimmen nicht überein";
       return;
     }
-    if (!form.value.subjectId) {
+    if (!form.value.subject?.id) {
       this.error = "Studienrichtung benötigt";
       return;
     }
 
     this.error = null
     this.loading = true
-    let registerRequest = new RegisterRequest(form.value.username, form.value.password, form.value.subjectId);
+    let registerRequest = new RegisterRequest(form.value.username, form.value.password, form.value.subject.id);
     this.authService.register(registerRequest).subscribe(() => {
         this.router.navigate(["login"])
       }, error => {

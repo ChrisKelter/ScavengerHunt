@@ -1,5 +1,5 @@
-<p-progressBar *ngIf="status==null" mode="indeterminate"></p-progressBar>
-
+<p-progressBar *ngIf="status==null && error==null" mode="indeterminate"></p-progressBar>
+<p>{{error}}</p>
 <main *ngIf="status!=null">
   <p-card *ngIf="status.isCompleted" style="text-align: center"><strong>🎉 Gratuliere du hast alle Orte gefunden! 🎉</strong></p-card>
 

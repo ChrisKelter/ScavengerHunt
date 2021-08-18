@@ -30,6 +30,7 @@ import {BrowserAnimationsModule} from "@angular/platform-browser/animations";
 import {ZXingScannerModule} from "@zxing/ngx-scanner";
 import { ScannerComponent } from './scanner/scanner.component';
 import {AccordionModule} from "primeng/accordion";
+import {DropdownModule} from "primeng/dropdown";
 
 @NgModule({
   declarations: [
@@ -64,6 +65,7 @@ import {AccordionModule} from "primeng/accordion";
         DialogModule,
         ZXingScannerModule,
         AccordionModule,
+        DropdownModule,
     ],
   providers: [
     {provide: PROTECTED_FALLBACK_PAGE_URI, useValue: '/secured'},

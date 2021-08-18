@@ -16,6 +16,9 @@ class DataLoader(private val userService: UserService, private val placeService:
 
         if(subjectService.findAll().isEmpty()){
             subjectService.create(Subject("Informatik"))
+            subjectService.create(Subject("Mathemathik"))
+            subjectService.create(Subject("Biologie"))
+            subjectService.create(Subject("Physik"))
         }
         val subject = subjectService.findAll().first()
 

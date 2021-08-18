@@ -6,6 +6,7 @@
       <tr>
         <th>Name</th>
         <th>Beschreibung</th>
+        <th>Studienrichtung</th>
         <th>Letzter</th>
         <th>QR</th>
         <th></th>
@@ -36,6 +37,17 @@
           </p-cellEditor>
         </td>
         <td>
+          <span class="p-column-title">Studienrichtung</span>
+          <p-cellEditor>
+            <ng-template pTemplate="input">
+              <p-dropdown id="subject" name="subject" [options]="subjects" [(ngModel)]="place.subject" placeholder="Studienrichtung" optionLabel="name"></p-dropdown>
+            </ng-template>
+            <ng-template pTemplate="output">
+              {{place.subject.name}}
+            </ng-template>
+          </p-cellEditor>
+        </td>
+        <td>
           <span class="p-column-title">Letzter</span>
           <p-cellEditor>
             <ng-template pTemplate="input">
@@ -61,7 +73,7 @@
         </td>
         <td>
           <button *ngIf="!editing" pButton type="button" pInitEditableRow icon="pi pi-pencil"
-                  (click)="onRowEditInit(place,ri)" class="p-button-rounded p-button-text"></button>
+                  (click)="onRowEditInit(place)" class="p-button-rounded p-button-text"></button>
           <button *ngIf="editing" pButton type="button" pSaveEditableRow icon="pi pi-check"
                   (click)="onRowEditSave(place, ri)"
                   class="p-button-rounded p-button-text p-button-success p-mr-2"></button>
