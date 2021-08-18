@@ -5,10 +5,31 @@
   <p>Nachdem ihr das Spiel gestartet habt müsst ihr alle Orte der Reihe nach finden. An jedem Ort befindet sich ein QR-Code. Wenn dieser eingescannt wird bekommt ihr die Beschreibung zum nächsten Ort.</p>
   <div class="grid">
     <div class="col team-buttons">
-      <p-button label="Neues Team erstellen" icon="pi pi-users" [loading]="createAction" (onClick)="doCreate()"></p-button>
+      <p-button label="Neues Team erstellen" icon="pi pi-users" (onClick)="createOP.toggle($event)"></p-button>
     </div>
     <div class="col team-buttons">
-      <p-button label="Einem Team beitreten" icon="pi pi-user-plus" [loading]="joinAction" (onClick)="doJoin()"></p-button>
+      <p-button label="Einem Team beitreten" icon="pi pi-user-plus" (click)="joinOP.toggle($event)"></p-button>
     </div>
   </div>
 </p-panel>
+
+<p-overlayPanel #joinOP>
+  <ng-template pTemplate>
+    <h3>Team beitreten</h3>
+    <div class="p-inputgroup">
+      <input type="text" pInputText placeholder="Zugangscode">
+      <button type="button" pButton pRipple label="QR Code" icon="pi pi-camera"></button>
+    </div>
+    <p-button styleClass="mt-3" label="Beitreten" icon="pi pi-check" [loading]="joinAction" (click)="doJoin()"></p-button>
+  </ng-template>
+</p-overlayPanel>
+
+<p-overlayPanel #createOP>
+  <ng-template pTemplate>
+    <h3>Neues Team erstellen</h3>
+    <div>
+      <input pInputText type="text" placeholder="Name">
+    </div>
+    <p-button styleClass="mt-3" label="Erstellen" icon="pi pi-check" [loading]="createAction" (click)="doCreate()"></p-button>
+  </ng-template>
+</p-overlayPanel>

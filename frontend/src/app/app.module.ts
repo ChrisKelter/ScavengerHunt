@@ -42,6 +42,7 @@ import {MenuModule} from 'primeng/menu';
 import {PanelModule} from "primeng/panel";
 import { FinishedComponent } from './secured/challenge/finished/finished.component';
 import { FindPlaceComponent } from './secured/challenge/find-place/find-place.component';
+import {OverlayPanelModule} from 'primeng/overlaypanel';
 
 @NgModule({
   declarations: [
@@ -85,7 +86,8 @@ import { FindPlaceComponent } from './secured/challenge/find-place/find-place.co
       AvatarGroupModule,
       SplitButtonModule,
       MenuModule,
-      PanelModule
+      PanelModule,
+      OverlayPanelModule
     ],
   providers: [
     {provide: PROTECTED_FALLBACK_PAGE_URI, useValue: '/secured'},
