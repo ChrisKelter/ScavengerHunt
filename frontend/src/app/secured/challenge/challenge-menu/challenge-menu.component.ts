@@ -1,7 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit, Output, EventEmitter} from '@angular/core';
 import {MenuItem} from "primeng/api";
 import {AuthenticationService} from "../../../service/authentication.service";
 import {Router} from "@angular/router";
+import {SelectedMenuItem} from "./SelectedMenuItem";
 
 @Component({
   selector: 'app-challenge-menu',
@@ -12,6 +13,7 @@ export class ChallengeMenuComponent implements OnInit {
   items: MenuItem[] | any;
   logoutMenu: MenuItem[] | any;
   name: string | undefined;
+  @Output() selectedMenuItem = new EventEmitter<SelectedMenuItem>();
 
   constructor(private authService: AuthenticationService,
               private router: Router) { }
@@ -23,22 +25,27 @@ export class ChallengeMenuComponent implements OnInit {
       {
         label:'Campuskarte',
         icon:'pi pi-fw pi-map',
+        command: () => { this.selectedMenuItem.emit(SelectedMenuItem.MAP); }
+      },
+      {
+        label:'Anleitung',
+        icon:'pi pi-fw pi-question-circle',
+        command: () => { this.selectedMenuItem.emit(SelectedMenuItem.MANUAL) }
       },
       {
         label:'Teamzugangscode',
         icon:'pi pi-fw pi-key',
+        command: () => { this.selectedMenuItem.emit(SelectedMenuItem.CODE) }
       },
       {
         label:'Team verlassen',
         icon:'pi pi-fw pi-user-minus',
+        command: () => { this.selectedMenuItem.emit(SelectedMenuItem.LEAVE) }
       },
       {
         label:'Spiel beenden',
         icon:'pi pi-fw pi-power-off',
-      },
-      {
-        label:'Anleitung',
-        icon:'pi pi-fw pi-question-circle'
+        command: () => { this.selectedMenuItem.emit(SelectedMenuItem.QUIT) }
       }
     ];
 

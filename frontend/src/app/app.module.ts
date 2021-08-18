@@ -43,6 +43,11 @@ import {PanelModule} from "primeng/panel";
 import { FinishedComponent } from './secured/challenge/finished/finished.component';
 import { FindPlaceComponent } from './secured/challenge/find-place/find-place.component';
 import {OverlayPanelModule} from 'primeng/overlaypanel';
+import {SidebarModule} from "primeng/sidebar";
+import {TabViewModule} from "primeng/tabview";
+import {NgxImageZoomModule} from "ngx-image-zoom";
+import {GMapModule} from "primeng/gmap";
+import {ConfirmDialogModule} from 'primeng/confirmdialog';
 
 @NgModule({
   declarations: [
@@ -87,7 +92,12 @@ import {OverlayPanelModule} from 'primeng/overlaypanel';
       SplitButtonModule,
       MenuModule,
       PanelModule,
-      OverlayPanelModule
+      OverlayPanelModule,
+      SidebarModule,
+      TabViewModule,
+      NgxImageZoomModule,
+      GMapModule,
+      ConfirmDialogModule
     ],
   providers: [
     {provide: PROTECTED_FALLBACK_PAGE_URI, useValue: '/secured'},

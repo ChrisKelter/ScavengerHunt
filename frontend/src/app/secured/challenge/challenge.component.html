@@ -1,6 +1,33 @@
-<app-challenge-menu></app-challenge-menu>
+<p-confirmDialog [style]="{width: '50vw'}" [baseZIndex]="10000" rejectButtonStyleClass="p-button-text"></p-confirmDialog>
+
+<app-challenge-menu (selectedMenuItem)="onMenuClick($event)"></app-challenge-menu>
 <p-progressBar *ngIf="status==null" mode="indeterminate"></p-progressBar>
 
 <main *ngIf="status!=null">
   <router-outlet></router-outlet>
 </main>
+
+<p-sidebar [(visible)]="sidebars.map" [fullScreen]="true" [baseZIndex]="10000">
+  <p-tabView>
+    <p-tabPanel header="Google Maps">
+      <p-gmap [options]="mapOptions" [style]="{'width':'100%','height':'320px'}" ></p-gmap>
+    </p-tabPanel>
+    <p-tabPanel header="Bild">
+      <lib-ngx-image-zoom [magnification]="0.5" [thumbImage]="'/assets/plan-technik-barrierefrei.jpg'"></lib-ngx-image-zoom>
+    </p-tabPanel>
+  </p-tabView>
+</p-sidebar>
+
+<p-sidebar [(visible)]="sidebars.manual" [fullScreen]="true" [baseZIndex]="10000">
+  <h1>Anleitung</h1>
+  <p>Findet der Reihe nach alle Orte. An jedem Ort befindet sich ein QR-Code. Wenn dieser eingescannt wird bekommt ihr die Beschreibung zum nächsten Ort.</p>
+</p-sidebar>
+
+<p-sidebar [(visible)]="sidebars.code" [fullScreen]="true" [baseZIndex]="10000">
+  <h1>Teamzugangscode</h1>
+  <div class="teamcode-box">
+    <qrcode [qrdata]="'123456'" [scale]="8"></qrcode>
+    <h2 class="teamcode">123456</h2>
+  </div>
+
+</p-sidebar>
