@@ -13,28 +13,33 @@ class TeamService(
     private val repository: TeamRepository,
     private val challengeService: ChallengeService
 ) {
-
-    fun create(): String {
+    fun create(name: String): Team {
         val user = authService.current()
         if (user.team != null) throw IllegalStateException("already in a team")
-        val subject = user.subject
 
-        val team = repository.save(Team(subject))
+        if (repository.existsByName(name))
+            throw ResponseStatusException(HttpStatus.BAD_REQUEST, "team with that name already exists")
+
+        val subject = user.subject
+        val team = repository.save(Team(subject, name.trim()))
         team.challenge = challengeService.generateChallenge(subject)
 
+        team.users.add(user)
         user.team = team
 
-        return repository.save(team).id
+        return repository.save(team)
     }
 
-    fun join(teamId: String): String {
+    fun join(teamId: String): Team {
         val user = authService.current()
-        val team = repository.findByIdOrNull(teamId) ?: throw ResponseStatusException(
-            HttpStatus.NOT_FOUND,
-            "team with id doesn't exist"
-        )
+        val team = repository.findByIdOrNull(teamId)
+            ?: throw ResponseStatusException(HttpStatus.NOT_FOUND, "team with id doesn't exist")
+
+        if (team.subject != user.subject)
+            throw ResponseStatusException(HttpStatus.BAD_REQUEST, "cant join team of other subject")
+
         user.team = team
         team.users.add(user)
-        return repository.save(team).id
+        return repository.save(team)
     }
 }

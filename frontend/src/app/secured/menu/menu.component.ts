@@ -1,6 +1,5 @@
 import {Component, OnInit} from '@angular/core';
 import {AuthenticationService} from "../../service/authentication.service";
-import {Router} from "@angular/router";
 
 @Component({
   selector: 'app-menu',
@@ -12,7 +11,7 @@ export class MenuComponent implements OnInit {
   name: string = ""
   isAdmin=false;
 
-  constructor(private authService: AuthenticationService, private router: Router) {
+  constructor(private authService: AuthenticationService) {
   }
 
   ngOnInit(): void {
@@ -22,6 +21,5 @@ export class MenuComponent implements OnInit {
 
   doLogout() {
     this.authService.logout()
-    this.router.navigate(['/login']);
   }
 }

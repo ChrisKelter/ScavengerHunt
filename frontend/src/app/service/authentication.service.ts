@@ -5,6 +5,7 @@ import {Observable, of, throwError} from "rxjs";
 import {AuthService} from "ngx-auth";
 import {UserRole} from "../model/UserRole";
 import {User} from "../model/User";
+import {Router} from "@angular/router";
 
 const accessTokenKey = "accessToken";
 const refreshTokenKey = "refreshToken";
@@ -15,7 +16,7 @@ const jwtBodyKey = "jwtBody"
 })
 export class AuthenticationService implements AuthService {
 
-  constructor(private http: HttpClient) {
+  constructor(private http: HttpClient, private router:Router) {
   }
 
   isAuthorized(): Observable<boolean> {
@@ -71,6 +72,7 @@ export class AuthenticationService implements AuthService {
     sessionStorage.removeItem(accessTokenKey);
     sessionStorage.removeItem(refreshTokenKey);
     sessionStorage.removeItem(jwtBodyKey);
+    this.router.navigate(['/login']);
   }
 
   public isAdmin(){

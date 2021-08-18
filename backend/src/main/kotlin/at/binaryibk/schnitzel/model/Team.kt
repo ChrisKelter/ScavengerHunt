@@ -1,5 +1,6 @@
 package at.binaryibk.schnitzel.model
 
+import com.fasterxml.jackson.annotation.JsonIgnore
 import org.hibernate.annotations.GenericGenerator
 import java.io.Serializable
 import javax.persistence.*
@@ -9,10 +10,13 @@ class Team(
     @ManyToOne
     val subject: Subject,
 
-    @OneToMany(mappedBy = "team", cascade = [CascadeType.ALL])
+    @Column(unique = true)
+    val name: String,
+
+    @OneToMany(mappedBy = "team", cascade = [CascadeType.ALL], fetch = FetchType.EAGER)
     val users: MutableSet<User> = mutableSetOf(),
 
-    @OneToOne(cascade = [CascadeType.ALL],orphanRemoval = true)
+    @OneToOne(cascade = [CascadeType.ALL], orphanRemoval = true)
     var challenge: Challenge? = null,
 
     @Id
