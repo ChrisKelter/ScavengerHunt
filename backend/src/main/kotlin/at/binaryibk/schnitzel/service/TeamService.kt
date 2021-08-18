@@ -4,6 +4,7 @@ import at.binaryibk.schnitzel.model.Team
 import at.binaryibk.schnitzel.repository.TeamRepository
 import org.springframework.data.repository.findByIdOrNull
 import org.springframework.http.HttpStatus
+import org.springframework.messaging.simp.SimpMessagingTemplate
 import org.springframework.stereotype.Service
 import org.springframework.web.server.ResponseStatusException
 
@@ -11,7 +12,8 @@ import org.springframework.web.server.ResponseStatusException
 class TeamService(
     private val authService: AuthService,
     private val repository: TeamRepository,
-    private val challengeService: ChallengeService
+    private val challengeService: ChallengeService,
+    val socketService: SocketService
 ) {
     fun create(name: String): Team {
         val user = authService.current()
@@ -40,6 +42,10 @@ class TeamService(
 
         user.team = team
         team.users.add(user)
-        return repository.save(team)
+        val save = repository.save(team)
+
+        socketService.sendUpdate(teamId)
+
+        return save
     }
 }
