@@ -9,15 +9,15 @@ import {FormsModule} from "@angular/forms";
 import {RegisterComponent} from './public/register/register.component';
 import {AuthenticationService} from "./service/authentication.service";
 import {AUTH_SERVICE, AuthModule, PROTECTED_FALLBACK_PAGE_URI, PUBLIC_FALLBACK_PAGE_URI} from "ngx-auth";
-import { SecuredComponent } from './secured/secured.component';
-import { HelloComponent } from './secured/hello/hello.component';
-import { MenuComponent } from './secured/menu/menu.component';
-import { AdminComponent } from './secured/admin/admin.component';
-import { PlaceComponent } from './secured/admin/place/place.component';
+import {SecuredComponent} from './secured/secured.component';
+import {HelloComponent} from './secured/hello/hello.component';
+import {MenuComponent} from './secured/menu/menu.component';
+import {AdminComponent} from './secured/admin/admin.component';
+import {PlaceComponent} from './secured/admin/place/place.component';
 import {InputTextModule} from "primeng/inputtext";
 import {ButtonModule} from "primeng/button";
 import {CardModule} from "primeng/card";
-import { ChallengeComponent } from './secured/challenge/challenge.component';
+import {ChallengeComponent} from './secured/challenge/challenge.component';
 import {MenubarModule} from "primeng/menubar";
 import {ToolbarModule} from "primeng/toolbar";
 import {TableModule} from "primeng/table";
@@ -28,9 +28,28 @@ import {ProgressBarModule} from "primeng/progressbar";
 import {DialogModule} from "primeng/dialog";
 import {BrowserAnimationsModule} from "@angular/platform-browser/animations";
 import {ZXingScannerModule} from "@zxing/ngx-scanner";
-import { ScannerComponent } from './scanner/scanner.component';
+import {ScannerComponent} from './scanner/scanner.component';
 import {AccordionModule} from "primeng/accordion";
+import {LobbyComponent} from './secured/challenge/lobby/lobby.component';
+import {WelcomeComponent} from './secured/welcome/welcome.component';
+import {ChallengeMenuComponent} from './secured/challenge/challenge-menu/challenge-menu.component';
+import {AvatarModule} from 'primeng/avatar';
+import {AvatarGroupModule} from 'primeng/avatargroup';
+import {SplitButtonModule} from 'primeng/splitbutton';
+import {MenuModule} from 'primeng/menu';
+import {PanelModule} from "primeng/panel";
+import {FinishedComponent} from './secured/challenge/finished/finished.component';
+import {FindPlaceComponent} from './secured/challenge/find-place/find-place.component';
+import {OverlayPanelModule} from 'primeng/overlaypanel';
+import {SidebarModule} from "primeng/sidebar";
+import {TabViewModule} from "primeng/tabview";
+import {NgxImageZoomModule} from "ngx-image-zoom";
+import {GMapModule} from "primeng/gmap";
+import {ConfirmDialogModule} from 'primeng/confirmdialog';
 import {DropdownModule} from "primeng/dropdown";
+import {InjectableRxStompConfig, RxStompService, rxStompServiceFactory} from "@stomp/ng2-stompjs";
+import {RxStompConfig} from "./stomp.config";
+
 
 @NgModule({
   declarations: [
@@ -44,33 +63,51 @@ import {DropdownModule} from "primeng/dropdown";
     PlaceComponent,
     ChallengeComponent,
     ScannerComponent,
+    LobbyComponent,
+    WelcomeComponent,
+    ChallengeMenuComponent,
+    FinishedComponent,
+    FindPlaceComponent,
   ],
-    imports: [
-        AuthModule,
-        BrowserModule,
-        BrowserAnimationsModule,
-        AppRoutingModule,
-        HttpClientModule,
-        FormsModule,
-        InputTextModule,
-        ButtonModule,
-        CardModule,
-        MenubarModule,
-        ToolbarModule,
-        TableModule,
-        CheckboxModule,
-        QRCodeModule,
-        InputTextareaModule,
-        ProgressBarModule,
-        DialogModule,
-        ZXingScannerModule,
-        AccordionModule,
-        DropdownModule,
-    ],
+  imports: [
+    AuthModule,
+    BrowserModule,
+    BrowserAnimationsModule,
+    AppRoutingModule,
+    HttpClientModule,
+    FormsModule,
+    InputTextModule,
+    ButtonModule,
+    CardModule,
+    MenubarModule,
+    ToolbarModule,
+    TableModule,
+    CheckboxModule,
+    QRCodeModule,
+    InputTextareaModule,
+    ProgressBarModule,
+    DialogModule,
+    ZXingScannerModule,
+    AccordionModule,
+    DropdownModule,
+    AvatarModule,
+    AvatarGroupModule,
+    SplitButtonModule,
+    MenuModule,
+    PanelModule,
+    OverlayPanelModule,
+    SidebarModule,
+    TabViewModule,
+    NgxImageZoomModule,
+    GMapModule,
+    ConfirmDialogModule
+  ],
   providers: [
     {provide: PROTECTED_FALLBACK_PAGE_URI, useValue: '/secured'},
     {provide: PUBLIC_FALLBACK_PAGE_URI, useValue: '/login'},
     {provide: AUTH_SERVICE, useClass: AuthenticationService},
+    {provide: InjectableRxStompConfig, useValue: RxStompConfig},
+    {provide: RxStompService, useFactory: rxStompServiceFactory, deps: [InjectableRxStompConfig]}
   ], bootstrap: [AppComponent]
 })
 export class AppModule {

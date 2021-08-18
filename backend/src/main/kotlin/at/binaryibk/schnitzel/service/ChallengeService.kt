@@ -5,6 +5,7 @@ import at.binaryibk.schnitzel.model.*
 import at.binaryibk.schnitzel.repository.ChallengeRepository
 import org.springframework.data.repository.findByIdOrNull
 import org.springframework.http.HttpStatus
+import org.springframework.messaging.simp.SimpMessagingTemplate
 import org.springframework.stereotype.Service
 import org.springframework.web.server.ResponseStatusException
 
@@ -12,7 +13,8 @@ import org.springframework.web.server.ResponseStatusException
 class ChallengeService(
     private val repository: ChallengeRepository,
     private val authService: AuthService,
-    private val placeService: PlaceService
+    private val placeService: PlaceService,
+    private val socketMessageTemplate: SimpMessagingTemplate
 ) {
     fun status(): ChallengeStatus {
         val team =
@@ -40,14 +42,19 @@ class ChallengeService(
     }
 
     fun handIn(qr: String): Boolean {
-        val username = authService.current().username
-        val challenge: Challenge = repository.findByIdOrNull(username) ?: return false
+        val user = authService.current()
+
+        val team = user.team ?: throw ResponseStatusException(HttpStatus.BAD_REQUEST, "must join team first")
+        val challenge = team.challenge?:throw ResponseStatusException(HttpStatus.BAD_REQUEST, "must start challenge first")
         val currentQr = challenge.currentPlace?.qr ?: return false
 
         if (qr != currentQr) return false
 
         challenge.current++
         repository.save(challenge)
+
+        socketMessageTemplate.convertAndSend("/topic/game/" + team.id, "update");
+
         return true
     }
 }

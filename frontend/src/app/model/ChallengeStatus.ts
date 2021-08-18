@@ -4,7 +4,8 @@ export class ChallengeStatus {
     readonly currentDescription: string | null,
     readonly completedPlaces: string[],
     readonly total: number,
-    readonly isCompleted: boolean
+    readonly isCompleted: boolean,
+    readonly teamId: string
   ) {
   }
 }

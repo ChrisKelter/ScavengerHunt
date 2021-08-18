@@ -11,6 +11,10 @@ import {UserRole} from "./model/UserRole";
 import {PlaceComponent} from "./secured/admin/place/place.component";
 import {RegisterComponent} from "./public/register/register.component";
 import {ChallengeComponent} from "./secured/challenge/challenge.component";
+import {WelcomeComponent} from "./secured/welcome/welcome.component";
+import {LobbyComponent} from "./secured/challenge/lobby/lobby.component";
+import {FinishedComponent} from "./secured/challenge/finished/finished.component";
+import {FindPlaceComponent} from "./secured/challenge/find-place/find-place.component";
 
 const routes: Routes = [
 
@@ -20,12 +24,17 @@ const routes: Routes = [
     path: 'secured', component: SecuredComponent, canActivate: [ProtectedGuard], canActivateChild: [ProtectedGuard],
     children: [
       {path: 'hello', component: HelloComponent},
-      {path: 'challenge', component: ChallengeComponent},
+      {path: 'welcome', component: WelcomeComponent},
+      {path: 'challenge', component: ChallengeComponent, children: [
+          {path: 'lobby', component: LobbyComponent},
+          {path: 'place', component: FindPlaceComponent},
+          {path: 'finished', component: FinishedComponent}
+        ]},
       {path: 'admin', component: AdminComponent, canActivate: [AdminGuard], canActivateChild:[AdminGuard], children: [
           {path: 'places', component: PlaceComponent},
           {path: '**', redirectTo: 'places'}
         ]},
-      {path: '**', redirectTo: 'challenge'}
+      {path: '**', redirectTo: 'welcome'}
     ]
   },
   {path: '**', redirectTo: 'secured/admin'},
