@@ -4,6 +4,8 @@ import {Subscription} from "rxjs";
 import {ChallengeStatus} from "../../../model/ChallengeStatus";
 import {ChallengeService} from "../../../service/challenge.service";
 import {Router} from "@angular/router";
+import {Team} from "../../../model/Team";
+import {TeamService} from "../../../service/team.service";
 
 @Component({
   selector: 'app-lobby',
@@ -13,11 +15,12 @@ import {Router} from "@angular/router";
 export class LobbyComponent implements OnInit, OnDestroy  {
   dataSubscription: Subscription | any;
   status: ChallengeStatus | any;
-  player: string[] = ['Test', 'Test2', 'Test3'];
+  team: Team | any;
 
   constructor(private challengeDataRouteService: ChallengeDataRouteService,
               private challengeSerivce: ChallengeService,
-              private router: Router) { }
+              private router: Router,
+              private teamService: TeamService) { }
 
   ngOnInit(): void {
     this.loadCurrentChallengeStatus();
@@ -32,7 +35,7 @@ export class LobbyComponent implements OnInit, OnDestroy  {
     this.dataSubscription = this.challengeDataRouteService.challengeStatus$.subscribe(status => {
       if (status) {
         this.status = status;
-        // TODO load player of current challenge
+        this.teamService.load().subscribe(t => this.team = t);
       }
     });
   }
