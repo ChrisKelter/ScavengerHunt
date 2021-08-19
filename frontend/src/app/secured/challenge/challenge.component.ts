@@ -162,7 +162,7 @@ export class ChallengeComponent implements OnInit, OnDestroy {
 
   renderMap(): void {
     if (!this.osMap) {
-      this.osMap = Leaflet.map("map").setView([47.2640784, 11.3443807], 16);
+      this.osMap = Leaflet.map("map").setView([47.2640784, 11.3443807], 16.4);
       Leaflet.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         attribution:
           '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
