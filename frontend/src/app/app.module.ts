@@ -43,8 +43,6 @@ import {FindPlaceComponent} from './secured/challenge/find-place/find-place.comp
 import {OverlayPanelModule} from 'primeng/overlaypanel';
 import {SidebarModule} from "primeng/sidebar";
 import {TabViewModule} from "primeng/tabview";
-import {NgxImageZoomModule} from "ngx-image-zoom";
-import {GMapModule} from "primeng/gmap";
 import {ConfirmDialogModule} from 'primeng/confirmdialog';
 import {DropdownModule} from "primeng/dropdown";
 import {InjectableRxStompConfig, RxStompService, rxStompServiceFactory} from "@stomp/ng2-stompjs";
@@ -99,8 +97,6 @@ import {LeafletModule} from "@asymmetrik/ngx-leaflet";
     OverlayPanelModule,
     SidebarModule,
     TabViewModule,
-    NgxImageZoomModule,
-    GMapModule,
     ConfirmDialogModule,
     ReactiveFormsModule,
     LeafletModule
