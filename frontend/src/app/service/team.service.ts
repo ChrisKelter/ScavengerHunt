@@ -27,4 +27,8 @@ export class TeamService {
     return this.http.put('/api/team', id);
   }
 
+  load(): Observable<Team> {
+    return this.http.get<Team>('/api/team');
+  }
+
 }
