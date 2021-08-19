@@ -2,9 +2,9 @@ package at.binaryibk.schnitzel.service
 
 import at.binaryibk.schnitzel.model.Team
 import at.binaryibk.schnitzel.repository.TeamRepository
+import logger
 import org.springframework.data.repository.findByIdOrNull
 import org.springframework.http.HttpStatus
-import org.springframework.messaging.simp.SimpMessagingTemplate
 import org.springframework.stereotype.Service
 import org.springframework.web.server.ResponseStatusException
 
@@ -48,4 +48,7 @@ class TeamService(
 
         return save
     }
+
+    fun getCurrent(): Team =
+        authService.current().team ?: throw ResponseStatusException(HttpStatus.NOT_FOUND, "user is in no team")
 }

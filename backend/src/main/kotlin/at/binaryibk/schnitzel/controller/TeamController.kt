@@ -19,4 +19,9 @@ class TeamController(private val teamService: TeamService) {
         val team = teamService.join(id)
         return TeamResponse(team)
     }
+
+    @GetMapping
+    fun getCurrent():TeamResponse{
+        return TeamResponse(teamService.getCurrent())
+    }
 }
