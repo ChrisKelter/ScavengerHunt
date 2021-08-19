@@ -20,7 +20,7 @@ export class ChallengeService {
   }
 
   start(): Observable<ChallengeStatus> {
-    return this.http.put<ChallengeStatus>('api/challenge/start', null);
+    return this.http.put<ChallengeStatus>('api/challenge', {});
   }
 
   quit(): Observable<ChallengeStatus> {

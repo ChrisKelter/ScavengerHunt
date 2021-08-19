@@ -1,10 +1,7 @@
 package at.binaryibk.schnitzel.service
 
 import at.binaryibk.schnitzel.dto.ChallengeStatus
-import at.binaryibk.schnitzel.model.Challenge
-import at.binaryibk.schnitzel.model.Place
-import at.binaryibk.schnitzel.model.Subject
-import at.binaryibk.schnitzel.model.currentPlace
+import at.binaryibk.schnitzel.model.*
 import at.binaryibk.schnitzel.repository.ChallengeRepository
 import org.springframework.http.HttpStatus
 import org.springframework.stereotype.Service
@@ -53,10 +50,23 @@ class ChallengeService(
         if (qr != currentQr) return false
 
         challenge.current++
-        repository.save(challenge)
+        if (challenge.isCompleted) challenge.state = State.FINISHED
 
+        repository.save(challenge)
         socketService.sendUpdate(team.id)
 
         return true
+    }
+
+    fun start() {
+        val user = authService.current()
+
+        val team = user.team ?: throw ResponseStatusException(HttpStatus.BAD_REQUEST, "must join team first")
+        val challenge =
+            team.challenge ?: throw ResponseStatusException(HttpStatus.BAD_REQUEST, "must start challenge first")
+
+        challenge.state = State.PLACE;
+        repository.save(challenge);
+        socketService.sendUpdate(team.id);
     }
 }

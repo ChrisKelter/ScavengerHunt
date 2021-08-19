@@ -11,6 +11,9 @@ class Challenge(
 
     var current: Int = 0,
 
+    @Enumerated(EnumType.STRING)
+    var state: State = State.LOBBY,
+
     @Id
     @GeneratedValue
     val id: Long = 0L,
@@ -37,5 +40,9 @@ val Challenge.isCompleted get() = current >= places.size
 val Challenge.totalCount get() = places.size
 
 val Challenge.completedPlaces get() = places.subList(0, current)
+
+enum class State {
+    LOBBY, PLACE, FINISHED;
+}
 
 
