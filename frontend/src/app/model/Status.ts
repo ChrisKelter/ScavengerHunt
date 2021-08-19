@@ -1,5 +1,5 @@
 export enum Status {
   LOBBY = 'LOBBY',
-  CHALLENGE = 'CHALLENGE',
+  PLACE = 'PLACE',
   FINISHED = 'FINISHED'
 }

@@ -1,3 +1,5 @@
+import {Status} from "./Status";
+
 export class ChallengeStatus {
   constructor(
     readonly currentName: string | null,
@@ -5,7 +7,8 @@ export class ChallengeStatus {
     readonly completedPlaces: string[],
     readonly total: number,
     readonly isCompleted: boolean,
-    readonly teamId: string
+    readonly teamId: string,
+    readonly state: Status
   ) {
   }
 }

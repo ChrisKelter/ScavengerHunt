@@ -8,6 +8,8 @@ import {Router} from "@angular/router";
 import {environment} from "../../../environments/environment";
 import {SelectedMenuItem} from "./challenge-menu/SelectedMenuItem";
 import {ConfirmationService} from "primeng/api";
+import {Status} from "../../model/Status";
+import {TeamService} from "../../service/team.service";
 
 @Component({
   selector: 'app-challenge',
@@ -33,7 +35,8 @@ export class ChallengeComponent implements OnInit, OnDestroy {
               private rxStompService: RxStompService,
               private challengeDataRouteService: ChallengeDataRouteService,
               private router: Router,
-              private confirmationService: ConfirmationService) {
+              private confirmationService: ConfirmationService,
+              private teamService: TeamService) {
   }
 
   ngOnInit(): void {
@@ -43,8 +46,6 @@ export class ChallengeComponent implements OnInit, OnDestroy {
       center: {lat: 47.2640784, lng: 11.3443807},
       zoom: 17
     };
-
-    //this.loadStatus();
   }
 
   ngOnDestroy(): void {
@@ -54,14 +55,6 @@ export class ChallengeComponent implements OnInit, OnDestroy {
     }
   }
 
-  private loadStatus() {
-    this.challengeService.status().subscribe(
-      (status) => this.status = status,
-      (error) => console.error(error)
-    )
-  }
-
-   // NEW
   private syncDataWithChildComponent() {
     this.dataSubscription = this.challengeDataRouteService.notifyParent$.subscribe(sync => {
       if (sync && this.status) {
@@ -78,27 +71,21 @@ export class ChallengeComponent implements OnInit, OnDestroy {
         this.challengeDataRouteService.addChallengeStatus(this.status);
         this.redirectChallenge(this.status);
       },
-      error => { this.router.navigate(['/home']) });
+      error => { this.router.navigate(['/secured/welcome']) });
   }
 
   private redirectChallenge(status: ChallengeStatus) {
-    /*switch (game.gameState) {
-      case GameState.LOBBY:
-        this.router.navigate(['/game/lobby']);
+    switch (status.state) {
+      case Status.LOBBY:
+        this.router.navigate(['/secured/challenge/lobby']);
         break;
-      case GameState.CATEGORY_WAIT:
-        this.router.navigate(['/game/category']);
+      case Status.PLACE:
+        this.router.navigate(['/secured/challenge/place']);
         break;
-      case GameState.CATEGORY_RUNNING:
-        this.router.navigate(['/game/question']);
+      case Status.FINISHED:
+        this.router.navigate(['/secured/challenge/finished']);
         break;
-      case GameState.CATEGORY_CHECK:
-        this.router.navigate(['/game/check']);
-        break;
-      case GameState.FINISHED:
-        this.router.navigate(['/game/finished/id']);
-        break;
-    }*/
+    }
   }
 
   private updateStatusBySocket() {
@@ -155,6 +142,25 @@ export class ChallengeComponent implements OnInit, OnDestroy {
       accept: () => { },
       reject: () => { }
     });
+  }
+
+  doQuitChallenge(): void {
+    this.challengeService.quit().subscribe(
+      success => this.router.navigate(['/secured/welcome']),
+      error => {}
+    );
+  }
+
+  doLeaveTeam(): void {
+    if (!this.status?.teamId) {
+      this.router.navigate(['/secured/welcome']);
+      return;
+    }
+
+    this.teamService.leave(this.status.teamId).subscribe(
+      success => this.router.navigate(['/secured/welcome']),
+      error => {}
+    );
   }
 
 }

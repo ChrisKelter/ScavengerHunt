@@ -23,7 +23,7 @@ export class TeamService {
     return this.http.put<Team>("/api/team", {id})
   }
 
-  leave(id: number): Observable<any> {
+  leave(id: string): Observable<any> {
     return this.http.put('/api/team', {id});
   }
 
