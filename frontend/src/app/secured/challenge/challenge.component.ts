@@ -175,5 +175,4 @@ export class ChallengeComponent implements OnInit, OnDestroy {
   resetMap(): void {
     this.osMap.setView([47.2640784, 11.3443807], 16);
   }
-
 }

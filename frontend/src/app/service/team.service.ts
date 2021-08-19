@@ -20,11 +20,11 @@ export class TeamService {
   }
 
   join(id: number): Observable<Team> {
-    return this.http.put<Team>("/api/team", {id})
+    return this.http.put<Team>("/api/team", id)
   }
 
   leave(id: string): Observable<any> {
-    return this.http.put('/api/team', {id});
+    return this.http.put('/api/team', id);
   }
 
 }

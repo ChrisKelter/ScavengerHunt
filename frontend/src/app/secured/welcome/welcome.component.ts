@@ -33,9 +33,8 @@ export class WelcomeComponent implements OnInit {
     this.joinAction = true;
     const id = this.joinForm.get('id')?.value;
     this.teamService.join(id).subscribe(
-      success => {this.router.navigate(['./challange/lobby'])},
-      error => {},
-      () => { },
+      success => {this.router.navigate(['/secured/challenge/lobby'])},
+      error => {}
     );
   }
 
@@ -43,9 +42,8 @@ export class WelcomeComponent implements OnInit {
     this.createAction = true;
     const name = this.createForm.get('name')?.value;
     this.teamService.create(name).subscribe(
-      success => {this.router.navigate(['./challange/lobby'])},
-      error => {},
-      () => {}
+      success => {this.router.navigate(['/secured/challenge/lobby'])},
+      error => {}
     );
   }
 

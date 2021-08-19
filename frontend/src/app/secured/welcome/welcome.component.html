@@ -16,11 +16,13 @@
 <p-overlayPanel #joinOP>
   <ng-template pTemplate>
     <h3>Team beitreten</h3>
-    <div class="p-inputgroup">
-      <input type="text" pInputText placeholder="Zugangscode">
-      <button type="button" pButton pRipple label="QR Code" icon="pi pi-camera"></button>
-    </div>
-    <p-button styleClass="mt-3" label="Beitreten" icon="pi pi-check" [loading]="joinAction" (click)="doJoin()"></p-button>
+    <form [formGroup]="joinForm">
+      <div class="p-inputgroup">
+        <input type="text" pInputText placeholder="Zugangscode" formControlName="id">
+        <button type="button" pButton pRipple label="QR Code" icon="pi pi-camera"></button>
+      </div>
+      <p-button styleClass="mt-3" label="Beitreten" icon="pi pi-check" [loading]="joinAction" (click)="doJoin()"></p-button>
+    </form>
   </ng-template>
 </p-overlayPanel>
 
