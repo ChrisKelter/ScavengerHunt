@@ -9,13 +9,13 @@ import org.springframework.web.bind.annotation.*
 class TeamController(private val teamService: TeamService) {
 
     @PostMapping
-    fun create(@RequestParam name: String): TeamResponse {
+    fun create(@RequestBody name: String): TeamResponse {
         val team = teamService.create(name)
         return TeamResponse(team)
     }
 
     @PutMapping
-    fun join(@RequestParam id: String): TeamResponse {
+    fun join(@RequestBody id: String): TeamResponse {
         val team = teamService.join(id)
         return TeamResponse(team)
     }

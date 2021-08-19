@@ -5,7 +5,7 @@ import {AppRoutingModule} from './app-routing.module';
 import {AppComponent} from './app.component';
 import {HttpClientModule} from "@angular/common/http";
 import {LoginComponent} from './public/login/login.component';
-import {FormsModule} from "@angular/forms";
+import {FormsModule, ReactiveFormsModule} from "@angular/forms";
 import {RegisterComponent} from './public/register/register.component';
 import {AuthenticationService} from "./service/authentication.service";
 import {AUTH_SERVICE, AuthModule, PROTECTED_FALLBACK_PAGE_URI, PUBLIC_FALLBACK_PAGE_URI} from "ngx-auth";
@@ -100,7 +100,8 @@ import {RxStompConfig} from "./stomp.config";
     TabViewModule,
     NgxImageZoomModule,
     GMapModule,
-    ConfirmDialogModule
+    ConfirmDialogModule,
+    ReactiveFormsModule
   ],
   providers: [
     {provide: PROTECTED_FALLBACK_PAGE_URI, useValue: '/secured'},

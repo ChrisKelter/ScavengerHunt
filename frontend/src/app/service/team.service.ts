@@ -12,7 +12,11 @@ export class TeamService {
   }
 
   create(name: string): Observable<Team> {
-    return this.http.post<Team>("/api/team", {name})
+    const team = {
+      name: name
+    }
+
+    return this.http.post<Team>("/api/team", name)
   }
 
   join(id: number): Observable<Team> {

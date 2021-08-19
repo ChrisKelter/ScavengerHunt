@@ -27,9 +27,11 @@
 <p-overlayPanel #createOP>
   <ng-template pTemplate>
     <h3>Neues Team erstellen</h3>
-    <div>
-      <input pInputText type="text" placeholder="Name">
-    </div>
-    <p-button styleClass="mt-3" label="Erstellen" icon="pi pi-check" [loading]="createAction" (click)="doCreate()"></p-button>
+    <form [formGroup]="createForm">
+      <div>
+        <input pInputText type="text" placeholder="Name" formControlName="name" >
+      </div>
+      <p-button styleClass="mt-3" label="Erstellen" icon="pi pi-check" [loading]="createAction" (click)="doCreate()"></p-button>
+    </form>
   </ng-template>
 </p-overlayPanel>
