@@ -1,4 +1,4 @@
-<p-panel header="Lobby">
+<p-panel [header]="'Team: ' + team.name">
   <div class="teamcode-box" *ngIf="status">
     <qrcode [qrdata]="status.teamId" [scale]="5"></qrcode>
     <h2 class="teamcode">{{status.teamId}}</h2>
