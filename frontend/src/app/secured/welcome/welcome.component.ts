@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import {TeamService} from "../../service/team.service";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
+import {Router} from "@angular/router";
 
 @Component({
   selector: 'app-welcome',
@@ -14,7 +15,8 @@ export class WelcomeComponent implements OnInit {
   createForm: FormGroup;
 
   constructor(private teamService: TeamService,
-              private formBuilder: FormBuilder) {
+              private formBuilder: FormBuilder,
+              private router: Router) {
     this.joinForm = this.formBuilder.group({
       id: [undefined, Validators.required]
     });
@@ -31,7 +33,7 @@ export class WelcomeComponent implements OnInit {
     this.joinAction = true;
     const id = this.joinForm.get('id')?.value;
     this.teamService.join(id).subscribe(
-      success => {},
+      success => {this.router.navigate(['./challange/lobby'])},
       error => {},
       () => { },
     );
@@ -41,7 +43,7 @@ export class WelcomeComponent implements OnInit {
     this.createAction = true;
     const name = this.createForm.get('name')?.value;
     this.teamService.create(name).subscribe(
-      success => {},
+      success => {this.router.navigate(['./challange/lobby'])},
       error => {},
       () => {}
     );

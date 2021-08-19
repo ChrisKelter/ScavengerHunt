@@ -18,4 +18,12 @@ export class ChallengeService {
   handIn(qr: string): Observable<boolean> {
     return this.http.post<boolean>("api/challenge", {qr})
   }
+
+  start(): Observable<ChallengeStatus> {
+    return this.http.put<ChallengeStatus>('api/challenge/start', null);
+  }
+
+  quit(): Observable<ChallengeStatus> {
+    return this.http.put<ChallengeStatus>('api/challenge/quit', null);
+  }
 }

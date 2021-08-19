@@ -25,9 +25,9 @@
 
 <p-sidebar [(visible)]="sidebars.code" [fullScreen]="true" [baseZIndex]="10000">
   <h1>Teamzugangscode</h1>
-  <div class="teamcode-box">
-    <qrcode [qrdata]="'123456'" [scale]="8"></qrcode>
-    <h2 class="teamcode">123456</h2>
+  <div class="teamcode-box" *ngIf="status">
+    <qrcode [qrdata]="status.teamId" [scale]="8"></qrcode>
+    <h2 class="teamcode">{{status.teamId}}</h2>
   </div>
 
 </p-sidebar>
