@@ -47,4 +47,9 @@ export class WelcomeComponent implements OnInit {
     );
   }
 
+  onScanSuccess(qr: string) {
+    this.joinForm.get('id')?.setValue(qr);
+    this.doJoin();
+  }
+
 }

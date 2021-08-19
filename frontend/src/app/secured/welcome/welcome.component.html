@@ -19,7 +19,7 @@
     <form [formGroup]="joinForm">
       <div class="p-inputgroup">
         <input type="text" pInputText placeholder="Zugangscode" formControlName="id">
-        <button type="button" pButton pRipple label="QR Code" icon="pi pi-camera"></button>
+        <button type="button" pButton pRipple label="QR Code" icon="pi pi-camera" (click)="scanner.start()"></button>
       </div>
       <p-button styleClass="mt-3" label="Beitreten" icon="pi pi-check" [loading]="joinAction" (click)="doJoin()"></p-button>
     </form>
@@ -37,3 +37,5 @@
     </form>
   </ng-template>
 </p-overlayPanel>
+
+<app-scanner #scanner (onSuccess)="onScanSuccess($event)" header="QR Code des Zugangscodes scannen"></app-scanner>
