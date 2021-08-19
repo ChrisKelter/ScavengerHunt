@@ -1,4 +1,4 @@
-import {Component, ElementRef, OnDestroy, OnInit, Renderer2, ViewChild} from '@angular/core';
+import {Component, OnDestroy, OnInit} from '@angular/core';
 import {ChallengeService} from "../../service/challenge.service";
 import {ChallengeStatus} from "../../model/ChallengeStatus";
 import {ChallengeDataRouteService} from "../../service/challenge-data-route.service";
@@ -36,8 +36,7 @@ export class ChallengeComponent implements OnInit, OnDestroy {
               private challengeDataRouteService: ChallengeDataRouteService,
               private router: Router,
               private confirmationService: ConfirmationService,
-              private teamService: TeamService,
-              private renderer: Renderer2) {
+              private teamService: TeamService) {
   }
 
   ngOnInit(): void {
@@ -124,7 +123,7 @@ export class ChallengeComponent implements OnInit, OnDestroy {
       icon: 'pi pi-exclamation-triangle',
       acceptLabel: 'Ja',
       rejectLabel: 'Nein',
-      accept: () => { },
+      accept: () => this.doLeaveTeam(),
       reject: () => { }
     });
   }
@@ -136,7 +135,7 @@ export class ChallengeComponent implements OnInit, OnDestroy {
       icon: 'pi pi-exclamation-triangle',
       acceptLabel: 'Ja',
       rejectLabel: 'Nein',
-      accept: () => { },
+      accept: () => this.doQuitChallenge(),
       reject: () => { }
     });
   }
@@ -154,7 +153,7 @@ export class ChallengeComponent implements OnInit, OnDestroy {
       return;
     }
 
-    this.teamService.leave(this.status.teamId).subscribe(
+    this.teamService.leave().subscribe(
       success => this.router.navigate(['/secured/welcome']),
       error => {}
     );

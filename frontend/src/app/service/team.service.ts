@@ -12,10 +12,6 @@ export class TeamService {
   }
 
   create(name: string): Observable<Team> {
-    const team = {
-      name: name
-    }
-
     return this.http.post<Team>("/api/team", name)
   }
 
@@ -23,8 +19,8 @@ export class TeamService {
     return this.http.put<Team>("/api/team", id)
   }
 
-  leave(id: string): Observable<any> {
-    return this.http.put('/api/team', id);
+  leave(): Observable<any> {
+    return this.http.delete('/api/team');
   }
 
   load(): Observable<Team> {

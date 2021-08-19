@@ -24,4 +24,9 @@ class TeamController(private val teamService: TeamService) {
     fun getCurrent():TeamResponse{
         return TeamResponse(teamService.getCurrent())
     }
+
+    @DeleteMapping
+    fun leave() {
+        teamService.leave()
+    }
 }
