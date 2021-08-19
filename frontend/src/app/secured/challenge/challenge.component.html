@@ -1,4 +1,4 @@
-<p-confirmDialog [style]="{width: '50vw'}" [baseZIndex]="10000" rejectButtonStyleClass="p-button-text"></p-confirmDialog>
+<p-confirmDialog [breakpoints]="{'960px': '75vw', '640px': '100vw'}" [style]="{width: '50vw'}" [baseZIndex]="10000" rejectButtonStyleClass="p-button-text"></p-confirmDialog>
 
 <app-challenge-menu (selectedMenuItem)="onMenuClick($event)"></app-challenge-menu>
 <p-progressBar *ngIf="status==null" mode="indeterminate"></p-progressBar>
@@ -7,15 +7,12 @@
   <router-outlet></router-outlet>
 </main>
 
-<p-sidebar [(visible)]="sidebars.map" [fullScreen]="true" [baseZIndex]="10000">
-  <p-tabView>
-    <p-tabPanel header="Google Maps">
-      <p-gmap [options]="mapOptions" [style]="{'width':'100%','height':'320px'}" ></p-gmap>
-    </p-tabPanel>
-    <p-tabPanel header="Bild">
-      <lib-ngx-image-zoom [magnification]="0.5" [thumbImage]="'/assets/plan-technik-barrierefrei.jpg'"></lib-ngx-image-zoom>
-    </p-tabPanel>
-  </p-tabView>
+<p-sidebar [(visible)]="sidebars.map" [fullScreen]="true" [baseZIndex]="10000" #mapSidebar (onShow)="renderMap()">
+  <div class="map-header mb-2 flex justify-content-between align-content-center align-items-center">
+    <strong>Campus Technik</strong>
+    <p-button icon="pi pi-map" label="Zurücksetzen" (click)="resetMap()"></p-button>
+  </div>
+  <div id="map" class="map" #osmDiv ></div>
 </p-sidebar>
 
 <p-sidebar [(visible)]="sidebars.manual" [fullScreen]="true" [baseZIndex]="10000">
@@ -24,8 +21,8 @@
 </p-sidebar>
 
 <p-sidebar [(visible)]="sidebars.code" [fullScreen]="true" [baseZIndex]="10000">
-  <h1>Teamzugangscode</h1>
   <div class="teamcode-box" *ngIf="status">
+    <h1>Teamzugangscode</h1>
     <qrcode [qrdata]="status.teamId" [scale]="8"></qrcode>
     <h2 class="teamcode">{{status.teamId}}</h2>
   </div>
