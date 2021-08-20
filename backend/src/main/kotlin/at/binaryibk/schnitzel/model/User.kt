@@ -13,6 +13,8 @@ class User(
     var username: String,
     @JsonIgnore
     var encodedPassword: String,
+    var firstName: String,
+    var lastName: String,
 
     @ManyToOne
     var subject: Subject,

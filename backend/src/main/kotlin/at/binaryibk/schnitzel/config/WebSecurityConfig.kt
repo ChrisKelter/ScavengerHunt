@@ -27,6 +27,7 @@ class WebSecurityConfig(
     override fun configure(http: HttpSecurity) {
         http.run {
             csrf().disable()
+            headers().frameOptions().disable()
 
             sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS)
 

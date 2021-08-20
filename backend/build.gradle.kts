@@ -37,6 +37,7 @@ dependencies {
 	api("io.jsonwebtoken:jjwt-api:0.11.2")
 	runtimeOnly("io.jsonwebtoken:jjwt-impl:0.11.2")
 	runtimeOnly("io.jsonwebtoken:jjwt-jackson:0.11.2")
+	runtimeOnly ("com.h2database:h2")
 }
 
 tasks.withType<KotlinCompile> {

@@ -23,7 +23,7 @@ class UserService(private val repository: UserRepository, private val subjectSer
 
         val encodedPassword = passwordEncoder.encode(password)
 
-        val user = User(username, encodedPassword, subject, roles)
+        val user = User(username, encodedPassword, "", "", subject, roles)
 
         return repository.save(user)
     }
