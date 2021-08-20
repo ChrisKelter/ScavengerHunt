@@ -22,9 +22,6 @@ class DataLoader(private val userService: UserService, private val placeService:
         }
         val subject = subjectService.findAll().first()
 
-        if (!userService.exists("admin")) {
-            userService.create("admin", "Passwd1!", subject.id,  roles = mutableSetOf(UserRole.USER, UserRole.ADMIN))
-        }
         if (placeService.findAll().isEmpty()) {
             ('a'..'f').forEach { name ->
                 placeService.create(Place("Ort $name", "Beschreibung für Ort $name", "$name", subject,name == 'a'))

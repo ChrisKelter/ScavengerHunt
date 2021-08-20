@@ -1,6 +1,7 @@
 package at.binaryibk.schnitzel.service
 
 import at.binaryibk.schnitzel.controller.InvalidInputException
+import at.binaryibk.schnitzel.dto.RegisterRequest
 import at.binaryibk.schnitzel.model.User
 import at.binaryibk.schnitzel.model.UserRole
 import at.binaryibk.schnitzel.repository.UserRepository
@@ -14,16 +15,23 @@ import org.springframework.stereotype.Service
 @Service
 class UserService(private val repository: UserRepository, private val subjectService: SubjectService, private val passwordEncoder: PasswordEncoder) :
     UserDetailsService {
-    fun create(username: String, password: String, subjectId: Long, roles: MutableSet<UserRole> = mutableSetOf(UserRole.USER)): User {
-        if (password.length < 6) throw InvalidInputException("password too short")
-        if (username.isEmpty()) throw InvalidInputException("username required")
-        if (exists(username)) throw InvalidInputException("user already exists")
+    fun create(request: RegisterRequest): User {
+        if (request.password.length < 6) throw InvalidInputException("password too short")
+        if (request.username.isEmpty()) throw InvalidInputException("username required")
+        if (exists(request.username)) throw InvalidInputException("user already exists")
 
-        val subject = subjectService.findById(subjectId) ?: throw InvalidInputException("Subject does not exist")
+        val subject = subjectService.findById(request.subjectId) ?: throw InvalidInputException("Subject does not exist")
 
-        val encodedPassword = passwordEncoder.encode(password)
+        val encodedPassword = passwordEncoder.encode(request.password)
 
-        val user = User(username, encodedPassword, "", "", subject, roles)
+        val user = User(request.username,
+            encodedPassword,
+            request.firstName,
+            request.lastName,
+            request.email,
+            request.mobile,
+            subject,
+            mutableSetOf(UserRole.USER))
 
         return repository.save(user)
     }

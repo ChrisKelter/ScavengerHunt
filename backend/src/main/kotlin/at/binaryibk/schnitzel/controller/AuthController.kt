@@ -18,7 +18,7 @@ class AuthController(private val userService: UserService, private val authentic
 
     @PostMapping("register")
     fun register(@RequestBody request: RegisterRequest) =
-        userService.create(request.username, request.password, request.subjectId)
+        userService.create(request)
 
     @PostMapping("refresh")
     fun refresh(@RequestBody refreshRequest: RefreshRequest): AuthResponse =

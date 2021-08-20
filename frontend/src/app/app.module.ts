@@ -48,7 +48,9 @@ import {DropdownModule} from "primeng/dropdown";
 import {InjectableRxStompConfig, RxStompService, rxStompServiceFactory} from "@stomp/ng2-stompjs";
 import {RxStompConfig} from "./stomp.config";
 import {LeafletModule} from "@asymmetrik/ngx-leaflet";
-
+import {ToastModule} from 'primeng/toast';
+import {MessagesModule} from 'primeng/messages';
+import {MessageModule} from 'primeng/message';
 
 @NgModule({
   declarations: [
@@ -99,7 +101,10 @@ import {LeafletModule} from "@asymmetrik/ngx-leaflet";
     TabViewModule,
     ConfirmDialogModule,
     ReactiveFormsModule,
-    LeafletModule
+    LeafletModule,
+    ToastModule,
+    MessagesModule,
+    MessageModule
   ],
   providers: [
     {provide: PROTECTED_FALLBACK_PAGE_URI, useValue: '/secured'},

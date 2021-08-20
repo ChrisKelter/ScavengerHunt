@@ -111,7 +111,11 @@ export class RegisterRequest{
   constructor(
     readonly username:string,
     readonly password:string,
-    readonly subjectId:number
+    readonly subjectId:number,
+    readonly firstName:string,
+    readonly lastName: string,
+    readonly email: string,
+    readonly mobile: string
   ) {
   }
 }

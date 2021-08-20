@@ -15,6 +15,8 @@ class User(
     var encodedPassword: String,
     var firstName: String,
     var lastName: String,
+    var email: String,
+    var mobile: String,
 
     @ManyToOne
     var subject: Subject,

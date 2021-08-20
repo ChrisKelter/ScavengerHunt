@@ -2,9 +2,11 @@ import {Component, OnInit} from '@angular/core';
 import {NgForm} from "@angular/forms";
 import {AuthenticationService} from "../../service/authentication.service";
 import {Router} from "@angular/router";
+import {MessageService} from "primeng/api";
 
 @Component({
   selector: 'app-login',
+  providers: [MessageService],
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss']
 })
@@ -12,7 +14,9 @@ export class LoginComponent implements OnInit{
   error: string | null = null;
   loading = false;
 
-  constructor(private authService: AuthenticationService, private router: Router) {
+  constructor(private authService: AuthenticationService,
+              private messageService: MessageService,
+              private router: Router) {
   }
 
   ngOnInit(): void {
@@ -28,7 +32,8 @@ export class LoginComponent implements OnInit{
     this.authService.login(form.value.username, form.value.password).subscribe(() => {
       this.navigate()
     }, error => {
-      this.error = "Username oder Passwort inkorrekt"
+      this.messageService.add({severity: 'error', summary: 'Benutzername oder Kennwort falsch', closable: false})
+      form.reset();
       this.loading = false
     })
   }
