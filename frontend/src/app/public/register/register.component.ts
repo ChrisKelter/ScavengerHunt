@@ -67,6 +67,14 @@ export class RegisterComponent implements OnInit {
 
   confirmPasswordValidator(form: FormGroup) {
     const condition = form.get('password')?.value !== form.get('confirmPassword')?.value;
+    if (condition) {
+      form.controls['password'].setErrors({'passwordsDoNotMatch': true});
+      form.controls['confirmPassword'].setErrors({'passwordsDoNotMatch': true})
+    } else {
+      form.controls['password'].setErrors(null)
+      form.controls['confirmPassword'].setErrors(null)
+    }
+
     return condition ? { passwordsDoNotMatch: true} : null;
   }
 }
