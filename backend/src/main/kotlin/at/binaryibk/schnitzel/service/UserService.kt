@@ -13,25 +13,34 @@ import org.springframework.security.crypto.password.PasswordEncoder
 import org.springframework.stereotype.Service
 
 @Service
-class UserService(private val repository: UserRepository, private val subjectService: SubjectService, private val passwordEncoder: PasswordEncoder) :
+class UserService(
+    private val repository: UserRepository,
+    private val subjectService: SubjectService,
+    private val passwordEncoder: PasswordEncoder
+) :
     UserDetailsService {
-    fun create(request: RegisterRequest): User {
+    fun create(request: RegisterRequest, isAdmin: Boolean = false): User {
         if (request.password.length < 6) throw InvalidInputException("password too short")
         if (request.username.isEmpty()) throw InvalidInputException("username required")
         if (exists(request.username)) throw InvalidInputException("user already exists")
 
-        val subject = subjectService.findById(request.subjectId) ?: throw InvalidInputException("Subject does not exist")
+        val subject =
+            subjectService.findById(request.subjectId) ?: throw InvalidInputException("Subject does not exist")
 
         val encodedPassword = passwordEncoder.encode(request.password)
 
-        val user = User(request.username,
+        val roles = if (isAdmin) mutableSetOf(UserRole.USER, UserRole.ADMIN) else mutableSetOf(UserRole.USER)
+
+        val user = User(
+            request.username,
             encodedPassword,
             request.firstName,
             request.lastName,
             request.email,
             request.mobile,
             subject,
-            mutableSetOf(UserRole.USER))
+            roles
+        )
 
         return repository.save(user)
     }
