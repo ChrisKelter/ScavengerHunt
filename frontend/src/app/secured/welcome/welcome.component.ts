@@ -27,14 +27,16 @@ export class WelcomeComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    // TODO: redirect to challenge component if already in a team
+    // TODO: fix popup with mobile keyboard
   }
 
   doJoin(): void {
     this.joinAction = true;
     const id = this.joinForm.get('id')?.value;
     this.teamService.join(id).subscribe(
-      success => {this.router.navigate(['/secured/challenge/lobby'])},
-      error => {}
+      () => {this.router.navigate(['/secured/challenge/lobby'])},
+      () => {}
     );
   }
 
@@ -42,8 +44,8 @@ export class WelcomeComponent implements OnInit {
     this.createAction = true;
     const name = this.createForm.get('name')?.value;
     this.teamService.create(name).subscribe(
-      success => {this.router.navigate(['/secured/challenge/lobby'])},
-      error => {}
+      () => {this.router.navigate(['/secured/challenge/lobby'])},
+      () => {}
     );
   }
 
