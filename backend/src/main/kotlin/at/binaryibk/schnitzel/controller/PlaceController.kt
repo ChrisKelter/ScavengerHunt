@@ -15,5 +15,5 @@ class PlaceController(val placeService: PlaceService) {
     fun create(@RequestBody place: Place) = placeService.create(place)
 
     @DeleteMapping
-    fun delete(@RequestParam id: Long) = placeService.delete(id)
+    fun delete(@RequestParam id: String) = placeService.delete(id)
 }

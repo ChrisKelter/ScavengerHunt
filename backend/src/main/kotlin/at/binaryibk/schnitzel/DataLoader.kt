@@ -24,7 +24,7 @@ class DataLoader(private val userService: UserService, private val placeService:
 
         if (placeService.findAll().isEmpty()) {
             ('a'..'f').forEach { name ->
-                placeService.create(Place("Ort $name", "Beschreibung für Ort $name", "$name", subject,name == 'a'))
+                placeService.create(Place("Ort $name", "Beschreibung für Ort $name", subject,name == 'a'))
             }
         }
     }

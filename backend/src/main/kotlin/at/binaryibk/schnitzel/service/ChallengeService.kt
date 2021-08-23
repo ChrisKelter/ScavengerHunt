@@ -45,7 +45,7 @@ class ChallengeService(
         val team = user.team ?: throw ResponseStatusException(HttpStatus.BAD_REQUEST, "must join team first")
         val challenge =
             team.challenge ?: throw ResponseStatusException(HttpStatus.BAD_REQUEST, "must start challenge first")
-        val currentQr = challenge.currentPlace?.qr ?: return false
+        val currentQr = challenge.currentPlace?.id ?: return false
 
         if (qr != currentQr) return false
 

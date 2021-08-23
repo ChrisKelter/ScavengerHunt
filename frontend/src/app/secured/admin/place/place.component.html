@@ -1,3 +1,5 @@
+<p-toast></p-toast>
+<p-confirmPopup></p-confirmPopup>
 <p-card header="Orte Verwalten">
   <p-button label="Hinzufügen" icon="pi pi-plus" (onClick)="addRow(dt)"></p-button>
 
@@ -29,7 +31,7 @@
           <span class="p-column-title">Beschreibung</span>
           <p-cellEditor>
             <ng-template pTemplate="input">
-              <textarea pInputTextarea type="text" [(ngModel)]="place.description" required></textarea>
+              <textarea pInputTextarea type="text" cols="30" [autoResize]="true" [(ngModel)]="place.description" required></textarea>
             </ng-template>
             <ng-template pTemplate="output">
               {{place.description}}
@@ -62,11 +64,11 @@
           <span class="p-column-title">QR</span>
           <p-cellEditor>
             <ng-template pTemplate="input">
-              <input pInputText type="text" [(ngModel)]="place.qr" required>
-              <button pButton type="button" icon="pi pi-camera" (click)="scanQr(place)"></button>
+              <qrcode (click)="shownQr=place.id;showQrDialog=true" *ngIf="place.id" [qrdata]="place.id"
+                      [scale]="1" [width]="10"></qrcode>
             </ng-template>
             <ng-template pTemplate="output">
-              <qrcode (click)="shownQr=place.qr;showQrDialog=true" *ngIf="place.qr.length>0" [qrdata]="place.qr"
+              <qrcode (click)="shownQr=place.id;showQrDialog=true" *ngIf="place.id" [qrdata]="place.id"
                       [scale]="1" [width]="10"></qrcode>
             </ng-template>
           </p-cellEditor>
@@ -79,15 +81,13 @@
                   class="p-button-rounded p-button-text p-button-success p-mr-2"></button>
           <button *ngIf="editing" pButton type="button" pCancelEditableRow icon="pi pi-times"
                   (click)="onRowEditCancel(place, ri)" class="p-button-rounded p-button-text p-button-danger"></button>
-          <button *ngIf="editing && place.id>0" pButton type="button" pCancelEditableRow icon="pi pi-trash"
-                  (click)="onDelete(place)" class="p-button-rounded p-button-text p-button-danger"></button>
+          <button *ngIf="!editing" pButton type="button" pCancelEditableRow icon="pi pi-trash"
+                  (click)="confirmRemove($event, place)" class="p-button-rounded p-button-text p-button-danger"></button>
         </td>
       </tr>
     </ng-template>
   </p-table>
 </p-card>
-
-<app-scanner #scanner (onSuccess)="scanSuccess($event)"></app-scanner>
 
 <p-dialog [header]="shownQr??''" [(visible)]="showQrDialog" (onHide)="shownQr=null" position="bottom"
           [draggable]="false" [modal]="true" [dismissableMask]="true" [style]="{width:'100vw'}">

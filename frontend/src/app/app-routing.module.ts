@@ -15,6 +15,8 @@ import {WelcomeComponent} from "./secured/welcome/welcome.component";
 import {LobbyComponent} from "./secured/challenge/lobby/lobby.component";
 import {FinishedComponent} from "./secured/challenge/finished/finished.component";
 import {FindPlaceComponent} from "./secured/challenge/find-place/find-place.component";
+import {UserComponent} from "./secured/admin/user/user.component";
+import {SubjectComponent} from "./secured/admin/subject/subject.component";
 
 const routes: Routes = [
 
@@ -23,7 +25,6 @@ const routes: Routes = [
   {
     path: 'secured', component: SecuredComponent, canActivate: [ProtectedGuard], canActivateChild: [ProtectedGuard],
     children: [
-      {path: 'hello', component: HelloComponent},
       {path: 'welcome', component: WelcomeComponent},
       {path: 'challenge', component: ChallengeComponent, children: [
           {path: 'lobby', component: LobbyComponent},
@@ -32,6 +33,8 @@ const routes: Routes = [
         ]},
       {path: 'admin', component: AdminComponent, canActivate: [AdminGuard], canActivateChild:[AdminGuard], children: [
           {path: 'places', component: PlaceComponent},
+          {path: 'users', component: UserComponent},
+          {path: 'subjects', component: SubjectComponent},
           {path: '**', redirectTo: 'places'}
         ]},
       {path: '**', redirectTo: 'welcome'}

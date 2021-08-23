@@ -25,6 +25,7 @@ class WebMvcConfig : WebMvcConfigurer {
 
     object SpaResolver : PathResourceResolver() {
         override fun getResource(resourcePath: String, location: Resource): Resource {
+            System.out.println(resourcePath)
             val requestedResource = location.createRelative(resourcePath)
             return if (requestedResource.exists() && requestedResource.isReadable) requestedResource
             else ClassPathResource("/frontend/index.html")

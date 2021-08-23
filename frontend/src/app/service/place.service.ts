@@ -20,7 +20,7 @@ export class PlaceService {
     return this.http.post<Place>(this.base, place)
   }
 
-  delete(id: number) :Observable<any>{
+  delete(id: string) :Observable<any>{
     return this.http.delete(this.base, {params: {id}})
   }
 }

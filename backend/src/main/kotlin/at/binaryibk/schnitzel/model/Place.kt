@@ -1,6 +1,7 @@
 package at.binaryibk.schnitzel.model
 
 import org.hibernate.annotations.ColumnDefault
+import org.hibernate.annotations.GenericGenerator
 import java.io.Serializable
 import javax.persistence.*
 
@@ -11,9 +12,6 @@ class Place(
 
     var description: String,
 
-    @Column(unique = true)
-    var qr: String,
-
     @ManyToOne
     var subject: Subject,
 
@@ -21,8 +19,9 @@ class Place(
     var isLast: Boolean = false,
 
     @Id
-    @GeneratedValue
-    var id: Long = 0L
+    @GeneratedValue(generator = "UUID")
+    @GenericGenerator(name = "UUID", strategy = "org.hibernate.id.UUIDGenerator")
+    var id: String = ""
 ) : Serializable {
     override fun equals(other: Any?): Boolean {
         if (this === other) return true

@@ -51,6 +51,9 @@ import {LeafletModule} from "@asymmetrik/ngx-leaflet";
 import {ToastModule} from 'primeng/toast';
 import {MessagesModule} from 'primeng/messages';
 import {MessageModule} from 'primeng/message';
+import { SubjectComponent } from './secured/admin/subject/subject.component';
+import { UserComponent } from './secured/admin/user/user.component';
+import {ConfirmPopupModule} from 'primeng/confirmpopup';
 
 @NgModule({
   declarations: [
@@ -69,6 +72,8 @@ import {MessageModule} from 'primeng/message';
     ChallengeMenuComponent,
     FinishedComponent,
     FindPlaceComponent,
+    SubjectComponent,
+    UserComponent,
   ],
   imports: [
     AuthModule,
@@ -104,7 +109,8 @@ import {MessageModule} from 'primeng/message';
     LeafletModule,
     ToastModule,
     MessagesModule,
-    MessageModule
+    MessageModule,
+    ConfirmPopupModule
   ],
   providers: [
     {provide: PROTECTED_FALLBACK_PAGE_URI, useValue: '/secured'},

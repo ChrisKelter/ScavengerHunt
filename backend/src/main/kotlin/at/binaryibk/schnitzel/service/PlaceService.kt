@@ -11,6 +11,6 @@ class PlaceService(val repository: PlaceRepository) {
     fun findBySubject(subject: Subject) = findBySubject(subject.id)
     fun findBySubject(subjectId: Long) = repository.findBySubjectId(subjectId)
     fun create(place: Place) = repository.save(place)
-    fun delete(id: Long) = repository.deleteById(id)
+    fun delete(id: String) = repository.deleteById(id)
 
 }

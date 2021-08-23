@@ -28,6 +28,18 @@ export class MenuComponent implements OnInit {
         icon:'pi pi-fw pi-map-marker',
         routerLink: '/secured/admin/places',
         visible: this.isAdmin
+      },
+      {
+        label: 'Studienrichtungen',
+        icon: 'pi pi-share-alt',
+        routerLink: '/secured/admin/subjects',
+        visible: this.isAdmin
+      },
+      {
+        label: 'Benutzer',
+        icon: 'pi pi-users',
+        routerLink: '/secured/admin/users',
+        visible: this.isAdmin
       }
     ];
 

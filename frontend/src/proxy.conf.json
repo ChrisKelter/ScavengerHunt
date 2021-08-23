@@ -8,9 +8,8 @@
     "secure": false
   },
   "/sockjs-node": {
-    "target": "http://localhost:8080",
-    "secure": false,
-    "ws": true
+    "target": "http://0.0.0.0:8080",
+    "secure": false
   },
   "/socket": {
     "target": "http://localhost:8080",
