@@ -1,8 +1,26 @@
-.scan-button-container{
-  position: absolute;
-  bottom: 2rem;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+::ng-deep .ngxImageZoomContainer, ::ng-deep .ngxImageZoomThumbnail {
+  width: 100%!important;
+  height: auto!important;
 }
+
+.teamcode-box {
+  text-align: center;
+}
+
+.teamcode {
+  letter-spacing: 0.2em;
+}
+
+.map-header {
+  height: 40px;
+}
+
+.map {
+  height: calc(100% - 50px);
+  width: 100%;
+}
+
+::ng-deep .p-sidebar-content{
+  height: 100%!important;
+}
+

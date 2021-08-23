@@ -1,6 +1,8 @@
 package at.binaryibk.schnitzel.controller
 
 import at.binaryibk.schnitzel.dto.AuthResponse
+import at.binaryibk.schnitzel.dto.RefreshRequest
+import at.binaryibk.schnitzel.dto.RegisterRequest
 import at.binaryibk.schnitzel.service.AuthService
 import at.binaryibk.schnitzel.service.UserService
 import org.springframework.http.HttpStatus
@@ -16,16 +18,13 @@ class AuthController(private val userService: UserService, private val authentic
 
     @PostMapping("register")
     fun register(@RequestBody request: RegisterRequest) =
-        userService.create(request.username, request.password)
+        userService.create(request)
 
     @PostMapping("refresh")
     fun refresh(@RequestBody refreshRequest: RefreshRequest): AuthResponse =
         authenticationService.refresh(refreshRequest.refreshToken)
 
 }
-
-data class RefreshRequest(val refreshToken: String)
-data class RegisterRequest(val username: String, val password: String)
 
 open class InvalidInputException(message: String = "Invalid Input") :
     ResponseStatusException(HttpStatus.UNPROCESSABLE_ENTITY, message)

@@ -5,18 +5,18 @@ import {Observable, of, throwError} from "rxjs";
 import {AuthService} from "ngx-auth";
 import {UserRole} from "../model/UserRole";
 import {User} from "../model/User";
+import {Router} from "@angular/router";
 
 const accessTokenKey = "accessToken";
 const refreshTokenKey = "refreshToken";
 const jwtBodyKey = "jwtBody"
-const subKey = "sub"
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthenticationService implements AuthService {
 
-  constructor(private http: HttpClient) {
+  constructor(private http: HttpClient, private router:Router) {
   }
 
   isAuthorized(): Observable<boolean> {
@@ -52,9 +52,9 @@ export class AuthenticationService implements AuthService {
     return request.url.includes('/auth/')
   }
 
-  register(username: string, password: string): Observable<User> {
+  register(request:RegisterRequest): Observable<User> {
     return this.http
-      .post<User>('/auth/register', {username, password});
+      .post<User>('/auth/register', request);
   }
 
   public login(username: string, password: string): Observable<AuthResponse> {
@@ -72,6 +72,7 @@ export class AuthenticationService implements AuthService {
     sessionStorage.removeItem(accessTokenKey);
     sessionStorage.removeItem(refreshTokenKey);
     sessionStorage.removeItem(jwtBodyKey);
+    this.router.navigate(['/login']);
   }
 
   public isAdmin(){
@@ -103,6 +104,19 @@ export class AuthenticationService implements AuthService {
 
   private static parseJwt(jwt: string): JwtBody {
     return JSON.parse(atob(jwt.split('.')[1]))
+  }
+}
+
+export class RegisterRequest{
+  constructor(
+    readonly username:string,
+    readonly password:string,
+    readonly subjectId:number,
+    readonly firstName:string,
+    readonly lastName: string,
+    readonly email: string,
+    readonly mobile: string
+  ) {
   }
 }
 

@@ -27,10 +27,12 @@ class WebSecurityConfig(
     override fun configure(http: HttpSecurity) {
         http.run {
             csrf().disable()
+            headers().frameOptions().disable()
 
             sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS)
 
             authorizeRequests()
+                .antMatchers("/api/public/**").permitAll()
                 .antMatchers("/api/admin/**").hasAuthority(UserRole.ADMIN.name)
                 .antMatchers("/api/**").hasAnyAuthority(UserRole.USER.name, UserRole.ADMIN.name)
                 .anyRequest().permitAll()

@@ -1,4 +1,4 @@
-package at.binaryibk.schnitzel.util
+package at.binaryibk.schnitzel.service
 
 import at.binaryibk.schnitzel.config.JwtConfig
 import at.binaryibk.schnitzel.model.UserRole

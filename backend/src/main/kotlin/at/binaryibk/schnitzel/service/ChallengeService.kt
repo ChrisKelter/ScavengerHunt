@@ -1,47 +1,72 @@
 package at.binaryibk.schnitzel.service
 
 import at.binaryibk.schnitzel.dto.ChallengeStatus
-import at.binaryibk.schnitzel.model.Challenge
-import at.binaryibk.schnitzel.model.Place
-import at.binaryibk.schnitzel.model.currentPlace
+import at.binaryibk.schnitzel.model.*
 import at.binaryibk.schnitzel.repository.ChallengeRepository
-import org.springframework.data.repository.findByIdOrNull
+import org.springframework.http.HttpStatus
 import org.springframework.stereotype.Service
+import org.springframework.web.server.ResponseStatusException
 
 @Service
 class ChallengeService(
     private val repository: ChallengeRepository,
     private val authService: AuthService,
-    private val placeService: PlaceService
+    private val placeService: PlaceService,
+    private val socketService: SocketService
 ) {
-
     fun status(): ChallengeStatus {
-        val username = authService.current().username
-        val challenge: Challenge = repository.findById(username).orElseGet { generateChallenge(username) }
+        val team =
+            authService.current().team ?: throw ResponseStatusException(HttpStatus.BAD_REQUEST, "must join team first")
 
-        return ChallengeStatus(challenge)
+
+        return ChallengeStatus(
+            challenge = team.challenge ?: throw ResponseStatusException(
+                HttpStatus.BAD_REQUEST,
+                "challenge not initialized"
+            ),
+            teamId = team.id
+        )
     }
 
-    private fun generateChallenge(username: String): Challenge {
-        val places = placeService.findAll().toMutableList()
+    fun generateChallenge(subject: Subject): Challenge {
+        val places = placeService.findBySubject(subject).toMutableList()
         val last = places.find(Place::isLast)
         places.remove(last)
         places.shuffle()
         if (last != null) {
             places.add(last)
         }
-        return repository.save(Challenge(username, places))
+        return repository.save(Challenge(places))
     }
 
     fun handIn(qr: String): Boolean {
-        val username = authService.current().username
-        val challenge: Challenge = repository.findByIdOrNull(username) ?: return false
-        val currentQr = challenge.currentPlace?.qr ?: return false
+        val user = authService.current()
+
+        val team = user.team ?: throw ResponseStatusException(HttpStatus.BAD_REQUEST, "must join team first")
+        val challenge =
+            team.challenge ?: throw ResponseStatusException(HttpStatus.BAD_REQUEST, "must start challenge first")
+        val currentQr = challenge.currentPlace?.id ?: return false
 
         if (qr != currentQr) return false
 
         challenge.current++
+        if (challenge.isCompleted) challenge.state = State.FINISHED
+
         repository.save(challenge)
+        socketService.sendUpdate(team.id)
+
         return true
+    }
+
+    fun start() {
+        val user = authService.current()
+
+        val team = user.team ?: throw ResponseStatusException(HttpStatus.BAD_REQUEST, "must join team first")
+        val challenge =
+            team.challenge ?: throw ResponseStatusException(HttpStatus.BAD_REQUEST, "must start challenge first")
+
+        challenge.state = State.PLACE;
+        repository.save(challenge);
+        socketService.sendUpdate(team.id);
     }
 }

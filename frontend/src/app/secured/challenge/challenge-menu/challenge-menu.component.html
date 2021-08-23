@@ -1,0 +1,8 @@
+<p-menubar [model]="items">
+  <ng-template pTemplate="start">
+    <img src="assets/natwi-technik-logo.png" height="40" class="mr-2">
+  </ng-template>
+  <ng-template pTemplate="end">
+    <p-splitButton [label]="name" icon="pi pi-user" [model]="logoutMenu" *ngIf="name" ></p-splitButton>
+  </ng-template>
+</p-menubar>

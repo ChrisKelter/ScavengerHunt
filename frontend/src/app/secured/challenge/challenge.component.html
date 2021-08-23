@@ -1,26 +1,30 @@
+<p-confirmDialog [breakpoints]="{'960px': '75vw', '640px': '100vw'}" [style]="{width: '50vw'}" [baseZIndex]="10000" rejectButtonStyleClass="p-button-text"></p-confirmDialog>
+
+<app-challenge-menu (selectedMenuItem)="onMenuClick($event)"></app-challenge-menu>
 <p-progressBar *ngIf="status==null" mode="indeterminate"></p-progressBar>
 
 <main *ngIf="status!=null">
-  <p-card *ngIf="status.isCompleted" style="text-align: center"><strong>🎉 Gratuliere du hast alle Orte gefunden! 🎉</strong></p-card>
-
-  <p-accordion >
-    <p-accordionTab header="Anleitung" *ngIf="!status.isCompleted" [selected]="status.completedPlaces.length<1">
-      <p>Wilkommen zur Schnitzeljagd!</p>
-      <p style="text-align: justify">Findet alle Orte der Reihe nach. An jedem Ort befindet sich ein QR-Code. Wenn dieser eingescannt wird bekommt ihr die Beschreibung zum nächsten Ort. Es gibt insgesamt {{status.total}} Orte zu finden.</p>
-    </p-accordionTab>
-    <p-accordionTab  *ngIf="status.completedPlaces.length>0" header="{{status.completedPlaces.length}}/{{status.total}} Gefundene Orte">
-      <ul>
-        <li *ngFor="let item of status.completedPlaces">{{item}}</li>
-      </ul>
-    </p-accordionTab>
-  </p-accordion>
-  <p-card *ngIf="!status.isCompleted" header="Finde den folgenden Ort">
-    <h3>{{status.currentName}}</h3>
-    <p>{{status.currentDescription}}</p>
-  </p-card>
-
-  <div *ngIf="!status.isCompleted" class="scan-button-container">
-    <button pButton id="scan-button" label="Scannen" icon="pi pi-camera" (click)="scanner.start()"></button>
-    <app-scanner #scanner (onSuccess)="onScanSuccess($event)" header="QR Code des Ortes Scannen"></app-scanner>
-  </div>
+  <router-outlet></router-outlet>
 </main>
+
+<p-sidebar [(visible)]="sidebars.map" [fullScreen]="true" [baseZIndex]="10000" #mapSidebar (onShow)="renderMap()">
+  <div class="map-header mb-2 flex justify-content-between align-content-center align-items-center">
+    <strong>Campus Technik</strong>
+    <p-button icon="pi pi-map" label="Zurücksetzen" (click)="resetMap()"></p-button>
+  </div>
+  <div id="map" class="map" #osmDiv ></div>
+</p-sidebar>
+
+<p-sidebar [(visible)]="sidebars.manual" [fullScreen]="true" [baseZIndex]="10000">
+  <h1>Anleitung</h1>
+  <p>Findet der Reihe nach alle Orte. An jedem Ort befindet sich ein QR-Code. Wenn dieser eingescannt wird bekommt ihr die Beschreibung zum nächsten Ort.</p>
+</p-sidebar>
+
+<p-sidebar [(visible)]="sidebars.code" [fullScreen]="true" [baseZIndex]="10000">
+  <div class="teamcode-box" *ngIf="status">
+    <h1>Teamzugangscode</h1>
+    <qrcode [qrdata]="status.teamId" [scale]="8"></qrcode>
+    <h2 class="teamcode">{{status.teamId}}</h2>
+  </div>
+
+</p-sidebar>

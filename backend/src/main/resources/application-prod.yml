@@ -2,6 +2,13 @@ logging:
   level:
     root: info
 
-jwt:
-  accessToken:
-    validity: 1
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database-platform: org.hibernate.dialect.MariaDB103Dialect
+  datasource:
+    url: jdbc:mysql://localhost:3306/schnitzel?serverTimezone=UTC
+    username: root
+    password: dbpass
+    driver-class-name: org.mariadb.jdbc.Driver

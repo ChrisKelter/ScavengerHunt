@@ -1,18 +1,7 @@
 input{
-  width: 300px;
+  width: 100%;
 }
 
-.p-float-label{
-  margin-bottom: 16px;
-}
-
-.p-error{
-  height: 1px;
-}
-
-main{
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
+main {
+  padding: 10px
 }

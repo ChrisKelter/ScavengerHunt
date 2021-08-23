@@ -1,14 +1,8 @@
-<!--<p-card class="toolbar-card">-->
-<!--  <ng-template pTemplate="header">-->
-    <p-toolbar>
-      <div class="p-toolbar-group-left">
-        <p>{{name}}</p>
-        <a *ngIf="isAdmin" class="p-button p-button-text" routerLink="/secured/admin/places">Orte</a>
-      </div>
-      <div class="p-toolbar-group-right">
-        <button pButton  class="p-button-icon-only p-button-outlined p-button-rounded" icon="pi pi-sign-out" (click)="doLogout()"></button>
-      </div>
-    </p-toolbar>
-<!--  </ng-template>-->
-<!--</p-card>-->
-<!--<hr>-->
+<p-menubar [model]="items">
+  <ng-template pTemplate="start">
+    <img src="assets/natwi-technik-logo.png" height="40" class="mr-5">
+  </ng-template>
+  <ng-template pTemplate="end">
+    <p-splitButton [label]="name" icon="pi pi-user" [model]="logoutMenu" *ngIf="name" ></p-splitButton>
+  </ng-template>
+</p-menubar>

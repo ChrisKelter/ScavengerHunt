@@ -54,7 +54,7 @@ class AuthenticationFilter(private val authService: AuthService, authenticationM
         res.contentType = "application/json"
     }
 
-    private class AuthRequest() {
+    private class AuthRequest {
         lateinit var username: String
         lateinit var password: String
     }

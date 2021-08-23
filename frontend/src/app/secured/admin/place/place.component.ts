@@ -3,23 +3,30 @@ import {Place} from "../../../model/Place";
 import {PlaceService} from "../../../service/place.service";
 import {Table} from "primeng/table";
 import {ScannerComponent} from "../../../scanner/scanner.component";
+import {SubjectService} from "../../../service/subject.service";
+import {Subject} from "../../../model/Subject";
+import {ConfirmationService, MessageService} from "primeng/api";
 
 @Component({
   selector: 'app-places',
+  providers: [MessageService, ConfirmationService],
   templateUrl: './place.component.html',
   styleUrls: ['./place.component.scss']
 })
 export class PlaceComponent implements OnInit {
   loading: boolean = false;
+  subjects: Subject[] = [];
 
-  constructor(private placeService: PlaceService) {
+  constructor(private placeService: PlaceService,
+              private subjectService:SubjectService,
+              private confirmationService: ConfirmationService,
+              private messageService: MessageService) {
   }
 
   places: Place[] = []
-  private clonedPlaces: { [id: number]: Place; } = {};
+  private clonedPlaces: { [id: string]: Place; } = {};
 
   @ViewChild('scanner') scanner: ScannerComponent | undefined;
-  private scanningFor: Place | undefined;
   shownQr: string | null = null;
   showQrDialog = false;
 
@@ -29,38 +36,54 @@ export class PlaceComponent implements OnInit {
       result => this.places = result,
       error => console.error(error),
       () => this.loading = false)
+    this.subjectService.loadAll().subscribe(
+      result=>this.subjects = result
+    )
   }
 
   onRowEditSave(place: Place, ri: number) {
     this.placeService.save(place).subscribe(success => {
-      this.places[ri] = success
-      delete this.clonedPlaces[place.id]
+      if (place.id.startsWith('_')) {
+        this.removePlace(place)
+        delete this.clonedPlaces[place.id]
+        this.places.push(success)
+      } else {
+        this.places[ri] = success;
+      }
+
+      this.messageService.add({severity: 'success', summary: 'Erfolgreich gespeichert.'})
     }, (error) => {
       delete this.clonedPlaces[place.id]
-      if (place.id < 0) this.removePlace(place)
+      if (place.id.startsWith('_')) this.removePlace(place)
       else this.places[ri] = place
+
+      this.messageService.add({severity: 'error', summary: 'Speichern fehlgeschlagen.'})
     })
   }
 
-  onRowEditInit(place: Place, ri: number) {
+  onRowEditInit(place: Place) {
     this.clonedPlaces[place.id] = place
   }
 
   onRowEditCancel(place: Place, ri: number) {
-    if (place.id < 0) this.removePlace(place)
+    if (place.id.startsWith('_')) this.removePlace(place)
     else this.places[ri] = this.clonedPlaces[place.id]
   }
 
   addRow(dt: Table) {
-    let place = new Place(-Math.random());
-    dt.value.push(place)
+    let place = new Place();
+    dt.value.unshift(place)
     dt.initRowEdit(place)
-    this.onRowEditInit(place, dt.value.length)
+    this.onRowEditInit(place)
   }
 
   onDelete(place: Place) {
     this.placeService.delete(place.id).subscribe(
-      () => this.removePlace(place)
+      () => {
+        this.messageService.add({severity: 'success', summary: 'Ort gelöscht'})
+      }, () => {
+        this.messageService.add({severity: 'error', summary: 'Löschen fehlgeschlagen'})
+      }
     )
   }
 
@@ -68,16 +91,20 @@ export class PlaceComponent implements OnInit {
     this.places = this.places.filter(p => p !== place)
   }
 
-
-
-  scanQr(place: Place) {
-    this.scanningFor = place
-    this.scanner!.start()
-  }
-
-  scanSuccess(qr: string) {
-    if (this.scanningFor != null) {
-      this.scanningFor.qr = qr
-    }
+  confirmRemove(event: Event, place: Place) {
+    this.confirmationService.confirm({
+      target: event.target as EventTarget,
+      message: 'Wollen Sie den Ort wirklich löschen?',
+      icon: 'pi pi-exclamation-triangle',
+      acceptLabel: 'Ja',
+      rejectLabel: 'Nein',
+      accept: () => {
+        //confirm action
+        this.onDelete(place)
+      },
+      reject: () => {
+        //reject action
+      }
+    });
   }
 }

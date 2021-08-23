@@ -1,34 +1,38 @@
 package at.binaryibk.schnitzel.model
 
 import org.hibernate.annotations.ColumnDefault
+import org.hibernate.annotations.GenericGenerator
 import java.io.Serializable
-import javax.persistence.Column
-import javax.persistence.Entity
-import javax.persistence.GeneratedValue
-import javax.persistence.Id
+import javax.persistence.*
 
 @Entity
-data class Place(
-    @Id
-    @GeneratedValue
-    val id: Long,
-
+class Place(
     @Column(unique = true)
-    val name: String,
+    var name: String,
 
-    val description: String,
+    var description: String,
 
-    @Column(unique = true)
-    val qr: String,
+    @ManyToOne
+    var subject: Subject,
 
     @ColumnDefault("false")
-    val isLast: Boolean = false,
+    var isLast: Boolean = false,
+
+    @Id
+    @GeneratedValue(generator = "UUID")
+    @GenericGenerator(name = "UUID", strategy = "org.hibernate.id.UUIDGenerator")
+    var id: String = ""
 ) : Serializable {
-    override fun equals(other: Any?) = when {
-        this === other -> true
-        javaClass != other?.javaClass -> false
-        else -> id == (other as Place).id
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (javaClass != other?.javaClass) return false
+
+        other as Place
+
+        if (id != other.id) return false
+
+        return true
     }
 
-    override fun hashCode(): Int = id.hashCode()
+    override fun hashCode() = id.hashCode()
 }

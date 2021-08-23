@@ -1,43 +1,80 @@
 import {Component, OnInit} from '@angular/core';
-import {NgForm} from "@angular/forms";
-import {AuthenticationService} from "../../service/authentication.service";
+import {FormBuilder, FormGroup, NgForm, Validators} from "@angular/forms";
+import {AuthenticationService, RegisterRequest} from "../../service/authentication.service";
 import {Router} from "@angular/router";
+import {SubjectService} from "../../service/subject.service";
+import {Subject} from "../../model/Subject";
+import {Message, MessageService} from "primeng/api";
 
 @Component({
   selector: 'app-register',
+  providers: [MessageService],
   templateUrl: './register.component.html',
   styleUrls: ['./register.component.scss']
 })
 export class RegisterComponent implements OnInit {
-  error: null | string = null;
+  errorMsg:  Message[] = [];
   loading = false;
+  subjects: Subject[] = [];
+  formGroup: FormGroup;
 
-  constructor(private authService: AuthenticationService, private router: Router) {
+  constructor(private authService: AuthenticationService,
+              private subjectService: SubjectService,
+              private messageService: MessageService,
+              private formBuilder: FormBuilder,
+              private router: Router) {
+    this.formGroup = this.formBuilder.group({
+      username: [undefined, Validators.required],
+      firstName: [undefined, Validators.required],
+      lastName: [undefined, Validators.required],
+      password: [undefined, Validators.required],
+      confirmPassword: [undefined, Validators.required],
+      subject: [undefined, Validators.required],
+      email: [undefined, Validators.email],
+      mobile: [undefined, Validators.required]
+    }, {
+      validators: this.confirmPasswordValidator
+    });
   }
 
   ngOnInit(): void {
+    this.subjectService.loadAll().subscribe(
+      value => this.subjects = value
+    )
   }
 
-  onSubmit(form: NgForm) {
-    if (this.loading || form.invalid) return
-    if (form.value.password !== form.value.confirmPassword) {
-      this.error = "Passwörter stimmen nicht überein"
-      return;
-    }
-
-    this.error = null
+  onSubmit() {
+    this.errorMsg = [];
     this.loading = true
-    this.authService.register(form.value.username, form.value.password).subscribe(() => {
+    let registerRequest = new RegisterRequest(
+      this.formGroup.get('username')?.value,
+      this.formGroup.get('password')?.value,
+      this.formGroup.get('subject')?.value.id,
+      this.formGroup.get('firstName')?.value,
+      this.formGroup.get('lastName')?.value,
+      this.formGroup.get('email')?.value,
+      this.formGroup.get('mobile')?.value)
+    this.authService.register(registerRequest).subscribe(() => {
         this.router.navigate(["login"])
       }, error => {
-        console.error(error?.error?.message)
-        this.error = error?.error?.message ?? error
-        this.error = "Nutzer existiert bereits"
+        this.errorMsg = [{severity: 'error', summary: 'Benutzername bereits vergeben'}]
         this.loading = false
       },
       () => {
-        console.log("complete")
         this.loading = false
       })
+  }
+
+  confirmPasswordValidator(form: FormGroup) {
+    const condition = form.get('password')?.value !== form.get('confirmPassword')?.value;
+    if (condition) {
+      form.controls['password'].setErrors({'passwordsDoNotMatch': true});
+      form.controls['confirmPassword'].setErrors({'passwordsDoNotMatch': true})
+    } else {
+      form.controls['password'].setErrors(null)
+      form.controls['confirmPassword'].setErrors(null)
+    }
+
+    return condition ? { passwordsDoNotMatch: true} : null;
   }
 }

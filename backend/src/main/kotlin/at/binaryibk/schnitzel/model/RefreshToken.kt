@@ -5,12 +5,25 @@ import java.util.*
 import javax.persistence.*
 
 @Entity
-data class RefreshToken(
+class RefreshToken(
     @Id
     @Column(unique = true)
     val token: String,
+
     @OneToOne
     val user: User,
+
     @Temporal(TemporalType.TIMESTAMP)
     val expireDate: Date
-) : Serializable
+) : Serializable {
+    override fun equals(other: Any?) = when {
+        this === other -> true
+        javaClass!=other?.javaClass -> false
+        else -> {
+            other as RefreshToken
+            token == other.token
+        }
+    }
+
+    override fun hashCode() = token.hashCode()
+}
