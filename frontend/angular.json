@@ -38,7 +38,7 @@
               "node_modules/primeflex/primeflex.css",
               "node_modules/leaflet/dist/leaflet.css"
             ],
-            "scripts": []
+            "scripts": [ ]
           },
           "configurations": {
             "production": {

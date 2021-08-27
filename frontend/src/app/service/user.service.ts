@@ -27,4 +27,8 @@ export class UserService {
       .append('username', user.username)
     return this.http.delete('/api/admin/user', {params});
   }
+
+  public convertUsers(users: User[]): Array<Array<string>> {
+    return users.map(u => [u.firstName + ' ' + u.lastName, u.email, u.mobile, u.subject]);
+  }
 }
