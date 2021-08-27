@@ -51,6 +51,7 @@ class UserService(
     override fun loadUserByUsername(username: String?): UserDetails = username?.let {
         return require(username).toUserDetails()
     } ?: throw UsernameNotFoundException(username)
+    fun all() = repository.findAll()
 }
 
 fun User.toUserDetails() =

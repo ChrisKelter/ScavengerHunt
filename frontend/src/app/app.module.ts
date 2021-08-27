@@ -54,6 +54,7 @@ import {MessageModule} from 'primeng/message';
 import { SubjectComponent } from './secured/admin/subject/subject.component';
 import { UserComponent } from './secured/admin/user/user.component';
 import {ConfirmPopupModule} from 'primeng/confirmpopup';
+import {SkeletonModule} from 'primeng/skeleton';
 
 @NgModule({
   declarations: [
@@ -110,7 +111,8 @@ import {ConfirmPopupModule} from 'primeng/confirmpopup';
     ToastModule,
     MessagesModule,
     MessageModule,
-    ConfirmPopupModule
+    ConfirmPopupModule,
+    SkeletonModule
   ],
   providers: [
     {provide: PROTECTED_FALLBACK_PAGE_URI, useValue: '/secured'},
