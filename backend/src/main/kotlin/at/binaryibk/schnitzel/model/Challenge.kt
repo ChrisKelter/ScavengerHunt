@@ -6,7 +6,7 @@ import javax.persistence.*
 
 @Entity
 class Challenge(
-    @ManyToMany(cascade = [CascadeType.ALL], fetch = FetchType.EAGER)
+    @ManyToMany(cascade = [CascadeType.PERSIST], fetch = FetchType.EAGER)
     @OrderColumn
     val places: List<Place>,
 
