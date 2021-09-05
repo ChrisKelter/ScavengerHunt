@@ -1,3 +1,7 @@
 server:
   error:
     include-message: always
+
+challenge:
+  baseScore: 30
+  maxTimeBonus: 20
