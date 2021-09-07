@@ -1,4 +1,5 @@
 import {UserRole} from "./UserRole";
+import {Subject} from "./Subject";
 
 export class User {
   constructor(public username: string,
@@ -6,7 +7,7 @@ export class User {
               public lastName: string,
               public email: string,
               public mobile: string,
-              public subject: any,
+              public subject: Subject,
               public roles: UserRole[],
               public enabled: boolean) {
   }

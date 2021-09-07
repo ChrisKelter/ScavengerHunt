@@ -55,6 +55,7 @@ import { SubjectComponent } from './secured/admin/subject/subject.component';
 import { UserComponent } from './secured/admin/user/user.component';
 import {ConfirmPopupModule} from 'primeng/confirmpopup';
 import {SkeletonModule} from 'primeng/skeleton';
+import { TagModule } from 'primeng/tag';
 
 @NgModule({
   declarations: [
@@ -112,7 +113,8 @@ import {SkeletonModule} from 'primeng/skeleton';
     MessagesModule,
     MessageModule,
     ConfirmPopupModule,
-    SkeletonModule
+    SkeletonModule,
+    TagModule
   ],
   providers: [
     {provide: PROTECTED_FALLBACK_PAGE_URI, useValue: '/secured'},
