@@ -6,6 +6,8 @@ import {ScannerComponent} from "../../../scanner/scanner.component";
 import {SubjectService} from "../../../service/subject.service";
 import {Subject} from "../../../model/Subject";
 import {ConfirmationService, MessageService} from "primeng/api";
+import {jsPDF} from "jspdf";
+import {createHeader} from "../../../util/pdfUtil";
 
 @Component({
   selector: 'app-places',
@@ -18,7 +20,7 @@ export class PlaceComponent implements OnInit {
   subjects: Subject[] = [];
 
   constructor(private placeService: PlaceService,
-              private subjectService:SubjectService,
+              private subjectService: SubjectService,
               private confirmationService: ConfirmationService,
               private messageService: MessageService) {
   }
@@ -37,7 +39,7 @@ export class PlaceComponent implements OnInit {
       error => console.error(error),
       () => this.loading = false)
     this.subjectService.loadAll().subscribe(
-      result=>this.subjects = result
+      result => this.subjects = result
     )
   }
 
@@ -106,5 +108,31 @@ export class PlaceComponent implements OnInit {
         //reject action
       }
     });
+  }
+
+  async exportPdf() {
+    const doc = new jsPDF('p', 'pt', 'a4');
+    const pageWidth = doc.internal.pageSize.width;
+
+    for (const place of this.places) {
+      createHeader(doc)
+
+      // Title - name of place
+      doc.setFontSize(70);
+      const title = doc.splitTextToSize(place.name, pageWidth)
+      doc.text(title, pageWidth / 2, 150, {align: "center"})
+
+      // QR Code image
+      const imageSize = 570
+      const leftSpace = (pageWidth - imageSize) / 2
+      const qrSelector = `#qr-${place.id} canvas`;
+      const qrCanvas = document.querySelector(qrSelector) as HTMLCanvasElement
+      doc.addImage(qrCanvas, "png", leftSpace, 250, imageSize, imageSize)
+
+      doc.addPage()
+    }
+    // delete last empty page
+    doc.deletePage(doc.getNumberOfPages())
+    doc.save('places.pdf')
   }
 }

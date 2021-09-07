@@ -1,15 +1,15 @@
-import {Component, ElementRef, OnInit, ViewChild} from '@angular/core';
+import {Component, OnInit, ViewChild} from '@angular/core';
 import {User} from "../../../model/User";
 import {ConfirmationService, MessageService} from "primeng/api";
 import {UserService} from "../../../service/user.service";
 import {Table} from "primeng/table";
-import { jsPDF } from 'jspdf';
+import {jsPDF} from 'jspdf';
 import 'jspdf-autotable';
 import autoTable from "jspdf-autotable";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {Subject} from "../../../model/Subject";
 import {SubjectService} from "../../../service/subject.service";
-import {Place} from "../../../model/Place";
+import {createHeader} from "../../../util/pdfUtil";
 
 @Component({
   selector: 'app-user',
@@ -139,8 +139,6 @@ export class UserComponent implements OnInit {
   }
 
   exportPdf() {
-    var logo = new Image()
-    logo.src = 'assets/natwi-technik-logo.png'
     const exp = "{total_pages_count_string}"
 
     const doc = new jsPDF('p', 'pt', 'a4');
@@ -150,18 +148,12 @@ export class UserComponent implements OnInit {
       showHead: "everyPage",
       didDrawPage: (data) => {
         // ++ Header
-        doc.setFontSize(15);
-        doc.setTextColor(40);
-        doc.addImage(logo, 'png', data.settings.margin.left, 15, 72,32)
-        doc.text("Erstsemestrigentutorium WS2021/22", data.settings.margin.left + 90, 40)
-
+        createHeader(doc)
 
         // ++ Footer
         doc.setFontSize(10);
 
-        // jsPDF 1.4+ uses getWidth, <1.4 uses .width
-        var pageSize = doc.internal.pageSize;
-        var pageHeight = pageSize.height ? pageSize.height : pageSize.getHeight();
+        const pageHeight = doc.internal.pageSize.height
         doc.text(data.pageNumber + ' von ' + exp, data.settings.margin.left, pageHeight - 15);
       },
       margin: {top: 60, bottom: 10}
