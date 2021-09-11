@@ -65,8 +65,10 @@ class ChallengeService(
 
         val team = user.team
             ?: throw ResponseStatusException(HttpStatus.BAD_REQUEST, "must join team first")
-        val challenge =
-            team.challenge ?: throw ResponseStatusException(HttpStatus.BAD_REQUEST, "must initialize challenge first")
+        val challenge = team.challenge
+            ?: throw ResponseStatusException(HttpStatus.BAD_REQUEST, "must initialize challenge first")
+
+        if (challenge.state != State.LOBBY) return
 
         challenge.state = State.PLACE
         challenge.startTime = Date()

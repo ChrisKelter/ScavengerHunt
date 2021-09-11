@@ -51,11 +51,11 @@ import {LeafletModule} from "@asymmetrik/ngx-leaflet";
 import {ToastModule} from 'primeng/toast';
 import {MessagesModule} from 'primeng/messages';
 import {MessageModule} from 'primeng/message';
-import { SubjectComponent } from './secured/admin/subject/subject.component';
-import { UserComponent } from './secured/admin/user/user.component';
+import {SubjectComponent} from './secured/admin/subject/subject.component';
+import {UserComponent} from './secured/admin/user/user.component';
 import {ConfirmPopupModule} from 'primeng/confirmpopup';
 import {SkeletonModule} from 'primeng/skeleton';
-import { TagModule } from 'primeng/tag';
+import {TagModule} from 'primeng/tag';
 
 @NgModule({
   declarations: [
