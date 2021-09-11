@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, Input, OnInit} from '@angular/core';
 import {ScoreboardService} from "../../service/scoreboard.service";
 import {ScoreBoardEntry} from "../../model/ScoreBoardEntry";
 import {AuthenticationService} from "../../service/authentication.service";
@@ -18,6 +18,9 @@ export class ScoreboardComponent implements OnInit {
   isAdmin = false;
   selectedSubject: Subject | undefined;
   scoreBoardLoading = false;
+
+  @Input() showMenu = true;
+  allowRefresh = false;
 
   constructor(private scoreboardService: ScoreboardService, private authService: AuthenticationService, private subjectService: SubjectService, private teamService: TeamService) {
   }
@@ -53,6 +56,7 @@ export class ScoreboardComponent implements OnInit {
 
   loadScoreboard() {
     this.scoreBoardLoading = true
+    this.allowRefresh = false
     this.scoreboardService.load(this.selectedSubject?.id).subscribe(
       (scores => {
         scores.sort((a, b) => b.score - a.score)
@@ -61,9 +65,12 @@ export class ScoreboardComponent implements OnInit {
         })
         this.scoreBoard = scores;
         this.scoreBoardLoading = false;
-
+        setTimeout(()=>this.allowRefresh = true, 5000)
       }),
-      () => this.scoreBoardLoading = false
+      () => {
+        this.scoreBoardLoading = false
+        this.allowRefresh = true
+      }
     )
 
   }
