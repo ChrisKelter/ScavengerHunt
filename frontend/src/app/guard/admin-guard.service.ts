@@ -11,7 +11,6 @@ import {asyncScheduler, Observable, scheduled} from 'rxjs';
 import {PUBLIC_FALLBACK_PAGE_URI} from "ngx-auth";
 import {DOCUMENT} from "@angular/common";
 import {map, zipAll} from "rxjs/operators";
-import {UserRole} from "../model/UserRole";
 import {AuthenticationService} from "../service/authentication.service";
 
 @Injectable({
@@ -34,7 +33,7 @@ export class AdminGuard implements CanActivate, CanActivateChild {
         if (res.every(r => r)){
           return true
         }else {
-          this.router.navigate(['secured'])
+          this.router.navigate(['secured'],{replaceUrl:true})
           return false
         }
       }));

@@ -3,6 +3,8 @@
 <p-card header="Orte Verwalten">
   <p-button label="Hinzufügen" icon="pi pi-plus" (onClick)="addRow(dt)"></p-button>
 
+  <button pButton label="Export" icon="pi pi-file-pdf" class="p-button-help" (click)="exportPdf()"></button>
+
   <p-table #dt [value]="places" dataKey="id" editMode="row" styleClass="p-datatable-responsive-demo">
     <ng-template pTemplate="header">
       <tr>
@@ -31,7 +33,8 @@
           <span class="p-column-title">Beschreibung</span>
           <p-cellEditor>
             <ng-template pTemplate="input">
-              <textarea pInputTextarea type="text" cols="30" [autoResize]="true" [(ngModel)]="place.description" required></textarea>
+              <textarea pInputTextarea type="text" cols="30" [autoResize]="true" [(ngModel)]="place.description"
+                        required></textarea>
             </ng-template>
             <ng-template pTemplate="output">
               {{place.description}}
@@ -42,7 +45,8 @@
           <span class="p-column-title">Studienrichtung</span>
           <p-cellEditor>
             <ng-template pTemplate="input">
-              <p-dropdown id="subject" name="subject" [options]="subjects" [(ngModel)]="place.subject" placeholder="Studienrichtung" optionLabel="name"></p-dropdown>
+              <p-dropdown id="subject" name="subject" [options]="subjects" [(ngModel)]="place.subject"
+                          placeholder="Studienrichtung" optionLabel="name"></p-dropdown>
             </ng-template>
             <ng-template pTemplate="output">
               {{place.subject.name}}
@@ -82,7 +86,8 @@
           <button *ngIf="editing" pButton type="button" pCancelEditableRow icon="pi pi-times"
                   (click)="onRowEditCancel(place, ri)" class="p-button-rounded p-button-text p-button-danger"></button>
           <button *ngIf="!editing" pButton type="button" pCancelEditableRow icon="pi pi-trash"
-                  (click)="confirmRemove($event, place)" class="p-button-rounded p-button-text p-button-danger"></button>
+                  (click)="confirmRemove($event, place)"
+                  class="p-button-rounded p-button-text p-button-danger"></button>
         </td>
       </tr>
     </ng-template>
@@ -90,9 +95,13 @@
 </p-card>
 
 <p-dialog [header]="shownQr??''" [(visible)]="showQrDialog" (onHide)="shownQr=null" position="bottom"
-          [draggable]="false" [modal]="true" [dismissableMask]="true" [style]="{width:'100vw'}">
-  <qrcode *ngIf="shownQr!=null" [qrdata]="shownQr" [scale]="8"></qrcode>
+          [draggable]="false" [modal]="true" [dismissableMask]="true" [style]="{width:'100vw',textAlign:'center'}">
+  <qrcode *ngIf="shownQr!=null" [qrdata]="shownQr" [scale]="1" [width]="256"></qrcode>
 </p-dialog>
+
+<div *ngFor="let place of places" hidden>
+  <qrcode id="qr-{{place.id}}" [qrdata]="place.id" [scale]="32"></qrcode>
+</div>
 
 
 <!--<p-dialog #dialog [header]="shownQr" [(visible)]="shownQr!=null" position="bottom"-->

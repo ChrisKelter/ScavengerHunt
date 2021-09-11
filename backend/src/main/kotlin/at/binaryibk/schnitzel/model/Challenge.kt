@@ -1,6 +1,7 @@
 package at.binaryibk.schnitzel.model
 
 import java.io.Serializable
+import java.util.*
 import javax.persistence.*
 
 @Entity
@@ -17,6 +18,14 @@ class Challenge(
     @Id
     @GeneratedValue
     val id: Long = 0L,
+
+    @Temporal(TemporalType.TIMESTAMP)
+    var startTime: Date? = null,
+
+    @ElementCollection
+    @OrderColumn
+    @Temporal(TemporalType.TIMESTAMP)
+    val completionTimes: MutableList<Date?> = arrayOfNulls<Date>(places.size).toMutableList()
 ) : Serializable {
 
     override fun equals(other: Any?): Boolean {

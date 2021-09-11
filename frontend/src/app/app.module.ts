@@ -51,9 +51,12 @@ import {LeafletModule} from "@asymmetrik/ngx-leaflet";
 import {ToastModule} from 'primeng/toast';
 import {MessagesModule} from 'primeng/messages';
 import {MessageModule} from 'primeng/message';
-import { SubjectComponent } from './secured/admin/subject/subject.component';
-import { UserComponent } from './secured/admin/user/user.component';
+import {SubjectComponent} from './secured/admin/subject/subject.component';
+import {UserComponent} from './secured/admin/user/user.component';
 import {ConfirmPopupModule} from 'primeng/confirmpopup';
+import {SkeletonModule} from 'primeng/skeleton';
+import {TagModule} from 'primeng/tag';
+import {RippleModule} from "primeng/ripple";
 
 @NgModule({
   declarations: [
@@ -75,43 +78,46 @@ import {ConfirmPopupModule} from 'primeng/confirmpopup';
     SubjectComponent,
     UserComponent,
   ],
-  imports: [
-    AuthModule,
-    BrowserModule,
-    BrowserAnimationsModule,
-    AppRoutingModule,
-    HttpClientModule,
-    FormsModule,
-    InputTextModule,
-    ButtonModule,
-    CardModule,
-    MenubarModule,
-    ToolbarModule,
-    TableModule,
-    CheckboxModule,
-    QRCodeModule,
-    InputTextareaModule,
-    ProgressBarModule,
-    DialogModule,
-    ZXingScannerModule,
-    AccordionModule,
-    DropdownModule,
-    AvatarModule,
-    AvatarGroupModule,
-    SplitButtonModule,
-    MenuModule,
-    PanelModule,
-    OverlayPanelModule,
-    SidebarModule,
-    TabViewModule,
-    ConfirmDialogModule,
-    ReactiveFormsModule,
-    LeafletModule,
-    ToastModule,
-    MessagesModule,
-    MessageModule,
-    ConfirmPopupModule
-  ],
+    imports: [
+        AuthModule,
+        BrowserModule,
+        BrowserAnimationsModule,
+        AppRoutingModule,
+        HttpClientModule,
+        FormsModule,
+        InputTextModule,
+        ButtonModule,
+        CardModule,
+        MenubarModule,
+        ToolbarModule,
+        TableModule,
+        CheckboxModule,
+        QRCodeModule,
+        InputTextareaModule,
+        ProgressBarModule,
+        DialogModule,
+        ZXingScannerModule,
+        AccordionModule,
+        DropdownModule,
+        AvatarModule,
+        AvatarGroupModule,
+        SplitButtonModule,
+        MenuModule,
+        PanelModule,
+        OverlayPanelModule,
+        SidebarModule,
+        TabViewModule,
+        ConfirmDialogModule,
+        ReactiveFormsModule,
+        LeafletModule,
+        ToastModule,
+        MessagesModule,
+        MessageModule,
+        ConfirmPopupModule,
+        SkeletonModule,
+        TagModule,
+        RippleModule
+    ],
   providers: [
     {provide: PROTECTED_FALLBACK_PAGE_URI, useValue: '/secured'},
     {provide: PUBLIC_FALLBACK_PAGE_URI, useValue: '/login'},

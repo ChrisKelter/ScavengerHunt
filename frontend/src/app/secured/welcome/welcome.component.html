@@ -3,39 +3,26 @@
   <p>Bei dieser Schnitzeljagd lernst du den Campus Technik besser kennen. </p>
   <p>Bilde mit deinen Kolleg*innen ein Team. Einer von euch muss hier das Team erstellen und die anderen Teilnehmer*innen können dann mit dem automatisch generierten Zugangscode dem Team beitreten.</p>
   <p>Nachdem ihr das Spiel gestartet habt müsst ihr alle Orte der Reihe nach finden. An jedem Ort befindet sich ein QR-Code. Wenn dieser eingescannt wird bekommt ihr die Beschreibung zum nächsten Ort.</p>
-  <div class="grid">
-    <div class="col team-buttons">
-      <p-button label="Neues Team erstellen" icon="pi pi-users" (onClick)="createOP.toggle($event)"></p-button>
+
+  <form [formGroup]="createForm" (ngSubmit)="doCreate()">
+    <h2>Team erstellen</h2>
+    <div class="p-inputgroup">
+      <input type="text" pInputText placeholder="Teamname" formControlName="name" required>
+      <button type="submit" pButton pRipple icon="pi pi-check" [disabled]="createForm.invalid"
+              [loading]="createAction"></button>
     </div>
-    <div class="col team-buttons">
-      <p-button label="Einem Team beitreten" icon="pi pi-user-plus" (click)="joinOP.toggle($event)"></p-button>
+  </form>
+
+  <form [formGroup]="joinForm" (ngSubmit)="doJoin()">
+    <h2>Team beitreten</h2>
+    <div class="p-inputgroup">
+      <button type="button" pButton pRipple label="Scannen" icon="pi pi-camera" (click)="scanner.start()"></button>
+      <input type="text" pInputText placeholder="Zugangscode" formControlName="id" required>
+      <button type="submit" pButton pRipple icon="pi pi-check" [disabled]="joinForm.invalid"
+              [loading]="joinAction"></button>
     </div>
-  </div>
+  </form>
 </p-panel>
 
-<p-overlayPanel #joinOP>
-  <ng-template pTemplate>
-    <h3>Team beitreten</h3>
-    <form [formGroup]="joinForm">
-      <div class="p-inputgroup">
-        <input type="text" pInputText placeholder="Zugangscode" formControlName="id">
-        <button type="button" pButton pRipple label="QR Code" icon="pi pi-camera" (click)="scanner.start()"></button>
-      </div>
-      <p-button styleClass="mt-3" label="Beitreten" icon="pi pi-check" [loading]="joinAction" (click)="doJoin()"></p-button>
-    </form>
-  </ng-template>
-</p-overlayPanel>
-
-<p-overlayPanel #createOP>
-  <ng-template pTemplate>
-    <h3>Neues Team erstellen</h3>
-    <form [formGroup]="createForm">
-      <div>
-        <input pInputText type="text" placeholder="Name" formControlName="name" >
-      </div>
-      <p-button styleClass="mt-3" label="Erstellen" icon="pi pi-check" [loading]="createAction" (click)="doCreate()"></p-button>
-    </form>
-  </ng-template>
-</p-overlayPanel>
-
-<app-scanner #scanner (onSuccess)="onScanSuccess($event)" header="QR Code des Zugangscodes scannen"></app-scanner>
+<app-scanner #scanner (onSuccess)="onScanSuccess($event)"
+             header="QR-Zugangscode scannen um Team beizutreten"></app-scanner>

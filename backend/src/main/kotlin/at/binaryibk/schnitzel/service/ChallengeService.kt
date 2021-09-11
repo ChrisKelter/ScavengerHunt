@@ -6,6 +6,7 @@ import at.binaryibk.schnitzel.repository.ChallengeRepository
 import org.springframework.http.HttpStatus
 import org.springframework.stereotype.Service
 import org.springframework.web.server.ResponseStatusException
+import java.util.*
 
 @Service
 class ChallengeService(
@@ -50,6 +51,7 @@ class ChallengeService(
         if (qr != currentQr) return false
 
         challenge.current++
+        challenge.completionTimes.add(Date())
         if (challenge.isCompleted) challenge.state = State.FINISHED
 
         repository.save(challenge)
@@ -61,12 +63,16 @@ class ChallengeService(
     fun start() {
         val user = authService.current()
 
-        val team = user.team ?: throw ResponseStatusException(HttpStatus.BAD_REQUEST, "must join team first")
-        val challenge =
-            team.challenge ?: throw ResponseStatusException(HttpStatus.BAD_REQUEST, "must start challenge first")
+        val team = user.team
+            ?: throw ResponseStatusException(HttpStatus.BAD_REQUEST, "must join team first")
+        val challenge = team.challenge
+            ?: throw ResponseStatusException(HttpStatus.BAD_REQUEST, "must initialize challenge first")
 
-        challenge.state = State.PLACE;
-        repository.save(challenge);
-        socketService.sendUpdate(team.id);
+        if (challenge.state != State.LOBBY) return
+
+        challenge.state = State.PLACE
+        challenge.startTime = Date()
+        repository.save(challenge)
+        socketService.sendUpdate(team.id)
     }
 }

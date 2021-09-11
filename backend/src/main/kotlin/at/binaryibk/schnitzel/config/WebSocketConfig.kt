@@ -15,6 +15,7 @@ class WebSocketConfig : WebSocketMessageBrokerConfigurer {
     }
 
     override fun registerStompEndpoints(registry: StompEndpointRegistry) {
+        registry.addEndpoint("/socket/game")
         registry.addEndpoint("/socket/game").withSockJS()
     }
 }
