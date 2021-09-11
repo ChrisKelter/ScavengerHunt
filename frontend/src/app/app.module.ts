@@ -57,6 +57,7 @@ import {ConfirmPopupModule} from 'primeng/confirmpopup';
 import {SkeletonModule} from 'primeng/skeleton';
 import {TagModule} from 'primeng/tag';
 import {RippleModule} from "primeng/ripple";
+import { PasswordResetComponent } from './pubblic/password-reset/password-reset.component';
 
 @NgModule({
   declarations: [
@@ -77,6 +78,7 @@ import {RippleModule} from "primeng/ripple";
     FindPlaceComponent,
     SubjectComponent,
     UserComponent,
+    PasswordResetComponent,
   ],
     imports: [
         AuthModule,

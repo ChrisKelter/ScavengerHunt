@@ -10,9 +10,10 @@ import {MessageService} from "primeng/api";
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss']
 })
-export class LoginComponent implements OnInit{
+export class LoginComponent implements OnInit {
   error: string | null = null;
   loading = false;
+  passwordResetLoading = false;
 
   constructor(private authService: AuthenticationService,
               private messageService: MessageService,
@@ -20,8 +21,8 @@ export class LoginComponent implements OnInit{
   }
 
   ngOnInit(): void {
-    this.authService.isAuthorized().subscribe(auth=> {
-      if(auth) this.navigate();
+    this.authService.isAuthorized().subscribe(auth => {
+      if (auth) this.navigate();
     })
   }
 
@@ -38,13 +39,23 @@ export class LoginComponent implements OnInit{
     })
   }
 
-  private navigate() {
-    this.router.navigate([""], {replaceUrl: true})
+  private navigate(): Promise<boolean> {
+    return this.router.navigate([""], {replaceUrl: true})
   }
 
   resetPassword(username: string) {
-    if(username.length>0){
-      this.authService.requestPasswordReset(username).subscribe()
+    if (username?.length > 0) {
+      this.passwordResetLoading = true
+      this.authService.requestPasswordReset(username).subscribe(
+        () => {
+          this.passwordResetLoading = false
+          // todo show that email was sent
+        },
+        () => {
+          this.passwordResetLoading = false;
+          // todo show error
+        }
+      )
     }
   }
 }

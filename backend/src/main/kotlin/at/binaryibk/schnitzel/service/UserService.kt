@@ -64,7 +64,7 @@ class UserService(
 
     fun requestPasswordReset(username: String) {
         val user = require(username)
-        user.resetToken = generateResetToken()
+        user.resetToken = user.username + "." + generateResetToken()
         repository.save(user)
         mailService.sendResetMail(user)
     }
