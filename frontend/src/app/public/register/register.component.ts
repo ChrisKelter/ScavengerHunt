@@ -1,5 +1,5 @@
 import {Component, OnInit} from '@angular/core';
-import {FormBuilder, FormGroup, NgForm, Validators} from "@angular/forms";
+import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {AuthenticationService, RegisterRequest} from "../../service/authentication.service";
 import {Router} from "@angular/router";
 import {SubjectService} from "../../service/subject.service";

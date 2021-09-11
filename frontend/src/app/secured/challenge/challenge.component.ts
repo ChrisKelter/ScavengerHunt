@@ -67,19 +67,19 @@ export class ChallengeComponent implements OnInit, OnDestroy {
         this.challengeDataRouteService.addChallengeStatus(this.status);
         this.redirectChallenge(this.status);
       },
-      error => { this.router.navigate(['/secured/welcome']) });
+      () => this.navigate(['/secured/welcome']));
   }
 
   private redirectChallenge(status: ChallengeStatus) {
     switch (status.state) {
       case Status.LOBBY:
-        this.router.navigate(['/secured/challenge/lobby']);
+        this.navigate(['/secured/challenge/lobby']);
         break;
       case Status.PLACE:
-        this.router.navigate(['/secured/challenge/place']);
+        this.navigate(['/secured/challenge/place']);
         break;
       case Status.FINISHED:
-        this.router.navigate(['/secured/challenge/finished']);
+        this.navigate(['/secured/challenge/finished']);
         break;
     }
   }
@@ -124,7 +124,8 @@ export class ChallengeComponent implements OnInit, OnDestroy {
       acceptLabel: 'Ja',
       rejectLabel: 'Nein',
       accept: () => this.doLeaveTeam(),
-      reject: () => { }
+      reject: () => {
+      }
     });
   }
 
@@ -136,26 +137,27 @@ export class ChallengeComponent implements OnInit, OnDestroy {
       acceptLabel: 'Ja',
       rejectLabel: 'Nein',
       accept: () => this.doQuitChallenge(),
-      reject: () => { }
+      reject: () => {
+      }
     });
   }
 
   doQuitChallenge(): void {
     this.challengeService.quit().subscribe(
-      success => this.router.navigate(['/secured/welcome']),
-      error => {}
+      () => this.navigate(['/secured/welcome']),
+      () => {}
     );
   }
 
   doLeaveTeam(): void {
     if (!this.status?.teamId) {
-      this.router.navigate(['/secured/welcome']);
+      this.navigate(['/secured/welcome']);
       return;
     }
 
     this.teamService.leave().subscribe(
-      success => this.router.navigate(['/secured/welcome']),
-      error => {}
+      () => this.navigate(['/secured/welcome']),
+      () => {}
     );
   }
 
@@ -173,5 +175,9 @@ export class ChallengeComponent implements OnInit, OnDestroy {
 
   resetMap(): void {
     this.osMap.setView([47.2640784, 11.3443807], 16);
+  }
+
+  navigate(path: string[]): Promise<boolean> {
+    return this.router.navigate(path, {replaceUrl: true})
   }
 }

@@ -1,8 +1,6 @@
-import { Injectable } from '@angular/core';
-import {Place} from "../model/Place";
+import {Injectable} from '@angular/core';
 import {Subject} from "rxjs";
 import {ChallengeStatus} from "../model/ChallengeStatus";
-import {ChallengeComponent} from "../secured/challenge/challenge.component";
 
 @Injectable({
   providedIn: 'root'

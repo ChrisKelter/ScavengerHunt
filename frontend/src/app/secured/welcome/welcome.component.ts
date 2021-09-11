@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {TeamService} from "../../service/team.service";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {Router} from "@angular/router";
@@ -27,26 +27,43 @@ export class WelcomeComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    // TODO: redirect to challenge component if already in a team
-    // TODO: fix popup with mobile keyboard
+    this.navigateIfInTeam();
+  }
+
+  private navigateIfInTeam() {
+    this.teamService.load().subscribe((team) => {
+      if (!!team) {
+        this.navigateToLobby()
+      }
+    }, (() => {
+      // not in a team -> do nothing
+    }))
   }
 
   doJoin(): void {
-    this.joinAction = true;
     const id = this.joinForm.get('id')?.value;
+    if(!id) return;
+
+    this.joinAction = true;
     this.teamService.join(id).subscribe(
-      () => {this.router.navigate(['/secured/challenge/lobby'])},
-      () => {}
+      () => {this.navigateToLobby()},
+      () => {this.joinAction = false}
     );
   }
 
   doCreate(): void {
-    this.createAction = true;
     const name = this.createForm.get('name')?.value;
+    if(!name) return;
+
+    this.createAction = true;
     this.teamService.create(name).subscribe(
-      () => {this.router.navigate(['/secured/challenge/lobby'])},
-      () => {}
+      () => {this.navigateToLobby();},
+      () => {this.createAction = false}
     );
+  }
+
+  private navigateToLobby() {
+    this.router.navigate(['/secured/challenge/lobby'], {replaceUrl: true})
   }
 
   onScanSuccess(qr: string) {
