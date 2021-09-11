@@ -33,7 +33,7 @@ export class LoginComponent implements OnInit {
     this.authService.login(form.value.username, form.value.password).subscribe(() => {
       this.navigate()
     }, () => {
-      this.messageService.add({severity: 'error', summary: 'Benutzername oder Kennwort falsch', closable: false})
+      this.setMessage('error', 'Benutzername oder Kennwort falsch')
       form.reset();
       this.loading = false
     })
@@ -49,13 +49,21 @@ export class LoginComponent implements OnInit {
       this.authService.requestPasswordReset(username).subscribe(
         () => {
           this.passwordResetLoading = false
-          // todo show that email was sent
+          this.setMessage('info', 'Du erhältst in Kürze einen Link per Mail um dein Passwort zurückzusetzen ')
         },
         () => {
           this.passwordResetLoading = false;
-          // todo show error
+          this.setMessage('error', 'Benutzername ist nicht vergeben')
         }
       )
+    }else {
+      this.setMessage('info', 'Gib deinen Benutzernamen ein um eine Mail zu erhalten')
     }
   }
+
+  private setMessage(severity: string, summary: string) {
+    this.messageService.clear()
+    this.messageService.add({severity, summary, closable: false})
+  }
+
 }

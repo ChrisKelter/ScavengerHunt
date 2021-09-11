@@ -1,10 +1,13 @@
 package at.binaryibk.schnitzel.util
 
 import java.security.SecureRandom
-import java.util.*
+import kotlin.streams.asSequence
 
-fun secureRandomString(length: Int) : String{
-    val randomBytes = ByteArray(length)
-    SecureRandom().nextBytes(randomBytes)
-    return String(Base64.getUrlEncoder().encode(randomBytes))
+fun secureRandomString(length: Int): String {
+    val chars = ('A'..'Z') + ('a'..'z') + ('0'..'9')
+    return SecureRandom()
+        .ints(length.toLong(), 0, chars.size)
+        .asSequence()
+        .map { chars[it] }
+        .joinToString( "" )
 }

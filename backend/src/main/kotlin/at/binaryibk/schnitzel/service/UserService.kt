@@ -63,7 +63,7 @@ class UserService(
 
 
     fun requestPasswordReset(username: String) {
-        val user = require(username)
+        val user = find(username) ?: throw ResponseStatusException(HttpStatus.NOT_FOUND, "username doesn't exist")
         user.resetToken = user.username + "." + generateResetToken()
         repository.save(user)
         mailService.sendResetMail(user)
@@ -72,8 +72,8 @@ class UserService(
     private fun generateResetToken() = secureRandomString(32)
 
     fun resetPassword(req: PasswordReset) {
-        val user = require(req.username)
-        if (user.resetToken == null || user.resetToken != req.token)
+        val user = find(req.username)
+        if (user?.resetToken == null || user.resetToken != req.token)
             throw ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid Token")
 
         user.encodedPassword = passwordEncoder.encode(req.password)
