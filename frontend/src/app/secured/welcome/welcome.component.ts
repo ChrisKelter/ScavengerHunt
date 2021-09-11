@@ -27,7 +27,6 @@ export class WelcomeComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    // TODO: fix popup with mobile keyboard
     this.navigateIfInTeam();
   }
 
@@ -42,20 +41,24 @@ export class WelcomeComponent implements OnInit {
   }
 
   doJoin(): void {
-    this.joinAction = true;
     const id = this.joinForm.get('id')?.value;
+    if(!id) return;
+
+    this.joinAction = true;
     this.teamService.join(id).subscribe(
       () => {this.navigateToLobby()},
-      () => {}
+      () => {this.joinAction = false}
     );
   }
 
   doCreate(): void {
-    this.createAction = true;
     const name = this.createForm.get('name')?.value;
+    if(!name) return;
+
+    this.createAction = true;
     this.teamService.create(name).subscribe(
       () => {this.navigateToLobby();},
-      () => {}
+      () => {this.createAction = false}
     );
   }
 
