@@ -15,11 +15,13 @@ import {FindPlaceComponent} from "./secured/challenge/find-place/find-place.comp
 import {UserComponent} from "./secured/admin/user/user.component";
 import {SubjectComponent} from "./secured/admin/subject/subject.component";
 import {ScoreboardComponent} from "./secured/scoreboard/scoreboard.component";
+import {PasswordResetComponent} from "./pubblic/password-reset/password-reset.component";
 
 const routes: Routes = [
 
   {path: 'login', component: LoginComponent},
   {path: 'register', component: RegisterComponent},
+  {path: 'passwordReset', component: PasswordResetComponent},
   {
     path: 'secured', component: SecuredComponent, canActivate: [ProtectedGuard], canActivateChild: [ProtectedGuard],
     children: [

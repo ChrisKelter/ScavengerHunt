@@ -25,3 +25,19 @@ class ChallengeConfig(
     val baseScore: Int = 10,
     val maxTimeBonus: Int = 10,
 )
+
+@ConfigurationProperties(prefix = "mail")
+class MailConfig(
+    val host: String,
+    val username: String = "",
+    val password: String = "",
+    val port: Int = 587,
+    val fromMail: String,
+    val fromName: String,
+)
+
+@ConstructorBinding
+@ConfigurationProperties(prefix = "frontend")
+class FrontendConfig(
+    val resetUrl: String
+)

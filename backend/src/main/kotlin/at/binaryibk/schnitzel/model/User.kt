@@ -33,6 +33,8 @@ class User(
     var team: Team? = null
 
 ) : Serializable {
+    var resetToken: String? = null
+
     override fun equals(other: Any?): Boolean = when {
         this === other -> true
         javaClass != other?.javaClass -> false
