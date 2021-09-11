@@ -47,7 +47,7 @@ class UserService(
     }
 
     fun create(request: UserDTO, isAdmin: Boolean = false): User {
-        if (request.password.length < 6) throw InvalidInputException("password too short")
+        if (request.password.isNullOrBlank() || request.password.length < 6) throw InvalidInputException("password too short")
         if (request.username.isEmpty()) throw InvalidInputException("username required")
         if (exists(request.username)) throw InvalidInputException("user already exists")
 
@@ -85,7 +85,7 @@ class UserService(
         user.subject = subject
         user.roles = request.roles as MutableSet<UserRole>
 
-        if (request.password.isNotEmpty()) {
+        if (!request.password.isNullOrEmpty()) {
             user.encodedPassword = passwordEncoder.encode(request.password)
         }
 

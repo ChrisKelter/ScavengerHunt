@@ -32,7 +32,7 @@
         <th pSortableColumn="lastName">Benutzername<p-sortIcon field="username"></p-sortIcon></th>
         <th pSortableColumn="firstName">Vorname<p-sortIcon field="firstName"></p-sortIcon></th>
         <th pSortableColumn="lastName">Nachname<p-sortIcon field="lastName"></p-sortIcon></th>
-        <th>Rollen</th>
+        <th pSortableColumn="subject.name"><p-sortIcon field="subject.name"></p-sortIcon>Studienrichtung</th>
         <th></th>
       </tr>
     </ng-template>
@@ -55,7 +55,7 @@
         <td>{{user.username}}</td>
         <td>{{user.firstName}}</td>
         <td>{{user.lastName}}</td>
-        <td>{{user.roles}}</td>
+        <td>{{user.subject.name}}</td>
         <td>
           <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success mr-2" (click)="onOpenEdit(user)"></button>
           <button pButton pRipple icon="pi pi-info" class="p-button-rounded p-button-success mr-2" (click)="onOpenInfo(user)"></button>
@@ -102,6 +102,8 @@
       </div>
 
       <p-dropdown styleClass="mb-3" id="subject" formControlName="subject" [options]="subjects" placeholder="Studienrichtung" optionLabel="name" [style]="{'width':'100%'}"></p-dropdown>
+
+      <p-multiSelect styleClass="mb-3" id="roles" formControlName="roles" [options]="userRoles" placeholder="Benutzerrollen" [style]="{'width':'100%'}" [filter]="false"></p-multiSelect>
 
       <div class="field">
         <span class="p-float-label">

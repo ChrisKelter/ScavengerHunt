@@ -10,6 +10,7 @@ import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {Subject} from "../../../model/Subject";
 import {SubjectService} from "../../../service/subject.service";
 import {createHeader} from "../../../util/pdfUtil";
+import {UserRole} from "../../../model/UserRole";
 
 @Component({
   selector: 'app-user',
@@ -42,6 +43,7 @@ export class UserComponent implements OnInit {
       email: [undefined, Validators.email],
       mobile: [undefined, Validators.required],
       subject: [undefined, Validators.required],
+      roles: [undefined, Validators.required],
       password: [undefined, Validators.required]
     });
   }
@@ -49,6 +51,10 @@ export class UserComponent implements OnInit {
   ngOnInit(): void {
     this.loadUsers()
     this.subjectService.loadAll().subscribe(value => this.subjects = value);
+  }
+
+  get userRoles(): string[] {
+    return Object.keys(UserRole);
   }
 
   loadUsers(): void {
@@ -86,6 +92,7 @@ export class UserComponent implements OnInit {
       success => {
         this.users.push(success);
         this.messageService.add({severity: 'success', summary: 'Neuen Benutzer hinzugefügt'})
+        this.userDialog = false;
       },
       error => this.messageService.add({severity: 'error', summary: 'Benutzer konnte nicht hinzugefügt werden'})
     );
@@ -95,10 +102,17 @@ export class UserComponent implements OnInit {
     this.userService.update(this.userForm.getRawValue()).subscribe(
       success => {
         this.user = success;
+        this.doUpdateUserInTable(success);
         this.messageService.add({severity: 'success', summary: 'Benutzer bearbeitet'})
+        this.userDialog = false;
       },
       error => this.messageService.add({severity: 'error', summary: 'Speichern fehlgeschlagen'})
     )
+  }
+
+  doUpdateUserInTable(user: User) {
+    this.users = this.users.filter(u => u.username !== user.username)
+    this.users = [ ...this.users, user ];
   }
 
   onOpenEdit(user: User): void {

@@ -57,6 +57,7 @@ import {ConfirmPopupModule} from 'primeng/confirmpopup';
 import {SkeletonModule} from 'primeng/skeleton';
 import {TagModule} from 'primeng/tag';
 import {RippleModule} from "primeng/ripple";
+import {MultiSelectModule} from "primeng/multiselect";
 
 @NgModule({
   declarations: [
@@ -116,7 +117,8 @@ import {RippleModule} from "primeng/ripple";
         ConfirmPopupModule,
         SkeletonModule,
         TagModule,
-        RippleModule
+        RippleModule,
+      MultiSelectModule
     ],
   providers: [
     {provide: PROTECTED_FALLBACK_PAGE_URI, useValue: '/secured'},
