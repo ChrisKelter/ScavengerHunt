@@ -28,6 +28,7 @@ class User(
     @ColumnDefault("true")
     var enabled: Boolean = true,
 
+    @JsonIgnore
     @ManyToOne(fetch = FetchType.EAGER,cascade = [CascadeType.ALL])
     var team: Team? = null
 

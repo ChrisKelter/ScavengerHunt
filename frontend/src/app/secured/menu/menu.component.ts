@@ -39,6 +39,18 @@ export class MenuComponent implements OnInit {
         icon: 'pi pi-users',
         routerLink: '/secured/admin/users',
         visible: this.isAdmin
+      },
+      {
+        label: 'Home',
+        icon: 'pi pi-home',
+        routerLink: '/secured/challenge',
+        visible: !this.isAdmin
+      },
+      {
+        label: 'Punktestand',
+        icon: 'pi pi-star',
+        routerLink: '/secured/scoreboard',
+        visible: true
       }
     ];
 

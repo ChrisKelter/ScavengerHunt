@@ -1,0 +1,23 @@
+<app-menu *ngIf="isAdmin"></app-menu>
+
+<p-dropdown *ngIf="subjects" [options]="subjects" placeholder="Studienrichtung" #sub (onChange)="loadScoreboard(sub.value)" optionLabel="name"></p-dropdown>
+
+<p-table [value]="scoreBoard">
+
+  <ng-template pTemplate="header">
+    <tr>
+      <th>Platzierung</th>
+      <th pSortableColumn="team">Team <p-sortIcon field="team"></p-sortIcon></th>
+      <th pSortableColumn="score">Punkte <p-sortIcon field="score"></p-sortIcon> </th>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="body" let-entry>
+    <tr [class.highlight]="teamName && entry.team === teamName">
+      <td>{{entry.place}}</td>
+      <td>{{entry.team}}</td>
+      <td>{{entry.score}}</td>
+    </tr>
+  </ng-template>
+
+</p-table>

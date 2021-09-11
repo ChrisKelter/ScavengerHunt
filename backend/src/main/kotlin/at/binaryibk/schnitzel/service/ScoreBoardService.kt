@@ -10,15 +10,13 @@ import org.springframework.web.server.ResponseStatusException
 class ScoreBoardService(
     private val subjectService: SubjectService,
     private val teamService: TeamService,
+    private val authService: AuthService,
 ) {
     fun scoreBoard(subjectID: Long?): List<ScoreBoardEntry> {
-        val subject = if (subjectID == null) {
-            teamService.getCurrent().subject
-        } else {
-            subjectService.findById(subjectID) ?: throw ResponseStatusException(
-                HttpStatus.NOT_FOUND,
-                "Subject not found"
-            )
+        val subject = when (subjectID) {
+            null -> authService.current().subject
+            else -> subjectService.findById(subjectID)
+                ?: throw ResponseStatusException(HttpStatus.NOT_FOUND, "Subject not found")
         }
 
         return teamService.findAllBySubjectWithChallenge(subject)
