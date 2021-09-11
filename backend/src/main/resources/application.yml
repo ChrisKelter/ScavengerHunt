@@ -1,3 +1,7 @@
 server:
   error:
     include-message: always
+
+mail:
+  fromMail: fstv-natwi.technik@oeh.com
+  fromName: Fachschaft NatWi-Technik

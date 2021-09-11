@@ -4,6 +4,7 @@ import at.binaryibk.schnitzel.config.JwtConfig
 import at.binaryibk.schnitzel.model.RefreshToken
 import at.binaryibk.schnitzel.model.User
 import at.binaryibk.schnitzel.repository.RefreshTokenRepository
+import at.binaryibk.schnitzel.util.secureRandomString
 import org.springframework.data.repository.findByIdOrNull
 import org.springframework.stereotype.Service
 import java.security.SecureRandom
@@ -41,11 +42,7 @@ class RefreshTokenService(
         return repository.save(refreshToken).token
     }
 
-    private fun generateTokenString(): String {
-        val randomBytes = ByteArray(config.refreshToken.length)
-        SecureRandom().nextBytes(randomBytes)
-        return String(Base64.getEncoder().encode(randomBytes))
-    }
+    private fun generateTokenString() = secureRandomString(config.refreshToken.length)
 
 }
 

@@ -19,3 +19,20 @@ class JwtConfig(
         val validity: Long = 30
     )
 }
+
+@ConstructorBinding
+@ConfigurationProperties(prefix = "mail")
+class MailConfig(
+    val host: String,
+    val username: String = "",
+    val password: String = "",
+    val port: Int = 587,
+    val fromMail: String,
+    val fromName: String,
+)
+
+@ConstructorBinding
+@ConfigurationProperties(prefix = "frontend")
+class FrontendConfig(
+    val resetUrl: String
+)

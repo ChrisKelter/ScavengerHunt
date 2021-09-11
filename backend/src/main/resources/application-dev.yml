@@ -12,6 +12,10 @@ spring:
     init:
       mode: embedded
 
+frontend:
+  resetUrl: http://localhost:4200/passwordReset?token=
 
-
+mail:
+  host: localhost
+  port: 1025
 
