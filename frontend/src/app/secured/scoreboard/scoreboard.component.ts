@@ -5,7 +5,6 @@ import {AuthenticationService} from "../../service/authentication.service";
 import {SubjectService} from "../../service/subject.service";
 import {Subject} from "../../model/Subject";
 import {TeamService} from "../../service/team.service";
-import {Team} from "../../model/Team";
 
 @Component({
   selector: 'app-scoreboard',
@@ -17,6 +16,8 @@ export class ScoreboardComponent implements OnInit {
   subjects: Subject[] | undefined;
   teamName: string | undefined;
   isAdmin = false;
+  selectedSubject: Subject | undefined;
+  scoreBoardLoading = false;
 
   constructor(private scoreboardService: ScoreboardService, private authService: AuthenticationService, private subjectService: SubjectService, private teamService: TeamService) {
   }
@@ -50,15 +51,19 @@ export class ScoreboardComponent implements OnInit {
     )
   }
 
-  loadScoreboard(subject: Subject | null = null) {
-    this.scoreboardService.load(subject?.id).subscribe(
+  loadScoreboard() {
+    this.scoreBoardLoading = true
+    this.scoreboardService.load(this.selectedSubject?.id).subscribe(
       (scores => {
         scores.sort((a, b) => b.score - a.score)
         scores.forEach((entry, index) => {
           entry.place = index + 1
         })
         this.scoreBoard = scores;
-      })
+        this.scoreBoardLoading = false;
+
+      }),
+      () => this.scoreBoardLoading = false
     )
 
   }

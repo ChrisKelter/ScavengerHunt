@@ -26,7 +26,8 @@ export class ChallengeComponent implements OnInit, OnDestroy {
   sidebars = {
     map: false,
     manual: false,
-    code: false
+    code: false,
+    score: false,
   }
 
   osMap: any;
@@ -113,6 +114,9 @@ export class ChallengeComponent implements OnInit, OnDestroy {
       case SelectedMenuItem.QUIT:
         this.doConfirmQuit();
         break;
+      case SelectedMenuItem.SCORE:
+        this.sidebars.score = true;
+        break;
     }
   }
 
@@ -145,7 +149,8 @@ export class ChallengeComponent implements OnInit, OnDestroy {
   doQuitChallenge(): void {
     this.challengeService.quit().subscribe(
       () => this.navigate(['/secured/welcome']),
-      () => {}
+      () => {
+      }
     );
   }
 
@@ -157,7 +162,8 @@ export class ChallengeComponent implements OnInit, OnDestroy {
 
     this.teamService.leave().subscribe(
       () => this.navigate(['/secured/welcome']),
-      () => {}
+      () => {
+      }
     );
   }
 
