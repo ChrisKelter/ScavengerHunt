@@ -1,22 +1,28 @@
 package at.binaryibk.schnitzel.service
 
 import at.binaryibk.schnitzel.controller.InvalidInputException
+import at.binaryibk.schnitzel.dto.PasswordReset
 import at.binaryibk.schnitzel.dto.RegisterRequest
 import at.binaryibk.schnitzel.model.User
 import at.binaryibk.schnitzel.model.UserRole
 import at.binaryibk.schnitzel.repository.UserRepository
+import at.binaryibk.schnitzel.util.secureRandomString
 import org.springframework.data.repository.findByIdOrNull
+import org.springframework.http.HttpStatus
 import org.springframework.security.core.userdetails.UserDetails
 import org.springframework.security.core.userdetails.UserDetailsService
 import org.springframework.security.core.userdetails.UsernameNotFoundException
 import org.springframework.security.crypto.password.PasswordEncoder
 import org.springframework.stereotype.Service
+import org.springframework.web.server.ResponseStatusException
+import java.util.*
 
 @Service
 class UserService(
     private val repository: UserRepository,
     private val subjectService: SubjectService,
-    private val passwordEncoder: PasswordEncoder
+    private val passwordEncoder: PasswordEncoder,
+    private val mailService: MailService,
 ) :
     UserDetailsService {
     fun create(request: RegisterRequest, isAdmin: Boolean = false): User {
@@ -42,16 +48,39 @@ class UserService(
             roles
         )
 
-        return repository.save(user)
+        return save(user)
     }
 
     fun exists(username: String) = repository.existsById(username)
     fun find(username: String?) = repository.findByIdOrNull(username)
     fun require(username: String) = find(username) ?: throw UsernameNotFoundException(username)
+    private fun save(user: User) = repository.save(user)
     override fun loadUserByUsername(username: String?): UserDetails = username?.let {
         return require(username).toUserDetails()
     } ?: throw UsernameNotFoundException(username)
-    fun all() = repository.findAll()
+
+    fun all(): MutableList<User> = repository.findAll()
+
+
+    fun requestPasswordReset(username: String) {
+        val user = require(username)
+        user.resetToken = generateResetToken()
+        repository.save(user)
+        mailService.sendResetMail(user)
+    }
+
+    private fun generateResetToken() = secureRandomString(32)
+
+    fun resetPassword(req: PasswordReset) {
+        val user = require(req.username)
+        if (user.resetToken == null || user.resetToken != req.token)
+            throw ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid Token")
+
+        user.encodedPassword = passwordEncoder.encode(req.password)
+        user.resetToken = null
+
+        save(user)
+    }
 }
 
 fun User.toUserDetails() =

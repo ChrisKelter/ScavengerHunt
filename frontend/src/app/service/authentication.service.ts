@@ -105,6 +105,11 @@ export class AuthenticationService implements AuthService {
   private static parseJwt(jwt: string): JwtBody {
     return JSON.parse(atob(jwt.split('.')[1]))
   }
+
+  requestPasswordReset(username:string): Observable<any> {
+    return this.http
+      .post<AuthResponse>('/auth/requestPasswordReset',{username} )
+  }
 }
 
 export class RegisterRequest{

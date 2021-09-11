@@ -31,7 +31,7 @@ export class LoginComponent implements OnInit{
     this.loading = true
     this.authService.login(form.value.username, form.value.password).subscribe(() => {
       this.navigate()
-    }, error => {
+    }, () => {
       this.messageService.add({severity: 'error', summary: 'Benutzername oder Kennwort falsch', closable: false})
       form.reset();
       this.loading = false
@@ -40,5 +40,11 @@ export class LoginComponent implements OnInit{
 
   private navigate() {
     this.router.navigate([""], {replaceUrl: true})
+  }
+
+  resetPassword(username: string) {
+    if(username.length>0){
+      this.authService.requestPasswordReset(username).subscribe()
+    }
   }
 }
