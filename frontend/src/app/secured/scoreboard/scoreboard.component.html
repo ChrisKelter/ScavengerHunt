@@ -1,0 +1,41 @@
+<app-menu *ngIf="showMenu"></app-menu>
+
+<main class="m-4">
+  <h1>Punktestand</h1>
+
+  <p-button icon="pi pi-refresh" [loading]="scoreBoardLoading" (click)="loadScoreboard()" label="Aktualisieren"
+            [disabled]="!allowRefresh"></p-button>
+
+  <p-dropdown *ngIf="subjects" [options]="subjects" [ngModel]="selectedSubject" placeholder="Studienrichtung"
+              (onChange)="loadScoreboard()" optionLabel="name"></p-dropdown>
+
+  <ng-container *ngIf="scoreBoard.length<1">
+    <p>Es wurden noch keine Punkte verdient</p>
+  </ng-container>
+
+  <ng-container *ngIf="scoreBoard.length>0">
+    <p-table [value]="scoreBoard">
+
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Platzierung</th>
+          <th pSortableColumn="team">Team
+            <p-sortIcon field="team"></p-sortIcon>
+          </th>
+          <th pSortableColumn="score">Punkte
+            <p-sortIcon field="score"></p-sortIcon>
+          </th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-entry>
+        <tr [class.highlight]="teamName && entry.team === teamName">
+          <td>{{entry.place}}</td>
+          <td>{{entry.team}}</td>
+          <td>{{entry.score}}</td>
+        </tr>
+      </ng-template>
+
+    </p-table>
+  </ng-container>
+</main>

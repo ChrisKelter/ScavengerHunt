@@ -6,7 +6,7 @@ import javax.persistence.*
 
 @Entity
 class Challenge(
-    @ManyToMany(cascade = [CascadeType.ALL], fetch = FetchType.EAGER)
+    @ManyToMany(cascade = [CascadeType.PERSIST], fetch = FetchType.EAGER)
     @OrderColumn
     val places: List<Place>,
 
@@ -25,10 +25,11 @@ class Challenge(
     @ElementCollection
     @OrderColumn
     @Temporal(TemporalType.TIMESTAMP)
-    val completionTimes: MutableList<Date?> = arrayOfNulls<Date>(places.size).toMutableList()
-) : Serializable {
+    val completionTimes: MutableList<Date?> = arrayOfNulls<Date>(places.size).toMutableList(),
 
-    override fun equals(other: Any?): Boolean {
+    var score: Int = 0,
+) : Serializable {
+        override fun equals(other: Any?): Boolean {
         if (this === other) return true
         if (javaClass != other?.javaClass) return false
 

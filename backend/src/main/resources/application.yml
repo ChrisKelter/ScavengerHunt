@@ -2,6 +2,10 @@ server:
   error:
     include-message: always
 
+challenge:
+  baseScore: 30
+  maxTimeBonus: 20
+
 mail:
   fromMail: fstv-natwi.technik@oeh.com
   fromName: Fachschaft NatWi-Technik

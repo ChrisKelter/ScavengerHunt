@@ -10,7 +10,6 @@ import {RegisterComponent} from './public/register/register.component';
 import {AuthenticationService} from "./service/authentication.service";
 import {AUTH_SERVICE, AuthModule, PROTECTED_FALLBACK_PAGE_URI, PUBLIC_FALLBACK_PAGE_URI} from "ngx-auth";
 import {SecuredComponent} from './secured/secured.component';
-import {HelloComponent} from './secured/hello/hello.component';
 import {MenuComponent} from './secured/menu/menu.component';
 import {AdminComponent} from './secured/admin/admin.component';
 import {PlaceComponent} from './secured/admin/place/place.component';
@@ -57,6 +56,7 @@ import {ConfirmPopupModule} from 'primeng/confirmpopup';
 import {SkeletonModule} from 'primeng/skeleton';
 import {TagModule} from 'primeng/tag';
 import {RippleModule} from "primeng/ripple";
+import { ScoreboardComponent } from './secured/scoreboard/scoreboard.component';
 import { PasswordResetComponent } from './pubblic/password-reset/password-reset.component';
 
 @NgModule({
@@ -65,7 +65,6 @@ import { PasswordResetComponent } from './pubblic/password-reset/password-reset.
     LoginComponent,
     RegisterComponent,
     SecuredComponent,
-    HelloComponent,
     MenuComponent,
     AdminComponent,
     PlaceComponent,
@@ -78,6 +77,7 @@ import { PasswordResetComponent } from './pubblic/password-reset/password-reset.
     FindPlaceComponent,
     SubjectComponent,
     UserComponent,
+    ScoreboardComponent,
     PasswordResetComponent,
   ],
     imports: [

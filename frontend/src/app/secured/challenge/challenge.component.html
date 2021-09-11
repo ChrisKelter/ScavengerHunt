@@ -28,3 +28,7 @@
   </div>
 
 </p-sidebar>
+
+<p-sidebar [(visible)]="sidebars.score" [fullScreen]="true" [baseZIndex]="10000">
+  <app-scoreboard [showMenu]="false"></app-scoreboard>
+</p-sidebar>
