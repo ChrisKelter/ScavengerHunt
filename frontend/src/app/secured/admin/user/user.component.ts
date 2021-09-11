@@ -76,15 +76,29 @@ export class UserComponent implements OnInit {
   onSave(): void {
     if (this.user) {
       this.doUpdate()
+    } else {
+      this.doCreate();
     }
   }
 
   doCreate(): void {
-
+    this.userService.create(this.userForm.getRawValue()).subscribe(
+      success => {
+        this.users.push(success);
+        this.messageService.add({severity: 'success', summary: 'Neuen Benutzer hinzugefügt'})
+      },
+      error => this.messageService.add({severity: 'error', summary: 'Benutzer konnte nicht hinzugefügt werden'})
+    );
   }
 
   doUpdate(): void {
-
+    this.userService.update(this.userForm.getRawValue()).subscribe(
+      success => {
+        this.user = success;
+        this.messageService.add({severity: 'success', summary: 'Benutzer bearbeitet'})
+      },
+      error => this.messageService.add({severity: 'error', summary: 'Speichern fehlgeschlagen'})
+    )
   }
 
   onOpenEdit(user: User): void {
