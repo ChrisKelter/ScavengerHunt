@@ -54,7 +54,7 @@ export class PlaceComponent implements OnInit {
       }
 
       this.messageService.add({severity: 'success', summary: 'Erfolgreich gespeichert.'})
-    }, (error) => {
+    }, () => {
       delete this.clonedPlaces[place.id]
       if (place.id.startsWith('_')) this.removePlace(place)
       else this.places[ri] = place
@@ -83,6 +83,7 @@ export class PlaceComponent implements OnInit {
     this.placeService.delete(place.id).subscribe(
       () => {
         this.messageService.add({severity: 'success', summary: 'Ort gelöscht'})
+        this.removePlace(place)
       }, () => {
         this.messageService.add({severity: 'error', summary: 'Löschen fehlgeschlagen'})
       }
