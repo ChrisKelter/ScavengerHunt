@@ -81,7 +81,7 @@
     <ng-template pTemplate="content">
       <div class="field mt-3" >
       <span class="p-float-label">
-        <input id="i-username" formControlName="username" type="text" pInputText [readOnly]="user" [disabled]="user === null">
+        <input id="i-username" formControlName="username" type="text" pInputText [readOnly]="user" autofocus>
         <label for="i-username">Benutzername</label>
       </span>
       </div>
@@ -130,7 +130,7 @@
 
     <ng-template pTemplate="footer">
       <button pButton pRipple label="Abbrechen" icon="pi pi-times" class="p-button-text" (click)="userDialog = false"></button>
-      <button pButton pRipple label="Speichern" icon="pi pi-check" class="p-button-text" type="submit" [disabled]="userForm.invalid" ></button>
+      <button pButton pRipple label="Speichern" icon="pi pi-check" type="submit" [disabled]="userForm.invalid" ></button>
     </ng-template>
 
 </p-dialog>

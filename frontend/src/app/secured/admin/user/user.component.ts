@@ -75,8 +75,8 @@ export class UserComponent implements OnInit {
     this.userForm.reset()
     this.user = null;
     this.userDialog = true;
-    this.userForm.get('password')?.setValidators(Validators.required)
-    this.userForm.get('username')?.setValidators(Validators.required)
+    this.userForm.get('username')?.enable()
+    this.setUsernameAndPasswordValidators()
   }
 
   onSave(): void {
@@ -118,9 +118,23 @@ export class UserComponent implements OnInit {
   onOpenEdit(user: User): void {
     this.user = {...user};
     this.userDialog = true;
-    this.userForm.get('password')?.clearValidators()
-    this.userForm.get('username')?.clearValidators()
+    this.clearUsernameAndPasswordValidators()
+    this.userForm.get('username')?.disable()
     this.userForm.patchValue(this.user);
+  }
+
+  clearUsernameAndPasswordValidators(): void {
+    this.userForm.get('password')?.clearValidators()
+    this.userForm.get('password')?.updateValueAndValidity()
+    this.userForm.get('username')?.clearValidators()
+    this.userForm.get('username')?.updateValueAndValidity()
+  }
+
+  setUsernameAndPasswordValidators(): void {
+    this.userForm.get('password')?.setValidators(Validators.required)
+    this.userForm.get('password')?.updateValueAndValidity()
+    this.userForm.get('username')?.setValidators(Validators.required)
+    this.userForm.get('username')?.updateValueAndValidity()
   }
 
   onOpenInfo(user: User): void {
