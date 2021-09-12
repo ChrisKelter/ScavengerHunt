@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component
 import java.util.*
 
 @Component
-class MailSender{
+class EmailConfig{
     @Bean
     fun javaMailSender(mailConfig: MailConfig): JavaMailSender =
         JavaMailSenderImpl().apply {

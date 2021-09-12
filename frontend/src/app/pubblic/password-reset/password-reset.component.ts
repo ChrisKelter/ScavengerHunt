@@ -13,7 +13,7 @@ import {MessageService} from "primeng/api";
 export class PasswordResetComponent implements OnInit {
   loading: boolean = false;
   private token = "";
-  username = "sadasd";
+  username = "";
 
   constructor(private route: ActivatedRoute, private authService: AuthenticationService, private router: Router, private messageService: MessageService) {
   }
