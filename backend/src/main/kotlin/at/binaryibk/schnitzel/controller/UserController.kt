@@ -4,13 +4,14 @@ import at.binaryibk.schnitzel.dto.UserDTO
 import at.binaryibk.schnitzel.model.User
 import at.binaryibk.schnitzel.service.AuthService
 import at.binaryibk.schnitzel.service.UserService
+import com.fasterxml.jackson.databind.ObjectMapper
+import com.fasterxml.jackson.module.kotlin.readValue
 import org.springframework.web.bind.annotation.*
-import org.springframework.web.util.HtmlUtils
-import java.time.LocalDateTime
+
 
 @RestController
 @RequestMapping("api/admin/user")
-class UserController(val userService: UserService) {
+class UserController(val userService: UserService, val objectMapper: ObjectMapper) {
     @GetMapping
     fun all(): List<User> = userService.all()
 
@@ -27,5 +28,11 @@ class UserController(val userService: UserService) {
     @DeleteMapping
     fun delete(@RequestParam username: String) {
         this.userService.remove(username)
+    }
+
+    @DeleteMapping("/list")
+    fun deleteList(@RequestParam usernames: String) {
+        val usernamesList: List<String> = objectMapper.readValue(usernames)
+        usernamesList.forEach { this.userService.remove(it) }
     }
 }

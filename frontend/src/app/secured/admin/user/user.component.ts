@@ -177,7 +177,13 @@ export class UserComponent implements OnInit {
   }
 
   doDelete(users:User[]): void {
-
+    this.userService.removeList(users).subscribe(
+      success => {
+        users.forEach(u => this.users = this.users.filter(fu => fu.username !== u.username))
+        this.messageService.add({severity: 'success', summary: users.length + ' Benutzer wurden gelöscht'})
+      },
+      error => this.messageService.add({severity: 'error', summary: 'Benutzer konnten nicht gelöscht werden'})
+    )
   }
 
   exportPdf() {

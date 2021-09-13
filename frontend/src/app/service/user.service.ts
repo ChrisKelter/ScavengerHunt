@@ -28,6 +28,13 @@ export class UserService {
     return this.http.delete('/api/admin/user', {params});
   }
 
+  public removeList(user: User[]): Observable<any> {
+    const params = new HttpParams()
+      .append('usernames', JSON.stringify(user.map(u => u.username)))
+
+    return this.http.delete('/api/admin/user/list', {params})
+  }
+
   public convertUsers(users: User[]): Array<Array<string>> {
     return users.map(u => [u.firstName + ' ' + u.lastName, u.email, u.mobile, u.subject.name]);
   }
