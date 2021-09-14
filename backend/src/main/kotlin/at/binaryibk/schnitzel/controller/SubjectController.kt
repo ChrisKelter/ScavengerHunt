@@ -10,8 +10,11 @@ class SubjectController(private val subjectService: SubjectService) {
     fun load(): MutableList<Subject> = subjectService.findAll()
 
     @PostMapping("api/admin/subject")
-    fun create(@RequestBody name:String) = subjectService.create(name)
+    fun create(@RequestBody subject: Subject) = subjectService.create(subject)
 
     @PutMapping("api/admin/subject")
     fun update(@RequestBody subject: Subject) = subjectService.update(subject)
+
+    @DeleteMapping("api/admin/subject")
+    fun delete(@RequestParam id: Long) = subjectService.remove(id)
 }
