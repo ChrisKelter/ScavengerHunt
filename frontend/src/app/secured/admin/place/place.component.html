@@ -13,7 +13,7 @@
   </p-toolbar>
 
 
-  <div (window:resize)="onResize($event)" id="table-container" style="display: flex; height: 200px">
+  <div (window:resize)="onResize($event)" id="table-container" class="table-container">
     <p-table #placeTable [value]="places" dataKey="id" editMode="row" [rows]="10" [paginator]="true"
              [globalFilterFields]="['name', 'description', 'subject.name']" responsiveLayout="scroll" [rowHover]="true"
              [loading]="loading" [showLoader]="false" [scrollable]="true" scrollHeight="flex"
