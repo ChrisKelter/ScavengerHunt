@@ -1,4 +1,4 @@
-import {Component, OnInit, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, ElementRef, OnInit, ViewChild} from '@angular/core';
 import {Place} from "../../../model/Place";
 import {PlaceService} from "../../../service/place.service";
 import {Table} from "primeng/table";
@@ -30,6 +30,7 @@ export class PlaceComponent implements OnInit {
   private clonedPlaces: { [id: string]: Place; } = {};
 
   @ViewChild('scanner') scanner: ScannerComponent | undefined;
+  @ViewChild('container') container: ElementRef | undefined;
   shownQr: string | null = null;
   showQrDialog = false;
 
@@ -45,6 +46,14 @@ export class PlaceComponent implements OnInit {
     this.subjectService.loadAll().subscribe(
       result => this.subjects = result
     )
+  }
+
+  onResize(event: Event) {
+    const tableContainer = document.getElementById('table-container');
+    console.log(tableContainer?.parentElement)
+    if (tableContainer && tableContainer.parentElement) {
+      tableContainer.style.height = tableContainer.parentElement.offsetHeight - 300 + 'px'
+    }
   }
 
   onFilter(event: Event): void {

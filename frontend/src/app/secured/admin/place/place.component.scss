@@ -1,7 +1,17 @@
+:host ::ng-deep {
+  .table-card {
+    height: calc(100vh - 85px);
+    display: flex;
+  }
 
+  .table-card .p-card-content {
+    height: 100%;
+  }
+}
 p-cellEditor > *{
   width:100%
 }
+
 
 
 :host ::ng-deep {
