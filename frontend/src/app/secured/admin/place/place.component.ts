@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, ElementRef, OnInit, ViewChild} from '@angular/core';
+import {AfterViewChecked, AfterViewInit, Component, ElementRef, OnInit, ViewChild} from '@angular/core';
 import {Place} from "../../../model/Place";
 import {PlaceService} from "../../../service/place.service";
 import {Table} from "primeng/table";
@@ -15,7 +15,7 @@ import {createHeader} from "../../../util/pdfUtil";
   templateUrl: './place.component.html',
   styleUrls: ['./place.component.scss']
 })
-export class PlaceComponent implements OnInit, AfterViewInit {
+export class PlaceComponent implements OnInit, AfterViewChecked {
   @ViewChild(Table) placeTable?: Table;
   loading: boolean = false;
   subjects: Subject[] = [];
@@ -48,7 +48,7 @@ export class PlaceComponent implements OnInit, AfterViewInit {
     )
   }
 
-  ngAfterViewInit() {
+  ngAfterViewChecked() {
     this.setTableContainerHeight()
   }
 
@@ -58,7 +58,6 @@ export class PlaceComponent implements OnInit, AfterViewInit {
 
   setTableContainerHeight() {
     const tableContainer = document.getElementById('table-container');
-    console.log(tableContainer?.parentElement)
     if (tableContainer && tableContainer.parentElement) {
       tableContainer.style.height = tableContainer.parentElement.offsetHeight - 300 + 'px'
     }

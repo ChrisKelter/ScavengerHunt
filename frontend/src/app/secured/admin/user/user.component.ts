@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, OnInit, ViewChild} from '@angular/core';
+import {AfterViewChecked, AfterViewInit, Component, OnInit, ViewChild} from '@angular/core';
 import {User} from "../../../model/User";
 import {ConfirmationService, MessageService} from "primeng/api";
 import {UserService} from "../../../service/user.service";
@@ -18,7 +18,7 @@ import {UserRole} from "../../../model/UserRole";
   templateUrl: './user.component.html',
   styleUrls: ['./user.component.scss']
 })
-export class UserComponent implements OnInit, AfterViewInit {
+export class UserComponent implements OnInit, AfterViewChecked {
 
   @ViewChild(Table) userTable?: Table;
   userDialog: boolean = false;
@@ -53,7 +53,7 @@ export class UserComponent implements OnInit, AfterViewInit {
     this.subjectService.loadAll().subscribe(value => this.subjects = value);
   }
 
-  ngAfterViewInit() {
+  ngAfterViewChecked() {
     this.setTableContainerHeight()
   }
 
@@ -63,7 +63,6 @@ export class UserComponent implements OnInit, AfterViewInit {
 
   setTableContainerHeight() {
     const tableContainer = document.getElementById('table-container');
-    console.log(tableContainer?.parentElement)
     if (tableContainer && tableContainer.parentElement) {
       tableContainer.style.height = tableContainer.parentElement.offsetHeight - 300 + 'px'
     }

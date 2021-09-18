@@ -8,8 +8,11 @@
   </p-toolbar>
 
   <div (window:resize)="onResize($event)" id="table-container" class="table-container">
-    <p-table #subjectTable editMode="row" [value]="subjects" [rows]="10" [paginator]="true" [globalFilterFields]="['name']" responsiveLayout="scroll" [rowHover]="true" dataKey="id" [loading]="loadingSubjects" [showLoader]="false"
-             currentPageReportTemplate="Zeige {first} bis {last} von {totalRecords} Einträgen" [showCurrentPageReport]="true">
+    <p-table #subjectTable editMode="row" [value]="subjects" [rows]="10" [paginator]="true"
+             [globalFilterFields]="['name']" responsiveLayout="scroll" [rowHover]="true" dataKey="id"
+             [loading]="loadingSubjects" [showLoader]="false" [scrollable]="true" scrollHeight="flex"
+             currentPageReportTemplate="Zeige {first} bis {last} von {totalRecords} Einträgen"
+             [showCurrentPageReport]="true">
       <ng-template pTemplate="caption">
         <div class="flex align-items-center justify-content-between">
           <h3 class="m-0">Studienrichtungsverwaltung</h3>

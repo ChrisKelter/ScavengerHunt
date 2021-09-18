@@ -13,7 +13,9 @@
   </p-toolbar>
 
   <div (window:resize)="onResize($event)" id="table-container" class="table-container">
-    <p-table #userTable [value]="users" [rows]="10" [paginator]="true" [globalFilterFields]="['username','firstName','lastName','email']" responsiveLayout="scroll"
+    <p-table #userTable [value]="users" [rows]="10" [paginator]="true"
+             [globalFilterFields]="['username','firstName','lastName','email']"
+             responsiveLayout="scroll"  [scrollable]="true" scrollHeight="flex"
              [(selection)]="selectedUsers" [rowHover]="true" dataKey="username" [loading]="loadingUsers" [showLoader]="false"
              currentPageReportTemplate="Zeige {first} bis {last} von {totalRecords} Einträgen" [showCurrentPageReport]="true">
       <ng-template pTemplate="caption">
