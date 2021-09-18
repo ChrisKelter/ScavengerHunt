@@ -1,0 +1,15 @@
+:host ::ng-deep {
+  .table-card {
+    height: calc(100vh - 85px);
+    display: flex;
+  }
+
+  .table-card .p-card-content {
+    height: 100%;
+  }
+}
+
+.table-container {
+  height: 100%;
+  display: flex;
+}

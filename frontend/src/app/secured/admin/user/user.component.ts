@@ -1,4 +1,4 @@
-import {Component, OnInit, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, OnInit, ViewChild} from '@angular/core';
 import {User} from "../../../model/User";
 import {ConfirmationService, MessageService} from "primeng/api";
 import {UserService} from "../../../service/user.service";
@@ -18,7 +18,7 @@ import {UserRole} from "../../../model/UserRole";
   templateUrl: './user.component.html',
   styleUrls: ['./user.component.scss']
 })
-export class UserComponent implements OnInit {
+export class UserComponent implements OnInit, AfterViewInit {
 
   @ViewChild(Table) userTable?: Table;
   userDialog: boolean = false;
@@ -51,6 +51,22 @@ export class UserComponent implements OnInit {
   ngOnInit(): void {
     this.loadUsers()
     this.subjectService.loadAll().subscribe(value => this.subjects = value);
+  }
+
+  ngAfterViewInit() {
+    this.setTableContainerHeight()
+  }
+
+  onResize(event: Event) {
+    this.setTableContainerHeight()
+  }
+
+  setTableContainerHeight() {
+    const tableContainer = document.getElementById('table-container');
+    console.log(tableContainer?.parentElement)
+    if (tableContainer && tableContainer.parentElement) {
+      tableContainer.style.height = tableContainer.parentElement.offsetHeight - 300 + 'px'
+    }
   }
 
   get userRoles(): string[] {

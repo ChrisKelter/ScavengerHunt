@@ -1,4 +1,4 @@
-import {Component, OnInit, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, OnInit, ViewChild} from '@angular/core';
 import {Table} from "primeng/table";
 import {User} from "../../../model/User";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
@@ -12,7 +12,7 @@ import {SubjectService} from "../../../service/subject.service";
   templateUrl: './subject.component.html',
   styleUrls: ['./subject.component.scss']
 })
-export class SubjectComponent implements OnInit {
+export class SubjectComponent implements OnInit, AfterViewInit {
   @ViewChild(Table) subjectTable?: Table;
   subjectDialog: boolean = false;
   loadingSubjects: boolean = true;
@@ -33,6 +33,22 @@ export class SubjectComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadSubjects()
+  }
+
+  ngAfterViewInit() {
+    this.setTableContainerHeight()
+  }
+
+  onResize(event: Event) {
+    this.setTableContainerHeight()
+  }
+
+  setTableContainerHeight() {
+    const tableContainer = document.getElementById('table-container');
+    console.log(tableContainer?.parentElement)
+    if (tableContainer && tableContainer.parentElement) {
+      tableContainer.style.height = tableContainer.parentElement.offsetHeight - 300 + 'px'
+    }
   }
 
   loadSubjects(): void {
