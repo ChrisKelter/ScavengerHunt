@@ -16,7 +16,7 @@ const jwtBodyKey = "jwtBody"
 })
 export class AuthenticationService implements AuthService {
 
-  constructor(private http: HttpClient, private router:Router) {
+  constructor(private http: HttpClient, private router: Router) {
   }
 
   isAuthorized(): Observable<boolean> {
@@ -52,7 +52,7 @@ export class AuthenticationService implements AuthService {
     return request.url.includes('/auth/')
   }
 
-  register(request:RegisterRequest): Observable<User> {
+  register(request: RegisterRequest): Observable<User> {
     return this.http
       .post<User>('/auth/register', request);
   }
@@ -75,7 +75,7 @@ export class AuthenticationService implements AuthService {
     this.router.navigate(['/login']);
   }
 
-  public isAdmin(){
+  public isAdmin() {
     return this.hasRoles([UserRole.ADMIN])
   }
 
@@ -105,14 +105,25 @@ export class AuthenticationService implements AuthService {
   private static parseJwt(jwt: string): JwtBody {
     return JSON.parse(atob(jwt.split('.')[1]))
   }
+
+  requestPasswordReset(username: string): Observable<any> {
+    return this.http
+      .post<AuthResponse>('/auth/requestPasswordReset', {username})
+  }
+
+  resetPassword(token: string, username: string, password: string): Observable<any> {
+    return this.http
+      .post<AuthResponse>('/auth/resetPassword', {token, username, password})
+  }
+
 }
 
-export class RegisterRequest{
+export class RegisterRequest {
   constructor(
-    readonly username:string,
-    readonly password:string,
-    readonly subjectId:number,
-    readonly firstName:string,
+    readonly username: string,
+    readonly password: string,
+    readonly subjectId: number,
+    readonly firstName: string,
     readonly lastName: string,
     readonly email: string,
     readonly mobile: string

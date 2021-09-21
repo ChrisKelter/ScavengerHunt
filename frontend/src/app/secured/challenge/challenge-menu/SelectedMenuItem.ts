@@ -3,5 +3,6 @@ export enum SelectedMenuItem {
   CODE ,
   LEAVE,
   QUIT,
-  MANUAL
+  MANUAL,
+  SCORE
 }

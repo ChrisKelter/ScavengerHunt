@@ -1,19 +1,24 @@
 package at.binaryibk.schnitzel.service
 
+import at.binaryibk.schnitzel.config.ChallengeConfig
 import at.binaryibk.schnitzel.dto.ChallengeStatus
 import at.binaryibk.schnitzel.model.*
 import at.binaryibk.schnitzel.repository.ChallengeRepository
 import org.springframework.http.HttpStatus
 import org.springframework.stereotype.Service
 import org.springframework.web.server.ResponseStatusException
+import java.lang.Integer.max
+import java.time.Duration
 import java.util.*
+
 
 @Service
 class ChallengeService(
     private val repository: ChallengeRepository,
     private val authService: AuthService,
     private val placeService: PlaceService,
-    private val socketService: SocketService
+    private val socketService: SocketService,
+    private val config: ChallengeConfig,
 ) {
     fun status(): ChallengeStatus {
         val team =
@@ -52,6 +57,7 @@ class ChallengeService(
 
         challenge.current++
         challenge.completionTimes.add(Date())
+        challenge.updateScore()
         if (challenge.isCompleted) challenge.state = State.FINISHED
 
         repository.save(challenge)
@@ -75,4 +81,31 @@ class ChallengeService(
         repository.save(challenge)
         socketService.sendUpdate(team.id)
     }
+
+    /**
+     * Calculates score wih baseScore and maxTimeBonus
+     *
+     * At least the [ChallengeConfig.baseScore] gets awarded.
+     *
+     * For every passed minute the additional timeBonus gets reduced by 1
+     * starting at [ChallengeConfig.maxTimeBonus] and ending at 0.
+     */
+    private fun Challenge.updateScore() {
+        val timeBonus = max(config.maxTimeBonus - lastDuration.toMinutes().toInt(), 0)
+        score += config.baseScore + timeBonus
+    }
+
+
+    /**
+     * returns the duration it took to find the most recently found location
+     */
+    private val Challenge.lastDuration: Duration
+        get() {
+            val start =
+                if (completionTimes.size <= 1) startTime
+                else completionTimes.getOrNull(completionTimes.lastIndex - 1)
+            val end = completionTimes.lastOrNull()
+            if (start == null || end == null) throw IllegalStateException("Timestamps must have been set")
+            return Duration.between(start.toInstant(), end.toInstant())
+        }
 }

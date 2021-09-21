@@ -1,8 +1,8 @@
 package at.binaryibk.schnitzel.service
 
+import at.binaryibk.schnitzel.model.Subject
 import at.binaryibk.schnitzel.model.Team
 import at.binaryibk.schnitzel.repository.TeamRepository
-import at.binaryibk.schnitzel.repository.UserRepository
 import org.springframework.data.repository.findByIdOrNull
 import org.springframework.http.HttpStatus
 import org.springframework.stereotype.Service
@@ -13,7 +13,6 @@ class TeamService(
     private val authService: AuthService,
     private val teamRepository: TeamRepository,
     private val challengeService: ChallengeService,
-    private val userRepository: UserRepository,
     val socketService: SocketService
 ) {
     fun create(name: String): Team {
@@ -66,6 +65,7 @@ class TeamService(
         }
     }
 
+    fun findAllBySubjectWithChallenge(subject: Subject) = teamRepository.findAllBySubjectAndChallengeNotNull(subject)
 
     fun getCurrent(): Team =
         authService.current().team ?: throw ResponseStatusException(HttpStatus.NOT_FOUND, "user is in no team")

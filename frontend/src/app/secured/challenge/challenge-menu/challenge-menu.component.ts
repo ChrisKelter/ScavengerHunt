@@ -33,6 +33,11 @@ export class ChallengeMenuComponent implements OnInit {
         command: () => { this.selectedMenuItem.emit(SelectedMenuItem.MANUAL) }
       },
       {
+        label: 'Punktestand',
+        icon: 'pi pi-star',
+        command: () => { this.selectedMenuItem.emit(SelectedMenuItem.SCORE) }
+      },
+      {
         label:'Teamzugangscode',
         icon:'pi pi-fw pi-key',
         command: () => { this.selectedMenuItem.emit(SelectedMenuItem.CODE) }

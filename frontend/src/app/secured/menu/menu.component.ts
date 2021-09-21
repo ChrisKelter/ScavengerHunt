@@ -1,6 +1,5 @@
 import {Component, OnInit} from '@angular/core';
 import {AuthenticationService} from "../../service/authentication.service";
-import {Router} from "@angular/router";
 import {MenuItem} from "primeng/api";
 
 @Component({
@@ -14,7 +13,7 @@ export class MenuComponent implements OnInit {
   name: string = ""
   isAdmin=false;
 
-  constructor(private authService: AuthenticationService, private router: Router) {
+  constructor(private authService: AuthenticationService) {
   }
 
   ngOnInit(): void {
@@ -39,6 +38,18 @@ export class MenuComponent implements OnInit {
         icon: 'pi pi-users',
         routerLink: '/secured/admin/users',
         visible: this.isAdmin
+      },
+      {
+        label: 'Home',
+        icon: 'pi pi-home',
+        routerLink: '/secured/welcome',
+        visible: !this.isAdmin
+      },
+      {
+        label: 'Punktestand',
+        icon: 'pi pi-star',
+        routerLink: '/secured/scoreboard',
+        visible: true
       }
     ];
 

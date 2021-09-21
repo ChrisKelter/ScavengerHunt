@@ -1,8 +1,6 @@
 package at.binaryibk.schnitzel.controller
 
-import at.binaryibk.schnitzel.dto.AuthResponse
-import at.binaryibk.schnitzel.dto.RefreshRequest
-import at.binaryibk.schnitzel.dto.RegisterRequest
+import at.binaryibk.schnitzel.dto.*
 import at.binaryibk.schnitzel.service.AuthService
 import at.binaryibk.schnitzel.service.UserService
 import org.springframework.http.HttpStatus
@@ -21,8 +19,16 @@ class AuthController(private val userService: UserService, private val authentic
         userService.create(request)
 
     @PostMapping("refresh")
-    fun refresh(@RequestBody refreshRequest: RefreshRequest): AuthResponse =
-        authenticationService.refresh(refreshRequest.refreshToken)
+    fun refresh(@RequestBody refreshToken: String): AuthResponse =
+        authenticationService.refresh(refreshToken)
+
+    @PostMapping("requestPasswordReset")
+    fun requestPasswordReset(@RequestBody request: RequestPasswordReset) =
+        userService.requestPasswordReset(request.username)
+
+    @PostMapping("resetPassword")
+    fun resetPassword(@RequestBody passwordReset: PasswordReset) =
+        userService.resetPassword(passwordReset)
 
 }
 

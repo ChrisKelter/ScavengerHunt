@@ -14,5 +14,10 @@ Built with spring boot and angular.
  - start frontend with `npm run start`
  
  
- ## quick docker mysql server
+ ### quick docker mysql server
  `docker run --name mariadb-schnitzel -e MYSQL_ROOT_PASSWORD=dbpass -e MYSQL_DATABASE=schnitzel -p 3306:3306 -d mariadb`
+
+ ### quick docker mail test server
+ `docker run -p 8025:8025 -p 1025:1025 mailhog/mailhog`
+ 
+show mails at [http://localhost:8025](http://localhost:8025)
