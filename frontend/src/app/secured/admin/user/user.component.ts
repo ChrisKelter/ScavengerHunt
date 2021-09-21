@@ -1,4 +1,4 @@
-import {Component, OnInit, ViewChild} from '@angular/core';
+import {AfterViewChecked, AfterViewInit, Component, OnInit, ViewChild} from '@angular/core';
 import {User} from "../../../model/User";
 import {ConfirmationService, MessageService} from "primeng/api";
 import {UserService} from "../../../service/user.service";
@@ -10,6 +10,7 @@ import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {Subject} from "../../../model/Subject";
 import {SubjectService} from "../../../service/subject.service";
 import {createHeader} from "../../../util/pdfUtil";
+import {UserRole} from "../../../model/UserRole";
 
 @Component({
   selector: 'app-user',
@@ -17,7 +18,7 @@ import {createHeader} from "../../../util/pdfUtil";
   templateUrl: './user.component.html',
   styleUrls: ['./user.component.scss']
 })
-export class UserComponent implements OnInit {
+export class UserComponent implements OnInit, AfterViewChecked {
 
   @ViewChild(Table) userTable?: Table;
   userDialog: boolean = false;
@@ -42,6 +43,7 @@ export class UserComponent implements OnInit {
       email: [undefined, Validators.email],
       mobile: [undefined, Validators.required],
       subject: [undefined, Validators.required],
+      roles: [undefined, Validators.required],
       password: [undefined, Validators.required]
     });
   }
@@ -49,6 +51,25 @@ export class UserComponent implements OnInit {
   ngOnInit(): void {
     this.loadUsers()
     this.subjectService.loadAll().subscribe(value => this.subjects = value);
+  }
+
+  ngAfterViewChecked() {
+    this.setTableContainerHeight()
+  }
+
+  onResize(event: Event) {
+    this.setTableContainerHeight()
+  }
+
+  setTableContainerHeight() {
+    const tableContainer = document.getElementById('table-container');
+    if (tableContainer && tableContainer.parentElement) {
+      tableContainer.style.height = tableContainer.parentElement.offsetHeight - 300 + 'px'
+    }
+  }
+
+  get userRoles(): string[] {
+    return Object.keys(UserRole);
   }
 
   loadUsers(): void {
@@ -69,30 +90,66 @@ export class UserComponent implements OnInit {
     this.userForm.reset()
     this.user = null;
     this.userDialog = true;
-    this.userForm.get('password')?.setValidators(Validators.required)
-    this.userForm.get('username')?.setValidators(Validators.required)
+    this.userForm.get('username')?.enable()
+    this.setUsernameAndPasswordValidators()
   }
 
   onSave(): void {
     if (this.user) {
       this.doUpdate()
+    } else {
+      this.doCreate();
     }
   }
 
   doCreate(): void {
-
+    this.userService.create(this.userForm.getRawValue()).subscribe(
+      success => {
+        this.users.push(success);
+        this.messageService.add({severity: 'success', summary: 'Neuen Benutzer hinzugefügt'})
+        this.userDialog = false;
+      },
+      error => this.messageService.add({severity: 'error', summary: 'Benutzer konnte nicht hinzugefügt werden'})
+    );
   }
 
   doUpdate(): void {
+    this.userService.update(this.userForm.getRawValue()).subscribe(
+      success => {
+        this.user = success;
+        this.doUpdateUserInTable(success);
+        this.messageService.add({severity: 'success', summary: 'Benutzer bearbeitet'})
+        this.userDialog = false;
+      },
+      error => this.messageService.add({severity: 'error', summary: 'Speichern fehlgeschlagen'})
+    )
+  }
 
+  doUpdateUserInTable(user: User) {
+    this.users = this.users.filter(u => u.username !== user.username)
+    this.users = [ ...this.users, user ];
   }
 
   onOpenEdit(user: User): void {
     this.user = {...user};
     this.userDialog = true;
-    this.userForm.get('password')?.clearValidators()
-    this.userForm.get('username')?.clearValidators()
+    this.clearUsernameAndPasswordValidators()
+    this.userForm.get('username')?.disable()
     this.userForm.patchValue(this.user);
+  }
+
+  clearUsernameAndPasswordValidators(): void {
+    this.userForm.get('password')?.clearValidators()
+    this.userForm.get('password')?.updateValueAndValidity()
+    this.userForm.get('username')?.clearValidators()
+    this.userForm.get('username')?.updateValueAndValidity()
+  }
+
+  setUsernameAndPasswordValidators(): void {
+    this.userForm.get('password')?.setValidators(Validators.required)
+    this.userForm.get('password')?.updateValueAndValidity()
+    this.userForm.get('username')?.setValidators(Validators.required)
+    this.userForm.get('username')?.updateValueAndValidity()
   }
 
   onOpenInfo(user: User): void {
@@ -135,7 +192,13 @@ export class UserComponent implements OnInit {
   }
 
   doDelete(users:User[]): void {
-
+    this.userService.removeList(users).subscribe(
+      success => {
+        users.forEach(u => this.users = this.users.filter(fu => fu.username !== u.username))
+        this.messageService.add({severity: 'success', summary: users.length + ' Benutzer wurden gelöscht'})
+      },
+      error => this.messageService.add({severity: 'error', summary: 'Benutzer konnten nicht gelöscht werden'})
+    )
   }
 
   exportPdf() {

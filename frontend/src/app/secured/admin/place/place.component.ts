@@ -1,4 +1,4 @@
-import {Component, OnInit, ViewChild} from '@angular/core';
+import {AfterViewChecked, AfterViewInit, Component, ElementRef, OnInit, ViewChild} from '@angular/core';
 import {Place} from "../../../model/Place";
 import {PlaceService} from "../../../service/place.service";
 import {Table} from "primeng/table";
@@ -15,7 +15,8 @@ import {createHeader} from "../../../util/pdfUtil";
   templateUrl: './place.component.html',
   styleUrls: ['./place.component.scss']
 })
-export class PlaceComponent implements OnInit {
+export class PlaceComponent implements OnInit, AfterViewChecked {
+  @ViewChild(Table) placeTable?: Table;
   loading: boolean = false;
   subjects: Subject[] = [];
 
@@ -29,18 +30,43 @@ export class PlaceComponent implements OnInit {
   private clonedPlaces: { [id: string]: Place; } = {};
 
   @ViewChild('scanner') scanner: ScannerComponent | undefined;
+  @ViewChild('container') container: ElementRef | undefined;
   shownQr: string | null = null;
   showQrDialog = false;
 
   ngOnInit(): void {
     this.loading = true
     this.placeService.loadAll().subscribe(
-      result => this.places = result,
-      error => console.error(error),
-      () => this.loading = false)
+      result => {
+        this.places = result;
+        this.loading = false
+      },
+      error => console.error(error)
+    )
     this.subjectService.loadAll().subscribe(
       result => this.subjects = result
     )
+  }
+
+  ngAfterViewChecked() {
+    this.setTableContainerHeight()
+  }
+
+  onResize(event: Event) {
+    this.setTableContainerHeight()
+  }
+
+  setTableContainerHeight() {
+    const tableContainer = document.getElementById('table-container');
+    if (tableContainer && tableContainer.parentElement) {
+      tableContainer.style.height = tableContainer.parentElement.offsetHeight - 300 + 'px'
+    }
+  }
+
+
+  onFilter(event: Event): void {
+    console.log(this.placeTable)
+    this.placeTable?.filterGlobal((event.target as HTMLInputElement).value, 'contains')
   }
 
   onRowEditSave(place: Place, ri: number) {
@@ -72,10 +98,10 @@ export class PlaceComponent implements OnInit {
     else this.places[ri] = this.clonedPlaces[place.id]
   }
 
-  addRow(dt: Table) {
+  addRow() {
     let place = new Place();
-    dt.value.unshift(place)
-    dt.initRowEdit(place)
+    this.placeTable?.value.unshift(place)
+    this.placeTable?.initRowEdit(place)
     this.onRowEditInit(place)
   }
 
