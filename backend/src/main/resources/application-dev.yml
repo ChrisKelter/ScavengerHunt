@@ -1,6 +1,7 @@
 logging:
-  level:
-    root: info
+  file:
+    name: schnitzel.log
+    path: ./
 
 spring:
   h2:
