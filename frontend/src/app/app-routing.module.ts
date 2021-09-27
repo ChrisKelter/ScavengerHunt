@@ -16,6 +16,7 @@ import {UserComponent} from "./secured/admin/user/user.component";
 import {SubjectComponent} from "./secured/admin/subject/subject.component";
 import {ScoreboardComponent} from "./secured/scoreboard/scoreboard.component";
 import {PasswordResetComponent} from "./pubblic/password-reset/password-reset.component";
+import {ConfigurationComponent} from "./secured/admin/configuration/configuration.component";
 
 const routes: Routes = [
 
@@ -36,6 +37,7 @@ const routes: Routes = [
           {path: 'places', component: PlaceComponent},
           {path: 'users', component: UserComponent},
           {path: 'subjects', component: SubjectComponent},
+          {path: 'config', component: ConfigurationComponent},
           {path: '**', redirectTo: 'places'}
         ]},
       {path: '**', redirectTo: 'welcome'}
