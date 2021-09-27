@@ -1,7 +1,7 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ViewChild} from '@angular/core';
 import {NgForm} from "@angular/forms";
 import {AuthenticationService} from "../../service/authentication.service";
-import {Router} from "@angular/router";
+import {ActivatedRoute, Router} from "@angular/router";
 import {MessageService} from "primeng/api";
 
 @Component({
@@ -14,15 +14,27 @@ export class LoginComponent implements OnInit {
   error: string | null = null;
   loading = false;
   passwordResetLoading = false;
+  @ViewChild('form', {}) form: NgForm | undefined
 
   constructor(private authService: AuthenticationService,
               private messageService: MessageService,
-              private router: Router) {
+              private router: Router,
+              private activatedRoute: ActivatedRoute) {
   }
 
   ngOnInit(): void {
     this.authService.isAuthorized().subscribe(auth => {
       if (auth) this.navigate();
+    })
+
+    setTimeout(()=>{
+      let paramMap = this.activatedRoute.snapshot.paramMap;
+      const username = paramMap.get('registeredUser')
+      console.log(this.form, username)
+      if(username){
+        this.form?.controls['username'].setValue(username)
+        this.setMessage('success', "Erfolgreich registriert.")
+      }
     })
   }
 
