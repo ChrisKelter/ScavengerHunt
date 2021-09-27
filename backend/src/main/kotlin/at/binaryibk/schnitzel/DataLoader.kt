@@ -1,9 +1,11 @@
 package at.binaryibk.schnitzel
 
 import at.binaryibk.schnitzel.dto.RegisterRequest
+import at.binaryibk.schnitzel.model.Configuration
 import at.binaryibk.schnitzel.model.Place
 import at.binaryibk.schnitzel.model.Subject
 import at.binaryibk.schnitzel.model.UserRole
+import at.binaryibk.schnitzel.service.ConfigurationService
 import at.binaryibk.schnitzel.service.PlaceService
 import at.binaryibk.schnitzel.service.SubjectService
 import at.binaryibk.schnitzel.service.UserService
@@ -19,10 +21,12 @@ class DataLoader(
     private val userService: UserService,
     private val placeService: PlaceService,
     private val subjectService: SubjectService,
-    private val environment: Environment
+    private val configurationService: ConfigurationService,
+    private val environment: Environment,
 ) : ApplicationRunner {
     override fun run(args: ApplicationArguments?) {
 
+        configurationService.save(Configuration())
         val subject = createSubjects()
 
         if (environment.activeProfiles.any { it?.contentEquals("prod") == true }) {
