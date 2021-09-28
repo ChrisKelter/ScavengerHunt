@@ -54,13 +54,11 @@ export class RegisterComponent implements OnInit {
       this.formGroup.get('lastName')?.value,
       this.formGroup.get('email')?.value,
       this.formGroup.get('mobile')?.value)
-    this.authService.register(registerRequest).subscribe(() => {
-        this.router.navigate(["login"])
-      }, error => {
-        this.errorMsg = [{severity: 'error', summary: 'Benutzername bereits vergeben'}]
+    this.authService.register(registerRequest).subscribe(user => {
         this.loading = false
-      },
-      () => {
+        this.router.navigate(["login", {registeredUser:user.username}])
+      }, () => {
+        this.errorMsg = [{severity: 'error', summary: 'Benutzername bereits vergeben'}]
         this.loading = false
       })
   }

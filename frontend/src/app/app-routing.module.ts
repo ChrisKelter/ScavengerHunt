@@ -18,6 +18,7 @@ import {ScoreboardComponent} from "./secured/scoreboard/scoreboard.component";
 import {PasswordResetComponent} from "./pubblic/password-reset/password-reset.component";
 import {ConfigurationComponent} from "./secured/admin/configuration/configuration.component";
 
+
 const routes: Routes = [
 
   {path: 'login', component: LoginComponent},
