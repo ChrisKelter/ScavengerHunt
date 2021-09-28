@@ -64,6 +64,16 @@ export class RegisterComponent implements OnInit {
   }
 
   confirmPasswordValidator(form: FormGroup) {
+
+    if(form.get('password')?.value?.length < 6){
+      console.log("too short")
+      form.controls['password'].setErrors({'passwordTooShort': true});
+      return { passwordTooShort: true}
+    }else{
+      console.log("not too short")
+      form.controls['password'].setErrors({'passwordTooShort': false});
+    }
+
     const condition = form.get('password')?.value !== form.get('confirmPassword')?.value;
     if (condition) {
       form.controls['password'].setErrors({'passwordsDoNotMatch': true});
