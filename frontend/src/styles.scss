@@ -3,10 +3,53 @@ body,html {
   margin: 0;
   padding: 0;
   height: 100%;
+  background: #1f2d40;
+  line-height: 1.4;
 }
 
 body,
 body .p-component
 {
   font-family: "Open Sans", sans-serif;
+}
+
+.p-button {
+  color: #212529 !important;
+  background: #ff8000 !important;
+  border: 0.2px solid #212529 !important;
+}
+
+.p-confirm-dialog {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #1f2d40;
+  .p-dialog-content {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.p-dialog .p-dialog-header {
+  width: 100%;
+}
+
+.p-dialog .p-dialog-footer {
+  width: 80%;
+  align-content: center;
+  @media (max-width: 992px) {
+    width: 100%;
+  }
+
+}
+
+.p-dialog .p-dialog-footer button {
+  width: 48% !important;
+  @media (max-width: 992px) {
+    width: 45% !important;
+  }
+}
+
+.p-panel .p-panel-content {
+  padding: 0 1rem !important;
 }

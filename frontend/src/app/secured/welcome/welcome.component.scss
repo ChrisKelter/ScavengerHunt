@@ -1,3 +1,15 @@
 .team-buttons {
   text-align: center;
 }
+
+:host ::ng-deep {
+  .content-panel:first-child {
+    height: calc(100% - 80px);
+    display: flex;
+    flex-direction: column;
+  }
+  .p-panel .p-panel-header, .p-panel .p-panel-content {
+    border: none;
+    border-radius: 0;
+  }
+}

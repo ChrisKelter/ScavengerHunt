@@ -46,11 +46,6 @@ export class ChallengeMenuComponent implements OnInit {
         label:'Team verlassen',
         icon:'pi pi-fw pi-user-minus',
         command: () => { this.selectedMenuItem.emit(SelectedMenuItem.LEAVE) }
-      },
-      {
-        label:'Spiel beenden',
-        icon:'pi pi-fw pi-power-off',
-        command: () => { this.selectedMenuItem.emit(SelectedMenuItem.QUIT) }
       }
     ];
 
