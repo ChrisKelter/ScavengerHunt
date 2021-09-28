@@ -45,6 +45,7 @@
           <label for="password">Kennwort wiederholen</label>
         </span>
         <small *ngIf="formGroup.hasError('passwordsDoNotMatch')" id="confirmPassword-help" class="p-error">Die Kennwörter müssen übereinstimmen</small>
+        <small *ngIf="formGroup.hasError('passwordTooShort')" id="confirmPassword-help" class="p-error">Das Kennwort muss mindestens 6 Zeichen lang sein</small>
       </div>
 
 
