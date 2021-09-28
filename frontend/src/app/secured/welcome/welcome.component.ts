@@ -2,6 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {TeamService} from "../../service/team.service";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {Router} from "@angular/router";
+import {HttpStatusCode} from "@angular/common/http";
 
 @Component({
   selector: 'app-welcome',
@@ -13,6 +14,7 @@ export class WelcomeComponent implements OnInit {
   createAction: boolean = false;
   joinForm: FormGroup;
   createForm: FormGroup;
+  isActivated = false;
 
   constructor(private teamService: TeamService,
               private formBuilder: FormBuilder,
@@ -35,8 +37,8 @@ export class WelcomeComponent implements OnInit {
       if (!!team) {
         this.navigateToLobby()
       }
-    }, (() => {
-      // not in a team -> do nothing
+    }, (error => {
+      this.isActivated = error.status !== HttpStatusCode.Conflict
     }))
   }
 

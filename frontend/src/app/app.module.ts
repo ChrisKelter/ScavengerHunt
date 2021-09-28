@@ -57,7 +57,8 @@ import {TagModule} from 'primeng/tag';
 import {RippleModule} from "primeng/ripple";
 import {MultiSelectModule} from "primeng/multiselect";
 import { ScoreboardComponent } from './secured/scoreboard/scoreboard.component';
-import { PasswordResetComponent } from './public/password-reset/password-reset.component';
+import { PasswordResetComponent } from './pubblic/password-reset/password-reset.component';
+import { ConfigurationComponent } from './secured/admin/configuration/configuration.component';
 
 @NgModule({
   declarations: [
@@ -79,6 +80,7 @@ import { PasswordResetComponent } from './public/password-reset/password-reset.c
     UserComponent,
     ScoreboardComponent,
     PasswordResetComponent,
+    ConfigurationComponent,
   ],
     imports: [
         AuthModule,

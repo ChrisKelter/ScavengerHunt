@@ -13,9 +13,12 @@ class TeamService(
     private val authService: AuthService,
     private val teamRepository: TeamRepository,
     private val challengeService: ChallengeService,
+    private val configurationService: ConfigurationService,
     val socketService: SocketService
 ) {
     fun create(name: String): Team {
+        configurationService.checkChallengeActive()
+
         val user = authService.current()
         if (user.team != null) throw IllegalStateException("already in a team")
 
@@ -33,6 +36,8 @@ class TeamService(
     }
 
     fun join(teamId: String): Team {
+        configurationService.checkChallengeActive()
+
         val user = authService.current()
         val team = teamRepository.findByIdOrNull(teamId)
             ?: throw ResponseStatusException(HttpStatus.NOT_FOUND, "team with id doesn't exist")
@@ -67,6 +72,9 @@ class TeamService(
 
     fun findAllBySubjectWithChallenge(subject: Subject) = teamRepository.findAllBySubjectAndChallengeNotNull(subject)
 
-    fun getCurrent(): Team =
-        authService.current().team ?: throw ResponseStatusException(HttpStatus.NOT_FOUND, "user is in no team")
+    fun getCurrent(): Team {
+        configurationService.checkChallengeActive()
+
+        return authService.current().team ?: throw ResponseStatusException(HttpStatus.NOT_FOUND, "user is in no team")
+    }
 }
