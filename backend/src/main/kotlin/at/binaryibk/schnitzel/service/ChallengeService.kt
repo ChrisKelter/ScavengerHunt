@@ -38,6 +38,7 @@ class ChallengeService(
         val places = placeService.findBySubject(subject).toMutableList()
         val last = places.find(Place::isLast)
         places.remove(last)
+        places.removeAll { it.isBonus }
         places.shuffle()
         if (last != null) {
             places.add(last)
@@ -53,17 +54,24 @@ class ChallengeService(
             team.challenge ?: throw ResponseStatusException(HttpStatus.BAD_REQUEST, "must start challenge first")
         val currentQr = challenge.currentPlace?.id ?: return false
 
-        if (qr != currentQr) return false
 
-        challenge.current++
-        challenge.completionTimes.add(Date())
-        challenge.updateScore()
-        if (challenge.isCompleted) challenge.state = State.FINISHED
-
-        repository.save(challenge)
-        socketService.sendUpdate(team.id)
-
-        return true
+        if (qr == currentQr) {
+            challenge.current++
+            challenge.completionTimes.add(Date())
+            challenge.updateScore()
+            if (challenge.isCompleted) challenge.state = State.FINISHED
+            repository.save(challenge)
+            socketService.sendUpdate(team.id)
+            return true
+        } else if(!challenge.bonusFound && challenge.places.filter { it.isBonus }.any { it.id == qr }){
+            challenge.bonusFound = true
+            challenge.score += config.schnatzBonus
+            repository.save(challenge)
+            socketService.sendUpdate(team.id)
+            return true
+        }else{
+            return false
+        }
     }
 
     fun start() {

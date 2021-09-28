@@ -18,6 +18,9 @@ class Place(
     @ColumnDefault("false")
     var isLast: Boolean = false,
 
+    @ColumnDefault("false")
+    var isBonus: Boolean = false,
+
     @Id
     @GeneratedValue(generator = "UUID")
     @GenericGenerator(name = "UUID", strategy = "org.hibernate.id.UUIDGenerator")
