@@ -1,7 +1,7 @@
 <p-toast></p-toast>
 <form (ngSubmit)="save()" *ngIf="config" class="m-4">
   <div class="mb-3">
-    <label for="challengeActivated" class="mr-2">Challenge Aktiv</label>
+    <label for="challengeActivated" class="mr-2" style="color: white">Challenge Aktiv</label>
     <p-checkbox id="challengeActivated" name="challengeActivated" [binary]="true" [(ngModel)]="config.challengeActivated"></p-checkbox>
   </div>
   <button type="submit" pButton label="Speichern"></button>
