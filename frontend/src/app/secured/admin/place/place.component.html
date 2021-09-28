@@ -34,6 +34,7 @@
           <th pSortableColumn="description">Beschreibung<p-sortIcon field="description"></p-sortIcon></th>
           <th pSortableColumn="subject.name">Studienrichtung<p-sortIcon field="subject.name"></p-sortIcon></th>
           <th pSortableColumn="isLast">Letzter<p-sortIcon field="isLast"></p-sortIcon></th>
+          <th pSortableColumn="isLast">Schnatz<p-sortIcon field="isBonus"></p-sortIcon></th>
           <th pSortableColumn="id">QR<p-sortIcon field="id"></p-sortIcon></th>
           <th></th>
         </tr>
@@ -91,6 +92,16 @@
               </ng-template>
               <ng-template pTemplate="output">
                 <p-avatar icon="pi pi-check" *ngIf="place.isLast"></p-avatar>
+              </ng-template>
+            </p-cellEditor>
+          </td>
+          <td>
+            <p-cellEditor>
+              <ng-template pTemplate="input">
+                <p-checkbox [binary]="true" [(ngModel)]="place.isBonus"></p-checkbox>
+              </ng-template>
+              <ng-template pTemplate="output">
+                <p-avatar icon="pi pi-check" *ngIf="place.isBonus"></p-avatar>
               </ng-template>
             </p-cellEditor>
           </td>

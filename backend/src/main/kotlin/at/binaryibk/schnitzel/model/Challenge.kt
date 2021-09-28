@@ -27,6 +27,8 @@ class Challenge(
     @Temporal(TemporalType.TIMESTAMP)
     val completionTimes: MutableList<Date?> = arrayOfNulls<Date>(places.size).toMutableList(),
 
+    var bonusFound:Boolean = false,
+
     var score: Int = 0,
 ) : Serializable {
         override fun equals(other: Any?): Boolean {

@@ -7,6 +7,7 @@ export class Place {
     public description: string = "",
     public qr: string = "",
     public isLast: boolean = false,
+    public isBonus: boolean = false,
     public subject: Subject = null!
   ) {
   }
