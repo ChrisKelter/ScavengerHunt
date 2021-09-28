@@ -40,6 +40,12 @@ export class MenuComponent implements OnInit {
         visible: this.isAdmin
       },
       {
+        label: 'Konfiguration',
+        icon: 'pi pi-cog',
+        routerLink: '/secured/admin/config',
+        visible: this.isAdmin
+      },
+      {
         label: 'Home',
         icon: 'pi pi-home',
         routerLink: '/secured/welcome',

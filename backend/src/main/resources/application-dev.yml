@@ -1,6 +1,7 @@
 logging:
-  level:
-    root: info
+  file:
+    name: schnitzel.log
+    path: ./
 
 spring:
   h2:
@@ -12,10 +13,19 @@ spring:
     init:
       mode: embedded
 
+  mail:
+    host: smtp.world4you.com
+    port: 587
+    username: informatik.wiki@kelter.at
+    password: info.wiki
+    properties.mail.smtp:
+      auth: true
+      starttls.enable: true
+
 frontend:
   resetUrl: http://localhost:4200/passwordReset?token=
 
-mail:
-  host: localhost
-  port: 1025
+#mail:
+#  host: smtp.uibk.ac.at
+ # port: 587
 

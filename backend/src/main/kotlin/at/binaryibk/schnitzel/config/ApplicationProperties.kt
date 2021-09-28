@@ -26,12 +26,9 @@ class ChallengeConfig(
     val maxTimeBonus: Int = 10,
 )
 
+@ConstructorBinding
 @ConfigurationProperties(prefix = "mail")
 class MailConfig(
-    val host: String,
-    val username: String = "",
-    val password: String = "",
-    val port: Int = 587,
     val fromMail: String,
     val fromName: String,
 )
