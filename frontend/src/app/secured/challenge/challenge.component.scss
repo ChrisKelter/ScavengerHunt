@@ -41,6 +41,11 @@
       background: #304562 !important;
     }
   }
+  p-sidebar {
+    @media (min-width: 568px) {
+      text-align: center;
+    }
+  }
 }
 
 
