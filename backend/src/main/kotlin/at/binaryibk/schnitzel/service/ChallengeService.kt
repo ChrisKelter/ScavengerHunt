@@ -1,6 +1,5 @@
 package at.binaryibk.schnitzel.service
 
-import at.binaryibk.schnitzel.config.ChallengeConfig
 import at.binaryibk.schnitzel.dto.ChallengeStatus
 import at.binaryibk.schnitzel.model.*
 import at.binaryibk.schnitzel.repository.ChallengeRepository
@@ -18,7 +17,7 @@ class ChallengeService(
     private val authService: AuthService,
     private val placeService: PlaceService,
     private val socketService: SocketService,
-    private val config: ChallengeConfig,
+    private val configurationService: ConfigurationService,
 ) {
     fun status(): ChallengeStatus {
         val team =
@@ -52,26 +51,44 @@ class ChallengeService(
         val team = user.team ?: throw ResponseStatusException(HttpStatus.BAD_REQUEST, "must join team first")
         val challenge =
             team.challenge ?: throw ResponseStatusException(HttpStatus.BAD_REQUEST, "must start challenge first")
+
+        val success = checkCurrent(qr, challenge) || checkBonus(qr, challenge)
+        if (success) socketService.sendUpdate(team.id)
+        return success
+    }
+
+    private fun checkBonus(qr: String, challenge: Challenge): Boolean {
+        if (challenge.bonusFound) return false
+        val bonusChallenge = challenge.places.any { it.isBonus && it.id == qr }
+        if (!bonusChallenge) return false
+
+        val config = configurationService.load()
+        challenge.score += config.schnatz
+        challenge.bonusFound = true
+        repository.save(challenge)
+        return true
+    }
+
+    private fun checkCurrent(qr: String, challenge: Challenge): Boolean {
         val currentQr = challenge.currentPlace?.id ?: return false
+        if (qr != currentQr) return false
 
+        challenge.current++
+        challenge.completionTimes.add(Date())
 
-        if (qr == currentQr) {
-            challenge.current++
-            challenge.completionTimes.add(Date())
-            challenge.updateScore()
-            if (challenge.isCompleted) challenge.state = State.FINISHED
-            repository.save(challenge)
-            socketService.sendUpdate(team.id)
-            return true
-        } else if(!challenge.bonusFound && challenge.places.filter { it.isBonus }.any { it.id == qr }){
-            challenge.bonusFound = true
-            challenge.score += config.schnatzBonus
-            repository.save(challenge)
-            socketService.sendUpdate(team.id)
-            return true
-        }else{
-            return false
+        val config = configurationService.load()
+
+        val minutesPassed = challenge.lastDuration.toMinutes().toInt()
+        val timePenalty = (minutesPassed / config.timestepMinutes)
+
+        challenge.score += max(config.minScore, config.maxScore - timePenalty)
+
+        if (challenge.isCompleted) {
+            challenge.state = State.FINISHED
         }
+
+        repository.save(challenge)
+        return true
     }
 
     fun start() {
@@ -88,19 +105,6 @@ class ChallengeService(
         challenge.startTime = Date()
         repository.save(challenge)
         socketService.sendUpdate(team.id)
-    }
-
-    /**
-     * Calculates score wih baseScore and maxTimeBonus
-     *
-     * At least the [ChallengeConfig.baseScore] gets awarded.
-     *
-     * For every passed minute the additional timeBonus gets reduced by 1
-     * starting at [ChallengeConfig.maxTimeBonus] and ending at 0.
-     */
-    private fun Challenge.updateScore() {
-        val timeBonus = max(config.maxTimeBonus - lastDuration.toMinutes().toInt(), 0)
-        score += config.baseScore + timeBonus
     }
 
 

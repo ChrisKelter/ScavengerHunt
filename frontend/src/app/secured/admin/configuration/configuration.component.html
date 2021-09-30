@@ -1,8 +1,26 @@
 <p-toast></p-toast>
 <form (ngSubmit)="save()" *ngIf="config" class="m-4">
-  <div class="mb-3">
-    <label for="challengeActivated" class="mr-2" style="color: white">Challenge Aktiv</label>
+  <div class="mb-5">
+    <label for="challengeActivated" class="mr-2">Challenge Aktiv</label>
     <p-checkbox id="challengeActivated" name="challengeActivated" [binary]="true" [(ngModel)]="config.challengeActivated"></p-checkbox>
   </div>
+
+
+  <span class="p-float-label mb-5">
+      <input id="minScore" name="minScore" type="number" [(ngModel)]="config.minScore" pInputText>
+      <label for="minScore">minScore</label>
+  </span>
+  <span class="p-float-label mb-5">
+      <input id="maxScore" name="maxScore" type="number" [(ngModel)]="config.maxScore" pInputText>
+      <label for="maxScore">maxScore</label>
+  </span>
+  <span class="p-float-label mb-5">
+      <input id="timestepMinutes" name="timestepMinutes" type="number" [(ngModel)]="config.timestepMinutes" pInputText>
+      <label for="timestepMinutes">timestepMinutes</label>
+  </span>
+  <span class="p-float-label mb-5">
+      <input id="schnatz" name="schnatz" type="number" [(ngModel)]="config.schnatz" pInputText>
+      <label for="schnatz">schnatz</label>
+  </span>
   <button type="submit" pButton label="Speichern"></button>
 </form>
