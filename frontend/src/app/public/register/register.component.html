@@ -47,14 +47,18 @@
         <small *ngIf="formGroup.hasError('passwordsDoNotMatch')" id="confirmPassword-help" class="p-error">Die Kennwörter müssen übereinstimmen</small>
         <small *ngIf="formGroup.hasError('passwordTooShort')" id="confirmPassword-help" class="p-error">Das Kennwort muss mindestens 6 Zeichen lang sein</small>
       </div>
-
-
       <p-messages icon="pi pi-exclamation-triangle" [(value)]="errorMsg" [closable]="false"></p-messages>
+      <hr>
+      <div class="dsgvo">
+        <p>Durch klicken auf Registrieren stellen Sie uns Ihre Daten (Vor- und Nachname, E-mail und Telefonnummer) auf Basis der aktuellen gesetzlichen Grundlage zur Verfügung. Wir verarbeiten diese Daten ausschließlich zur raschen Kontaktpersonennachverfolgung im Falle eines COVID-19-Verdachts und für die Funktionsweise der Schnitzeljagd. Die Verarbeitung Ihrer vorgenannten personenbezogenen Daten erfolgt entsprechend Art 6 Abs 1 lit c undlit d DSGVO auf Grund der uns treffenden gesetzlichen Verpfichtung.
+          <br>
+          <strong>Speicherdauer/Löschungsfrist:</strong> Wir löschen Ihre Daten nach 28 Tagen. Wir geben Ihre Daten ausschließlich an folgende Empfänger bzw. Empfängerkategorien weiter: Gesundheitsbehörden gemäß § 5 Abs. 3 Epidemiegesetz und § 10 Abs. 2 DSG (Rechtsgrundlagen im Sinne des Art 9 Abs 2 lit i DSGVO) auf Verlangen.
+      </div>
 
       <ng-template pTemplate="footer">
         <div class="flex justify-content-between">
           <button type="submit" [disabled]="formGroup.invalid" [loading]="loading" icon="pi pi-check" pButton label="Registrieren"></button>
-          <p-button label="Zur Anmeldung" icon="pi pi-sign-in" styleClass="p-button-success" routerLink="/login"></p-button>
+          <p-button label="Zurück zur Anmeldung" icon="pi pi-sign-in" styleClass="p-button-success" routerLink="/login"></p-button>
         </div>
       </ng-template>
     </p-card>
