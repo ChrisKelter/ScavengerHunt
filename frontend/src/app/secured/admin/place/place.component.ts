@@ -1,10 +1,10 @@
-import {AfterViewChecked, AfterViewInit, Component, ElementRef, OnInit, ViewChild} from '@angular/core';
+import {AfterViewChecked, Component, ElementRef, OnInit, ViewChild} from '@angular/core';
 import {Place} from "../../../model/Place";
 import {PlaceService} from "../../../service/place.service";
 import {Table} from "primeng/table";
 import {ScannerComponent} from "../../../scanner/scanner.component";
 import {SubjectService} from "../../../service/subject.service";
-import {Subject} from "../../../model/Subject";
+import {AllSubject, Subject} from "../../../model/Subject";
 import {ConfirmationService, MessageService} from "primeng/api";
 import {jsPDF} from "jspdf";
 import {createHeader} from "../../../util/pdfUtil";
@@ -44,7 +44,10 @@ export class PlaceComponent implements OnInit, AfterViewChecked {
       error => console.error(error)
     )
     this.subjectService.loadAll().subscribe(
-      result => this.subjects = result
+      result => {
+        this.subjects = result
+        this.subjects.push(AllSubject)
+      }
     )
   }
 

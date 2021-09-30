@@ -13,7 +13,7 @@ class Place(
     var description: String,
 
     @ManyToOne
-    var subject: Subject,
+    var subject: Subject? = null,
 
     @ColumnDefault("false")
     var isLast: Boolean = false,

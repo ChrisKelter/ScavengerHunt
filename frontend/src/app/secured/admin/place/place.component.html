@@ -81,7 +81,7 @@
                             placeholder="Studienrichtung" optionLabel="name"></p-dropdown>
               </ng-template>
               <ng-template pTemplate="output">
-                {{place.subject.name}}
+                {{place.subject?.name??'Alle'}}
               </ng-template>
             </p-cellEditor>
           </td>

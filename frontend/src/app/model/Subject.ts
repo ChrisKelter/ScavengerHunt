@@ -5,3 +5,5 @@ export class Subject {
   ) {
   }
 }
+
+export const AllSubject = new Subject("Alle", -1)
