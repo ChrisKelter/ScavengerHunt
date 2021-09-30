@@ -19,13 +19,6 @@ class JwtConfig(
     )
 }
 
-@ConstructorBinding
-@ConfigurationProperties(prefix = "challenge")
-class ChallengeConfig(
-    val baseScore: Int = 10,
-    val maxTimeBonus: Int = 10,
-    val schnatzBonus: Int = 40,
-)
 
 @ConstructorBinding
 @ConfigurationProperties(prefix = "mail")

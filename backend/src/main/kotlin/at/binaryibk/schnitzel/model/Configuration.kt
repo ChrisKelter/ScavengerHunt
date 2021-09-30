@@ -12,4 +12,10 @@ class Configuration(
     @GeneratedValue()
     var id: Long = 0L,
     var challengeActivated: Boolean = false,
+    val minScore: Int = 10,
+    val maxScore: Int = 10,
+    val timestepMinutes: Int = 1,
+    val schnatz: Int = 40,
 ) : Serializable
+
+
