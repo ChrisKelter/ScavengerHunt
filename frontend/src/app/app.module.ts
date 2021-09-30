@@ -59,6 +59,7 @@ import {MultiSelectModule} from "primeng/multiselect";
 import { ScoreboardComponent } from './secured/scoreboard/scoreboard.component';
 import { PasswordResetComponent } from './public/password-reset/password-reset.component';
 import { ConfigurationComponent } from './secured/admin/configuration/configuration.component';
+import {InputNumberModule} from "primeng/inputnumber";
 
 @NgModule({
   declarations: [
@@ -121,7 +122,8 @@ import { ConfigurationComponent } from './secured/admin/configuration/configurat
         SkeletonModule,
         TagModule,
         RippleModule,
-      MultiSelectModule
+        MultiSelectModule,
+        InputNumberModule
     ],
   providers: [
     {provide: PROTECTED_FALLBACK_PAGE_URI, useValue: '/secured'},
