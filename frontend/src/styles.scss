@@ -1,8 +1,7 @@
 /* You can add global styles to this file, and also import other style files */
 body,html {
   margin: 0;
-  padding: 0;
-  height: 100%;
+  width: 100%;
   background: #1f2d40;
   line-height: 1.4;
 }
@@ -52,4 +51,24 @@ body .p-component
 
 .p-panel .p-panel-content {
   padding: 0 1rem !important;
+}
+
+.p-card {
+  height: 100%;
+  width: 50% !important;
+  border-radius: 0;
+  margin: 0 auto;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  @media (max-width: 992px) {
+    width: 70% !important;
+  }
+  @media (max-width: 768px) {
+    width: 90% !important;
+  }
+  @media (max-width: 568px) {
+    width: 100% !important;
+  }
 }

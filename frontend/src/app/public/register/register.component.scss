@@ -2,6 +2,9 @@ input{
   width: 100%;
 }
 :host ::ng-deep {
+  main {
+    height: unset;
+  }
   .p-message {
     margin: 1rem 0 0 0;
   }
@@ -26,5 +29,9 @@ input{
   }
   .p-button.p-button-success {
     width: 100% !important;
+  }
+  .p-button-success {
+    background-color:  #17212f !important;
+    color: rgba(255, 255, 255, 0.6) !important;
   }
 }

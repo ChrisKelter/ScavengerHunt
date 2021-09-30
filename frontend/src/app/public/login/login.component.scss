@@ -7,6 +7,9 @@ input{
 }
 
 :host ::ng-deep {
+  main {
+    height: unset;
+  }
   .p-message {
     margin: 1rem 0 0 0;
   }

@@ -5,19 +5,13 @@
     border-bottom: 3px solid #304562;
     border-radius: 0;
     display: flex;
-    justify-content: space-evenly;
-    .p-menubar-start {
-      order: 2;
-      img {
-        margin-right: 0 !important;
-      }
-    }
+    justify-content: space-between;
+    padding: 1rem;
     .p-menubar-button {
-      order: 1;
+      order: 3;
     }
     .p-menubar-end {
-      order: 3;
-      margin-left: unset;
+      margin-left: -2rem;
     }
   }
 }

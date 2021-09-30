@@ -1,10 +1,21 @@
 :host ::ng-deep {
   .p-dialog {
     height: 100% !important;
-    max-height: unset;
     width: 100% !important;
+    max-height: unset;
     background: #1f2d40;
   }
+
+  .p-dialog .p-dialog-content {
+    height: 100% !important;
+    width: 100% !important;
+  }
+
+
+  .p-dialog-mask {
+    justify-content: unset !important;
+  }
+
 
   .p-dialog-bottom .p-dialog {
     margin: 0 !important;
@@ -14,6 +25,7 @@
     margin-bottom: 20px !important;
   }
   video {
-    height: 350px !important;
+    height: 100% !important;
+    width: 100% !important;
   }
 }
