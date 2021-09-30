@@ -51,31 +51,44 @@ class ChallengeService(
         val team = user.team ?: throw ResponseStatusException(HttpStatus.BAD_REQUEST, "must join team first")
         val challenge =
             team.challenge ?: throw ResponseStatusException(HttpStatus.BAD_REQUEST, "must start challenge first")
-        val currentQr = challenge.currentPlace?.id
+
+        val success = checkCurrent(qr, challenge) || checkBonus(qr, challenge)
+        if (success) socketService.sendUpdate(team.id)
+        return success
+    }
+
+    private fun checkBonus(qr: String, challenge: Challenge): Boolean {
+        if (challenge.bonusFound) return false
+        val bonusChallenge = challenge.places.any { it.isBonus && it.id == qr }
+        if (!bonusChallenge) return false
+
+        val config = configurationService.load()
+        challenge.score += config.schnatz
+        challenge.bonusFound = true
+        repository.save(challenge)
+        return true
+    }
+
+    private fun checkCurrent(qr: String, challenge: Challenge): Boolean {
+        val currentQr = challenge.currentPlace?.id ?: return false
+        if (qr != currentQr) return false
+
+        challenge.current++
+        challenge.completionTimes.add(Date())
 
         val config = configurationService.load()
 
-        if (qr == currentQr) {
-            challenge.current++
-            challenge.completionTimes.add(Date())
+        val minutesPassed = challenge.lastDuration.toMinutes().toInt()
+        val timePenalty = (minutesPassed / config.timestepMinutes)
 
-            val minutesPassed = challenge.lastDuration.toMinutes().toInt()
-            val timePenalty = max((minutesPassed / config.timestepMinutes),0)
-            challenge.score += max(config.minScore, config.maxScore - timePenalty)
+        challenge.score += max(config.minScore, config.maxScore - timePenalty)
 
-            if (challenge.isCompleted) challenge.state = State.FINISHED
-            repository.save(challenge)
-            socketService.sendUpdate(team.id)
-            return true
-        } else if (!challenge.bonusFound && challenge.places.filter { it.isBonus }.any { it.id == qr }) {
-            challenge.bonusFound = true
-            challenge.score += config.schnatz
-            repository.save(challenge)
-            socketService.sendUpdate(team.id)
-            return true
-        } else {
-            return false
+        if (challenge.isCompleted) {
+            challenge.state = State.FINISHED
         }
+
+        repository.save(challenge)
+        return true
     }
 
     fun start() {
