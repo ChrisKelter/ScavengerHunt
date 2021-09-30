@@ -21,4 +21,7 @@ spring:
 
 
 frontend:
-  resetUrl: http://localhost:8080/passwordReset?token=
+  resetUrl: https://tutorium.fstv-natwi-technik.at/passwordReset?token=
+
+server:
+  forward-headers-strategy: framework
