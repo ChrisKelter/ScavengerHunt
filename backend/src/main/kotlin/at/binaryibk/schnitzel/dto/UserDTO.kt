@@ -12,6 +12,7 @@ data class UserDTO(
     val email: String,
     val mobile: String,
     val password: String?,
-    val roles: Set<UserRole>?
+    val roles: Set<UserRole>?,
+    val checked: Boolean = false
 ) {
 }

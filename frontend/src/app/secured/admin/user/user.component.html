@@ -36,6 +36,7 @@
           <th pSortableColumn="firstName">Vorname<p-sortIcon field="firstName"></p-sortIcon></th>
           <th pSortableColumn="lastName">Nachname<p-sortIcon field="lastName"></p-sortIcon></th>
           <th pSortableColumn="subject.name">Studienrichtung<p-sortIcon field="subject.name"></p-sortIcon></th>
+          <th>3G</th>
           <th></th>
         </tr>
       </ng-template>
@@ -59,6 +60,9 @@
           <td>{{user.firstName}}</td>
           <td>{{user.lastName}}</td>
           <td>{{user.subject.name}}</td>
+          <td>
+            <p-toggleButton [(ngModel)]="user.checked" onIcon="pi pi-check" onLabel="Eingecheckt" offLabel="Einchecken" [class.checked]="user.checked" (onChange)="toggleSave(user)"></p-toggleButton>
+          </td>
           <td>
             <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success mr-2" (click)="onOpenEdit(user)"></button>
             <button pButton pRipple icon="pi pi-info" class="p-button-rounded p-button-success mr-2" (click)="onOpenInfo(user)"></button>

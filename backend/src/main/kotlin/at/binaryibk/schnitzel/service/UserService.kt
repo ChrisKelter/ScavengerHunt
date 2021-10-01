@@ -89,6 +89,7 @@ class UserService(
         user.email = request.email
         user.mobile = request.mobile
         user.subject = subject
+        user.checked = request.checked
         user.roles = request.roles as MutableSet<UserRole>
 
         if (!request.password.isNullOrEmpty()) {

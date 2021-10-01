@@ -225,4 +225,19 @@ export class UserComponent implements OnInit, AfterViewChecked {
     doc.save('participants.pdf')
   }
 
+  toggleSave(user: User) {
+    this.userService.update(user).subscribe(
+      u => {
+        this.doUpdateUserInTable(u);
+        this.messageService.add({severity: 'success', summary: u.firstName+( u.checked ? " ein" : " aus") +'gecheckt'})
+      },
+      error => {
+        this.messageService.add({severity: 'error', summary: ( user.checked ? "Ein" : "Aus") +'checken von '+user.username+' fehlgeschlagen'})
+        console.error(error)
+        // revert checked state
+        user.checked = !user.checked
+        this.doUpdateUserInTable(user)
+      }
+    )
+  }
 }
