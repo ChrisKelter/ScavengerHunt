@@ -36,6 +36,6 @@ export class UserService {
   }
 
   public convertUsers(users: User[]): Array<Array<string>> {
-    return users.map(u => [u.firstName + ' ' + u.lastName, u.email, u.mobile, u.subject.name]);
+    return users.map(u => [u.firstName + ' ' + u.lastName, u.email, u.mobile, u.checked ? "Ja" : ""]);
   }
 }
