@@ -9,6 +9,7 @@ export class User {
               public mobile: string,
               public subject: Subject,
               public roles: UserRole[],
+              public checked: boolean,
               public enabled: boolean) {
   }
 }

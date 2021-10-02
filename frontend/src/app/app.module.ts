@@ -60,6 +60,7 @@ import { ScoreboardComponent } from './secured/scoreboard/scoreboard.component';
 import { PasswordResetComponent } from './public/password-reset/password-reset.component';
 import { ConfigurationComponent } from './secured/admin/configuration/configuration.component';
 import {InputNumberModule} from "primeng/inputnumber";
+import {ToggleButtonModule} from "primeng/togglebutton";
 
 @NgModule({
   declarations: [
@@ -123,7 +124,8 @@ import {InputNumberModule} from "primeng/inputnumber";
         TagModule,
         RippleModule,
         MultiSelectModule,
-        InputNumberModule
+        InputNumberModule,
+        ToggleButtonModule
     ],
   providers: [
     {provide: PROTECTED_FALLBACK_PAGE_URI, useValue: '/secured'},
