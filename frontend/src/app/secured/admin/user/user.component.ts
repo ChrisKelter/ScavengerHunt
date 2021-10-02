@@ -206,7 +206,7 @@ export class UserComponent implements OnInit, AfterViewChecked {
 
     const doc = new jsPDF('p', 'pt', 'a4');
     autoTable(doc, {
-      head: [['Name', 'Email', 'Telefon-Nr.', 'Studienrichtung']],
+      head: [['Name', 'Email', 'Telefon-Nr.', '3G-Check']],
       body: this.userService.convertUsers(this.users),
       showHead: "everyPage",
       didDrawPage: (data) => {
