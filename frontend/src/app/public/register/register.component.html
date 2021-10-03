@@ -5,22 +5,22 @@
         <a routerLink="/login"><img alt="Card" src="assets/natwi-technik-logo.svg" class="p-3"></a>
       </ng-template>
 
-      <span class="p-float-label mb-3">
+      <span class="p-float-label mb-4">
         <input id="username" formControlName="username" type="text" autocomplete="username" required pInputText>
         <label for="username">Benutzername</label>
       </span>
 
-      <span class="p-float-label mb-3">
+      <span class="p-float-label mb-4">
         <input id="firstName" formControlName="firstName" type="text" autocomplete="firstName" required pInputText>
         <label for="firstName">Vorname</label>
       </span>
 
-      <span class="p-float-label mb-3">
+      <span class="p-float-label mb-4">
         <input id="lastName" formControlName="lastName" type="text" autocomplete="lastName" required pInputText>
         <label for="lastName">Nachname</label>
       </span>
 
-      <div class="p-field mb-3">
+      <div class="p-field mb-4">
         <span class="p-float-label">
           <input id="email" formControlName="email" type="email" aria-describedby="email-help" autocomplete="email" required pInputText>
           <label for="email">E-Mail</label>
@@ -29,14 +29,14 @@
       </div>
 
 
-      <span class="p-float-label mb-3">
+      <span class="p-float-label mb-4">
         <input id="mobile" formControlName="mobile" type="text" autocomplete="mobile" required pInputText>
         <label for="mobile">Telefon-Nr.</label>
       </span>
 
-      <p-dropdown styleClass="mb-3" id="subject" formControlName="subject" [options]="subjects" placeholder="Studienrichtung" optionLabel="name" [style]="{'width':'100%'}"></p-dropdown>
+      <p-dropdown styleClass="mb-4" id="subject" formControlName="subject" [options]="subjects" placeholder="Studienrichtung" optionLabel="name" [style]="{'width':'100%'}"></p-dropdown>
 
-      <span class="p-float-label mb-3">
+      <span class="p-float-label mb-4">
         <input id="password" formControlName="password" type="password" autocomplete="new-password" required minlength="6"
                pInputText>
         <label for="password">Kennwort</label>
