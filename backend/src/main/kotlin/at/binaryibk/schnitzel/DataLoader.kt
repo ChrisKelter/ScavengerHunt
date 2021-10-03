@@ -41,7 +41,7 @@ class DataLoader(
     private fun createSubjects(): Subject {
         if (subjectService.findAll().isEmpty()) {
             subjectService.create(Subject("Informatik"))
-            subjectService.create(Subject("Mathemathik"))
+            subjectService.create(Subject("Mathematik"))
             subjectService.create(Subject("Physik"))
             logger.info("No subjects present. Created initial subjects")
         }
