@@ -77,3 +77,8 @@ body .p-component
 .p-float-label input.p-filled ~ label {
   top: -.4rem !important;
 }
+
+
+.p-float-label input:focus ~ label {
+  top: -.4rem !important;
+}
