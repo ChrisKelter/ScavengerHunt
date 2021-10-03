@@ -15,7 +15,7 @@ import {createHeader} from "../../../util/pdfUtil";
   templateUrl: './place.component.html',
   styleUrls: ['./place.component.scss']
 })
-export class PlaceComponent implements OnInit, AfterViewChecked {
+export class PlaceComponent implements OnInit {
   @ViewChild(Table) placeTable?: Table;
   loading: boolean = false;
   subjects: Subject[] = [];
@@ -51,24 +51,8 @@ export class PlaceComponent implements OnInit, AfterViewChecked {
     )
   }
 
-  ngAfterViewChecked() {
-    this.setTableContainerHeight()
-  }
-
-  onResize(event: Event) {
-    this.setTableContainerHeight()
-  }
-
-  setTableContainerHeight() {
-    const tableContainer = document.getElementById('table-container');
-    if (tableContainer && tableContainer.parentElement) {
-      tableContainer.style.height = tableContainer.parentElement.offsetHeight - 300 + 'px'
-    }
-  }
-
 
   onFilter(event: Event): void {
-    console.log(this.placeTable)
     this.placeTable?.filterGlobal((event.target as HTMLInputElement).value, 'contains')
   }
 

@@ -18,7 +18,7 @@ import {UserRole} from "../../../model/UserRole";
   templateUrl: './user.component.html',
   styleUrls: ['./user.component.scss']
 })
-export class UserComponent implements OnInit, AfterViewChecked {
+export class UserComponent implements OnInit {
 
   @ViewChild(Table) userTable?: Table;
   userDialog: boolean = false;
@@ -51,21 +51,6 @@ export class UserComponent implements OnInit, AfterViewChecked {
   ngOnInit(): void {
     this.loadUsers()
     this.subjectService.loadAll().subscribe(value => this.subjects = value);
-  }
-
-  ngAfterViewChecked() {
-    this.setTableContainerHeight()
-  }
-
-  onResize(event: Event) {
-    this.setTableContainerHeight()
-  }
-
-  setTableContainerHeight() {
-    const tableContainer = document.getElementById('table-container');
-    if (tableContainer && tableContainer.parentElement) {
-      tableContainer.style.height = tableContainer.parentElement.offsetHeight - 300 + 'px'
-    }
   }
 
   get userRoles(): string[] {
@@ -225,18 +210,19 @@ export class UserComponent implements OnInit, AfterViewChecked {
     doc.save('participants.pdf')
   }
 
-  toggleSave(user: User) {
+  toggleSave(user: User, ri: number) {
     this.userService.update(user).subscribe(
       u => {
-        this.doUpdateUserInTable(u);
+        this.users[ri] = u
+        //this.doUpdateUserInTable(u);
         this.messageService.add({severity: 'success', summary: u.firstName+( u.checked ? " ein" : " aus") +'gecheckt'})
       },
       error => {
         this.messageService.add({severity: 'error', summary: ( user.checked ? "Ein" : "Aus") +'checken von '+user.username+' fehlgeschlagen'})
-        console.error(error)
         // revert checked state
         user.checked = !user.checked
-        this.doUpdateUserInTable(user)
+        //this.doUpdateUserInTable(user)
+        this.users[ri] = user
       }
     )
   }

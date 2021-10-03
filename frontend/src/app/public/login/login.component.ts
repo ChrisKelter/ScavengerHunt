@@ -30,7 +30,6 @@ export class LoginComponent implements OnInit {
     setTimeout(()=>{
       let paramMap = this.activatedRoute.snapshot.paramMap;
       const username = paramMap.get('registeredUser')
-      console.log(this.form, username)
       if(username){
         this.form?.controls['username'].setValue(username)
         this.setMessage('success', "Erfolgreich registriert.")
