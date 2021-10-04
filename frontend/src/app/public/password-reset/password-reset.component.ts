@@ -30,7 +30,7 @@ export class PasswordResetComponent implements OnInit {
   resetPassword(form: NgForm) {
     const password = form.value.password
     const confirmPassword = form.value.confirmPassword
-    console.log(password, confirmPassword, password!==confirmPassword)
+    //console.log(password, confirmPassword, password!==confirmPassword)
     if (password !== confirmPassword) {
       this.setMessage('error', 'Passworter stimmen nicht überein')
       return

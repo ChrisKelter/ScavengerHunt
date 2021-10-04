@@ -1,4 +1,4 @@
-:host ::ng-deep {
+/*:host ::ng-deep {
   .table-card {
     display: flex;
   }
@@ -6,11 +6,10 @@
   .table-card .p-card-content {
     height: 100%;
   }
-}
+}*/
 
 .table-container {
   height: 100%;
-  display: flex;
 }
 ::ng-deep .checked > div{
   background: green!important;

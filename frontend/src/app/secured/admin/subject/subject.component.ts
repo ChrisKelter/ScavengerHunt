@@ -12,7 +12,7 @@ import {SubjectService} from "../../../service/subject.service";
   templateUrl: './subject.component.html',
   styleUrls: ['./subject.component.scss']
 })
-export class SubjectComponent implements OnInit, AfterViewChecked {
+export class SubjectComponent implements OnInit {
   @ViewChild(Table) subjectTable?: Table;
   subjectDialog: boolean = false;
   loadingSubjects: boolean = true;
@@ -33,21 +33,6 @@ export class SubjectComponent implements OnInit, AfterViewChecked {
 
   ngOnInit(): void {
     this.loadSubjects()
-  }
-
-  ngAfterViewChecked() {
-    this.setTableContainerHeight()
-  }
-
-  onResize(event: Event) {
-    this.setTableContainerHeight()
-  }
-
-  setTableContainerHeight() {
-    const tableContainer = document.getElementById('table-container');
-    if (tableContainer && tableContainer.parentElement) {
-      tableContainer.style.height = tableContainer.parentElement.offsetHeight - 300 + 'px'
-    }
   }
 
   loadSubjects(): void {
