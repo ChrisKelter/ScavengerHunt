@@ -59,7 +59,7 @@ class ChallengeService(
 
     private fun checkBonus(qr: String, challenge: Challenge): Boolean {
         if (challenge.bonusFound) return false
-        val bonusChallenge = challenge.places.any { it.isBonus && it.id == qr }
+        val bonusChallenge = placeService.findAll().any { it.isBonus && it.id == qr }
         if (!bonusChallenge) return false
 
         val config = configurationService.load()
