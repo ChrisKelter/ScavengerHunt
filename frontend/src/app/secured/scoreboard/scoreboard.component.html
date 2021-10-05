@@ -6,7 +6,7 @@
   <p-button icon="pi pi-refresh" [loading]="scoreBoardLoading" (click)="loadScoreboard()" label="Aktualisieren"
             [disabled]="!allowRefresh"></p-button>
 
-  <p-dropdown *ngIf="subjects" [options]="subjects" [ngModel]="selectedSubject" placeholder="Studienrichtung"
+  <p-dropdown *ngIf="subjects" [options]="subjects" [(ngModel)]="selectedSubject" placeholder="Studienrichtung"
               (onChange)="loadScoreboard()" optionLabel="name"></p-dropdown>
 
   <ng-container *ngIf="scoreBoard.length<1">
