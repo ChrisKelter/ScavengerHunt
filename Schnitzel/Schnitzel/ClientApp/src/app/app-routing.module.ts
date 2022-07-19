@@ -3,6 +3,10 @@ import {UserRole} from "./model/userRole";
 import {RouterModule, Routes} from "@angular/router";
 import {AccessDeniedComponent} from "./view/error/access-denied/access-denied.component";
 import {NotFoundComponent} from "./view/error/not-found/not-found.component";
+import {SecuredComponent} from "./view/secured/secured.component";
+import {ProtectedGuard} from "ngx-auth";
+import {AdminComponent} from "./view/admin/admin.component";
+import {ProtectedRoleGuard} from "./authentication/protected-role.guard";
 
 
 
@@ -17,6 +21,12 @@ const userRoles: UserRole[] = [
 ]
 
 const routes: Routes = [
+  {path: 'secured', component: SecuredComponent, canActivate: [ProtectedGuard], canActivateChild: [ProtectedGuard], children: [
+
+    ]},
+  {path: 'admin', component: AdminComponent, canActivate: [ProtectedRoleGuard], canActivateChild:[ProtectedRoleGuard], data: {roles: adminRoles}, children: [
+
+    ]},
   {path: 'access-denied', component: AccessDeniedComponent},
   {path: 'not-found', component: NotFoundComponent},
   {path: '**', redirectTo: 'not-found'}  // all paths which are not defined redirect to not found page

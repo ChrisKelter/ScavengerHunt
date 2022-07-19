@@ -11,6 +11,8 @@ import { SecuredComponent } from './view/secured/secured.component';
 import { AdminComponent } from './view/admin/admin.component';
 import {MessageModule} from "primeng/message";
 import {MessagesModule} from "primeng/messages";
+import {PROTECTED_FALLBACK_PAGE_URI, PUBLIC_FALLBACK_PAGE_URI} from "ngx-auth";
+import {ACCESS_DENIED_FALLBACK_PAGE_URI, LOGIN_SUCCESS_FALLBACK_PAGE_URI} from "./authentication/tokens";
 
 @NgModule({
   declarations: [
@@ -29,7 +31,12 @@ import {MessagesModule} from "primeng/messages";
     MessageModule,
     MessagesModule,
   ],
-  providers: [],
+  providers: [
+    {provide: PROTECTED_FALLBACK_PAGE_URI, useValue: '/secured'},
+    {provide: PUBLIC_FALLBACK_PAGE_URI, useValue: '/login'},
+    {provide: ACCESS_DENIED_FALLBACK_PAGE_URI, useValue: '/access-denied'},
+    {provide: LOGIN_SUCCESS_FALLBACK_PAGE_URI, useValue: '/secured'},
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
