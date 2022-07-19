@@ -1,6 +1,6 @@
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
 import { AppComponent } from './app.component';
 import { AppRoutingModule } from './app-routing.module';
@@ -13,6 +13,10 @@ import {MessageModule} from "primeng/message";
 import {MessagesModule} from "primeng/messages";
 import {PROTECTED_FALLBACK_PAGE_URI, PUBLIC_FALLBACK_PAGE_URI} from "ngx-auth";
 import {ACCESS_DENIED_FALLBACK_PAGE_URI, LOGIN_SUCCESS_FALLBACK_PAGE_URI} from "./authentication/tokens";
+import { LoginComponent } from './view/public/login/login.component';
+import {CardModule} from "primeng/card";
+import {InputTextModule} from "primeng/inputtext";
+import {ButtonModule} from "primeng/button";
 
 @NgModule({
   declarations: [
@@ -21,6 +25,7 @@ import {ACCESS_DENIED_FALLBACK_PAGE_URI, LOGIN_SUCCESS_FALLBACK_PAGE_URI} from "
     AccessDeniedComponent,
     SecuredComponent,
     AdminComponent,
+    LoginComponent,
   ],
   imports: [
     BrowserModule.withServerTransition({appId: 'ng-cli-universal'}),
@@ -30,6 +35,10 @@ import {ACCESS_DENIED_FALLBACK_PAGE_URI, LOGIN_SUCCESS_FALLBACK_PAGE_URI} from "
     MenubarModule,
     MessageModule,
     MessagesModule,
+    CardModule,
+    InputTextModule,
+    ReactiveFormsModule,
+    ButtonModule,
   ],
   providers: [
     {provide: PROTECTED_FALLBACK_PAGE_URI, useValue: '/secured'},

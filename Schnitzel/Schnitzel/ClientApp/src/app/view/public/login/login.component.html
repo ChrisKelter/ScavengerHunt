@@ -1,0 +1,33 @@
+<div class="flex justify-content-center flex-wrap card-container yellow-container mt-8">
+  <form [formGroup]="loginForm" class="flex align-items-center justify-content-center">
+    <p-card header="Erstsemestrigentutorium" subheader="Anmelden" [style]="{width: '500px'}">
+      <ng-template pTemplate="header">
+        <img alt="Card" src="assets/natwi_logo_black.png" class="p-3">
+      </ng-template>
+
+      <div class="field">
+      <span class="p-float-label">
+          <input id="username" type="text" pInputText formControlName="userName" class="w-full" autocomplete="off">
+          <label for="username">Username</label>
+      </span>
+      </div>
+
+      <div class="field">
+      <span class="p-float-label mt-4">
+          <input id="password" type="password" pInputText formControlName="password" class="w-full">
+          <label for="password">Kennwort</label>
+      </span>
+      </div>
+      <p-messages [closable]="false"></p-messages>
+      <ng-template pTemplate="footer">
+        <div class="grid">
+          <div class="col"><button pButton type="submit" icon="pi pi-sign-in" label="Anmelden" class="w-full" [disabled]="loginForm.invalid" [loading]="loginLoading" (click)="doLogin()"></button></div>
+          <div class="col"><button pButton label="Zur Registrierung" icon="pi pi-user-plus" routerLink="/register" class="w-full"></button></div>
+        </div>
+        <button pButton label="Kennwort vergessen?" class="p-button-text mt-1 w-full"></button>
+      </ng-template>
+    </p-card>
+  </form>
+</div>
+
+
