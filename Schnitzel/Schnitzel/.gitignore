@@ -229,5 +229,7 @@ _Pvt_Extensions
 
 # FAKE - F# Make
 .fake/
+
+# Custom
 /ClientApp/.angular/
 /schnitzel.db
