@@ -20,6 +20,7 @@ import {ButtonModule} from "primeng/button";
 import { RegisterComponent } from './view/public/register/register.component';
 import { PasswordResetComponent } from './view/public/password-reset/password-reset.component';
 import { ConfirmEmailComponent } from './view/public/confirm-email/confirm-email.component';
+import {DropdownModule} from "primeng/dropdown";
 
 @NgModule({
   declarations: [
@@ -45,6 +46,7 @@ import { ConfirmEmailComponent } from './view/public/confirm-email/confirm-email
     InputTextModule,
     ReactiveFormsModule,
     ButtonModule,
+    DropdownModule,
   ],
   providers: [
     {provide: PROTECTED_FALLBACK_PAGE_URI, useValue: '/secured'},
