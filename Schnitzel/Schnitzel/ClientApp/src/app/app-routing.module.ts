@@ -8,6 +8,9 @@ import {ProtectedGuard} from "ngx-auth";
 import {AdminComponent} from "./view/admin/admin.component";
 import {ProtectedRoleGuard} from "./authentication/protected-role.guard";
 import {LoginComponent} from "./view/public/login/login.component";
+import {RegisterComponent} from "./view/public/register/register.component";
+import {ConfirmEmailComponent} from "./view/public/confirm-email/confirm-email.component";
+import {PasswordResetComponent} from "./view/public/password-reset/password-reset.component";
 
 
 
@@ -29,6 +32,9 @@ const routes: Routes = [
 
     ]},
   {path: 'login', component: LoginComponent},
+  {path: 'register', component: RegisterComponent},
+  {path: 'confirm-email', component: ConfirmEmailComponent},
+  {path: 'reset-password', component: PasswordResetComponent},
   {path: 'access-denied', component: AccessDeniedComponent},
   {path: 'not-found', component: NotFoundComponent},
   {path: '**', redirectTo: 'not-found'}  // all paths which are not defined redirect to not found page

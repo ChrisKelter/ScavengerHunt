@@ -17,6 +17,9 @@ import { LoginComponent } from './view/public/login/login.component';
 import {CardModule} from "primeng/card";
 import {InputTextModule} from "primeng/inputtext";
 import {ButtonModule} from "primeng/button";
+import { RegisterComponent } from './view/public/register/register.component';
+import { PasswordResetComponent } from './view/public/password-reset/password-reset.component';
+import { ConfirmEmailComponent } from './view/public/confirm-email/confirm-email.component';
 
 @NgModule({
   declarations: [
@@ -26,6 +29,9 @@ import {ButtonModule} from "primeng/button";
     SecuredComponent,
     AdminComponent,
     LoginComponent,
+    RegisterComponent,
+    PasswordResetComponent,
+    ConfirmEmailComponent,
   ],
   imports: [
     BrowserModule.withServerTransition({appId: 'ng-cli-universal'}),

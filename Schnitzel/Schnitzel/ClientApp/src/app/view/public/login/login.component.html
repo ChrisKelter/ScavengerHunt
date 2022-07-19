@@ -24,7 +24,7 @@
           <div class="col"><button pButton type="submit" icon="pi pi-sign-in" label="Anmelden" class="w-full" [disabled]="loginForm.invalid" [loading]="loginLoading" (click)="doLogin()"></button></div>
           <div class="col"><button pButton label="Zur Registrierung" icon="pi pi-user-plus" routerLink="/register" class="w-full"></button></div>
         </div>
-        <button pButton label="Kennwort vergessen?" class="p-button-text mt-1 w-full"></button>
+        <button pButton label="Kennwort vergessen?" class="p-button-text mt-1 w-full" routerLink="/reset-password"></button>
       </ng-template>
     </p-card>
   </form>
