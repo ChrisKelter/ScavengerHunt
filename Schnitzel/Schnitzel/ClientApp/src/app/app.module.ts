@@ -24,6 +24,7 @@ import {DropdownModule} from "primeng/dropdown";
 import {PasswordModule} from "primeng/password";
 import {DividerModule} from "primeng/divider";
 import {BrowserAnimationsModule} from "@angular/platform-browser/animations";
+import {ProgressSpinnerModule} from "primeng/progressspinner";
 
 @NgModule({
   declarations: [
@@ -53,6 +54,7 @@ import {BrowserAnimationsModule} from "@angular/platform-browser/animations";
     DropdownModule,
     PasswordModule,
     DividerModule,
+    ProgressSpinnerModule,
   ],
   providers: [
     {provide: PROTECTED_FALLBACK_PAGE_URI, useValue: '/secured'},

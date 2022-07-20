@@ -34,7 +34,9 @@ const routes: Routes = [
   {path: 'login', component: LoginComponent},
   {path: 'register', component: RegisterComponent},
   {path: 'confirm-email', component: ConfirmEmailComponent},
+  {path: 'confirm-email/:id/:token', component: ConfirmEmailComponent},
   {path: 'reset-password', component: PasswordResetComponent},
+  {path: 'reset-password/:id/:token', component: PasswordResetComponent},
   {path: 'access-denied', component: AccessDeniedComponent},
   {path: 'not-found', component: NotFoundComponent},
   {path: '**', redirectTo: 'not-found'}  // all paths which are not defined redirect to not found page
