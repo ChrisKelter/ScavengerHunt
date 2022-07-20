@@ -80,7 +80,7 @@ public class MailManager : IMailManager
     {
         var serverUri = _httpContextAccessor.HttpContext?.Request.GetUri().ToString() ?? "unknown";
         var displayName = user.FirstName + " " + user.LastName;
-        var callbackUrl = serverUri + "password-reset/" + user.Id + "/" + UrlEncoder.Default.Encode(token);
+        var callbackUrl = serverUri + "reset-password/" + user.Id + "/" + UrlEncoder.Default.Encode(token);
 
         StringBuilder builder = new StringBuilder();
         builder.Append("Dear " + displayName + "!");
@@ -92,7 +92,7 @@ public class MailManager : IMailManager
 
 
         EmailModel emailModel = new EmailModel(user.FirstName + " " + user.LastName, user.Email,
-            "Confirm your email address", builder.ToString());
+            "Reset Password", builder.ToString());
 
         await SendMail(emailModel);
     }

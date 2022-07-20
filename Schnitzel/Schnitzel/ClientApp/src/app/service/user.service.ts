@@ -46,11 +46,11 @@ export class UserService extends AbstractApiService {
   }
 
   public passwordResetToken(request: PasswordResetTokenRequest): Observable<void> {
-    return this.apiService.post(this.endpoint('/password-reset'), request);
+    return this.apiService.post(this.endpoint('/reset-password'), request);
   }
 
   public passwordRest(request: PasswordRestRequest): Observable<void> {
-    return this.apiService.put(this.endpoint('/password-reset'), request);
+    return this.apiService.put(this.endpoint('/reset-password'), request);
   }
 
   public updateProfile(user: User): Observable<void> {

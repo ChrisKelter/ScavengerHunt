@@ -139,7 +139,7 @@ public class UserController : ControllerBase
     }
 
     [AllowAnonymous]
-    [HttpPost("password-reset")]
+    [HttpPost("reset-password")]
     public async Task<IActionResult> PasswordRest([FromBody] PasswordRestTokenRequestDto request)
     {
         var user = await _userManager.Load(request.UserName);
@@ -152,7 +152,7 @@ public class UserController : ControllerBase
     }
 
     [AllowAnonymous]
-    [HttpPut("password-reset")]
+    [HttpPut("reset-password")]
     public async Task<IActionResult> PasswordReset([FromBody] PasswordResetRequestDto request)
     {
         var user = await _userManager.LoadById(request.UserId);

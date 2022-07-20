@@ -2,19 +2,19 @@ import { Component, OnInit } from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {AuthenticationService} from "../../../authentication/authentication.service";
 import {AuthRequest} from "../../../dto/authRequest";
-import {Router} from "@angular/router";
-import {MessageService} from "primeng/api";
+import {ActivatedRoute, Router} from "@angular/router";
+import {Message, MessageService} from "primeng/api";
 
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.css'],
-  providers: [MessageService]
 })
 export class LoginComponent implements OnInit {
   loginForm: FormGroup
   loginLoading: boolean = false
-  constructor(formBuilder: FormBuilder, private authService: AuthenticationService, private router: Router, private messageService: MessageService) {
+  messages: Message[] = []
+  constructor(formBuilder: FormBuilder, private authService: AuthenticationService, private router: Router, private route: ActivatedRoute) {
     this.loginForm = formBuilder.group({
       userName: [undefined, Validators.required],
       password: [undefined, Validators.required]
@@ -22,6 +22,11 @@ export class LoginComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    if (this.route.snapshot.queryParamMap.has('email_confirm')) {
+      this.setMessage('success', 'Email-Adresse bestätigt', 'Ihre Email-Adresse wurde erfolgreich bestätigt. Sie können sich nun anmelden.')
+    } else if (this.route.snapshot.queryParamMap.has('password_reset')) {
+      this.setMessage('success', 'Kennwort zurückgesetzt', 'Ihr Kennwort wurde erfolgreich geändert. Sie können sich nun mit Ihrem neuen Kennwort anmelden.')
+    }
   }
 
   doLogin(): void {
@@ -48,8 +53,7 @@ export class LoginComponent implements OnInit {
     return this.router.navigate([""], {replaceUrl: true})
   }
 
-  private setMessage(severity: string, summary: string) {
-    this.messageService.clear()
-    this.messageService.add({severity, summary, closable: false})
+  private setMessage(severity: string, summary: string, detail?: string) {
+    this.messages = [{severity, summary, closable: false, detail}]
   }
 }
