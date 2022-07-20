@@ -29,6 +29,7 @@ export class UserManagementComponent implements OnInit {
   loadingRows = Array(5).fill(0);
   userDialog = false;
   userRoleDialog = false;
+  userInfoDialog = false
   userForm: FormGroup;
   editUser: User | undefined;
   selectedRoles: UserRole[] = [];
@@ -81,6 +82,11 @@ export class UserManagementComponent implements OnInit {
   filterUsers(event: Event): void {
     const target = (event.target as HTMLInputElement)
     this.userTable?.filterGlobal(target.value, 'contains')
+  }
+
+  onOpenInfo(user: User): void {
+    this.editUser = user
+    this.userInfoDialog = true
   }
 
   onOpenNew(): void {
@@ -201,6 +207,10 @@ export class UserManagementComponent implements OnInit {
         this.messageService.add({severity: 'error', summary: 'Rollen ändern fehlgeschlagen'});
       }
     )
+  }
+
+  public getGenderByNumber(gender: GenderType): string {
+    return GenderType[gender]
   }
 
   get currentUsername(): string | undefined {

@@ -34,6 +34,7 @@
         <p-tag *ngIf="user.roles.length <= 0" severity="info" value="-"></p-tag>
       </td>
       <td>
+        <button pButton pRipple icon="pi pi-info" class="p-button-rounded p-button mr-2" (click)="onOpenInfo(user)"></button>
         <button pButton pRipple icon="pi pi-user-edit" class="p-button-rounded p-button-success mr-2" (click)="onOpenEdit(user)"></button>
         <button pButton pRipple icon="pi pi-shield" class="p-button-rounded p-button-success mr-2" (click)="onOpenChangeRole(user)"></button>
         <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-warning" [disabled]="user.userName === currentUsername" (click)="onOpenRemove(user, $event)"></button>
@@ -59,7 +60,7 @@
   </ng-template>
 </p-table>
 
-<p-dialog [(visible)]="userDialog" [style]="{width: '450px'}" header="User Details" [modal]="true" styleClass="p-fluid">
+<p-dialog [(visible)]="userDialog" [style]="{width: '450px'}" header="Benutzer bearbeiten" [modal]="true" styleClass="p-fluid">
   <form [formGroup]="userForm">
     <div class="field">
       <label for="username">Benutzername</label>
@@ -122,4 +123,47 @@
 <p-dialog [(visible)]="userRoleDialog" [style]="{width: '450px'}" header="User Roles" [modal]="true" styleClass="p-fluid">
   <p-multiSelect appendTo="body" [options]="UserRolesArray" [(ngModel)]="selectedRoles" defaultLabel="Select a Role" display="chip" styleClass="mt-1" ></p-multiSelect>
   <button class="mt-2" pButton icon="pi pi-check" label="Speichern" (click)="doUpdateRoles()"></button>
+</p-dialog>
+
+<p-dialog [(visible)]="userInfoDialog" [style]="{width: '450px'}" header="Benutzerinfo" [modal]="true" styleClass="p-fluid">
+  <div *ngIf="editUser">
+    <div class="field">
+      <span class="p-float-label mt-4">
+        <input readonly id="info-username" [(ngModel)]="editUser!!.userName" pInputText>
+        <label for="info-username">Benutzername</label>
+      </span>
+    </div>
+
+    <div class="field">
+      <span class="p-float-label mt-4">
+        <input readonly id="info-firstName" [(ngModel)]="editUser!!.firstName" pInputText>
+        <label for="info-firstName">Vorname</label>
+      </span>
+    </div>
+
+    <div class="field">
+      <span class="p-float-label mt-4">
+        <input readonly id="info-lastName" [(ngModel)]="editUser!!.lastName" pInputText>
+        <label for="info-lastName">Nachname</label>
+      </span>
+    </div>
+
+
+    <div class="field">
+      <span class="p-float-label mt-4">
+        <input readonly id="info-email" [(ngModel)]="editUser!!.email" pInputText>
+        <label for="info-email">Email-Adresse</label>
+      </span>
+    </div>
+
+    <div>
+      <div class="mb-1">Geschlecht</div>
+      <p-tag [value]="getGenderByNumber(editUser!!.gender)" styleClass="mr-2"></p-tag>
+    </div>
+
+    <div class="mt-2">
+      <div class="mb-1">Benutzerrollen</div>
+      <p-tag [value]="role" *ngFor="let role of editUser!!.roles" styleClass="mr-2"></p-tag>
+    </div>
+  </div>
 </p-dialog>
