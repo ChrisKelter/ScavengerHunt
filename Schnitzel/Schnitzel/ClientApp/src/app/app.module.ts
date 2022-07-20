@@ -11,7 +11,7 @@ import { SecuredComponent } from './view/secured/secured.component';
 import { AdminComponent } from './view/admin/admin.component';
 import {MessageModule} from "primeng/message";
 import {MessagesModule} from "primeng/messages";
-import {PROTECTED_FALLBACK_PAGE_URI, PUBLIC_FALLBACK_PAGE_URI} from "ngx-auth";
+import {AUTH_SERVICE, AuthModule, PROTECTED_FALLBACK_PAGE_URI, PUBLIC_FALLBACK_PAGE_URI} from "ngx-auth";
 import {ACCESS_DENIED_FALLBACK_PAGE_URI, LOGIN_SUCCESS_FALLBACK_PAGE_URI} from "./authentication/tokens";
 import { LoginComponent } from './view/public/login/login.component';
 import {CardModule} from "primeng/card";
@@ -25,6 +25,16 @@ import {PasswordModule} from "primeng/password";
 import {DividerModule} from "primeng/divider";
 import {BrowserAnimationsModule} from "@angular/platform-browser/animations";
 import {ProgressSpinnerModule} from "primeng/progressspinner";
+import { UserManagementComponent } from './view/admin/user-management/user-management.component';
+import {ConfirmPopupModule} from "primeng/confirmpopup";
+import {ToastModule} from "primeng/toast";
+import {TableModule} from "primeng/table";
+import {TagModule} from "primeng/tag";
+import {SkeletonModule} from "primeng/skeleton";
+import {RippleModule} from "primeng/ripple";
+import {DialogModule} from "primeng/dialog";
+import {MultiSelectModule} from "primeng/multiselect";
+import {AuthenticationService} from "./authentication/authentication.service";
 
 @NgModule({
   declarations: [
@@ -37,6 +47,7 @@ import {ProgressSpinnerModule} from "primeng/progressspinner";
     RegisterComponent,
     PasswordResetComponent,
     ConfirmEmailComponent,
+    UserManagementComponent,
   ],
   imports: [
     BrowserAnimationsModule,
@@ -55,12 +66,22 @@ import {ProgressSpinnerModule} from "primeng/progressspinner";
     PasswordModule,
     DividerModule,
     ProgressSpinnerModule,
+    ConfirmPopupModule,
+    ToastModule,
+    TableModule,
+    TagModule,
+    SkeletonModule,
+    RippleModule,
+    DialogModule,
+    MultiSelectModule,
+    AuthModule
   ],
   providers: [
     {provide: PROTECTED_FALLBACK_PAGE_URI, useValue: '/secured'},
     {provide: PUBLIC_FALLBACK_PAGE_URI, useValue: '/login'},
     {provide: ACCESS_DENIED_FALLBACK_PAGE_URI, useValue: '/access-denied'},
     {provide: LOGIN_SUCCESS_FALLBACK_PAGE_URI, useValue: '/secured'},
+    {provide: AUTH_SERVICE, useClass: AuthenticationService},
   ],
   bootstrap: [AppComponent]
 })

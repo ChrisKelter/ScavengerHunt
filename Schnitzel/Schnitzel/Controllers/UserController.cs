@@ -20,7 +20,7 @@ public class UserController : ControllerBase
         _userManager = userManager;
         _mailManager = mailManager;
     }
-    [AllowAnonymous]
+    
     [HttpGet("current")]
     public async Task<IActionResult> Current()
     {

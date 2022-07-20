@@ -4,13 +4,14 @@ import {RouterModule, Routes} from "@angular/router";
 import {AccessDeniedComponent} from "./view/error/access-denied/access-denied.component";
 import {NotFoundComponent} from "./view/error/not-found/not-found.component";
 import {SecuredComponent} from "./view/secured/secured.component";
-import {ProtectedGuard} from "ngx-auth";
+import {ProtectedGuard, PublicGuard} from "ngx-auth";
 import {AdminComponent} from "./view/admin/admin.component";
 import {ProtectedRoleGuard} from "./authentication/protected-role.guard";
 import {LoginComponent} from "./view/public/login/login.component";
 import {RegisterComponent} from "./view/public/register/register.component";
 import {ConfirmEmailComponent} from "./view/public/confirm-email/confirm-email.component";
 import {PasswordResetComponent} from "./view/public/password-reset/password-reset.component";
+import {UserManagementComponent} from "./view/admin/user-management/user-management.component";
 
 
 
@@ -29,9 +30,9 @@ const routes: Routes = [
 
     ]},
   {path: 'admin', component: AdminComponent, canActivate: [ProtectedRoleGuard], canActivateChild:[ProtectedRoleGuard], data: {roles: adminRoles}, children: [
-
+      {path: 'user', component: UserManagementComponent, data: {roles: adminRoles}},
     ]},
-  {path: 'login', component: LoginComponent},
+  {path: 'login', component: LoginComponent, canActivate: [PublicGuard]},
   {path: 'register', component: RegisterComponent},
   {path: 'confirm-email', component: ConfirmEmailComponent},
   {path: 'confirm-email/:id/:token', component: ConfirmEmailComponent},
