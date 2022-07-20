@@ -35,6 +35,8 @@ import {RippleModule} from "primeng/ripple";
 import {DialogModule} from "primeng/dialog";
 import {MultiSelectModule} from "primeng/multiselect";
 import {AuthenticationService} from "./authentication/authentication.service";
+import {AvatarModule} from "primeng/avatar";
+import {MenuModule} from "primeng/menu";
 
 @NgModule({
   declarations: [
@@ -74,7 +76,9 @@ import {AuthenticationService} from "./authentication/authentication.service";
     RippleModule,
     DialogModule,
     MultiSelectModule,
-    AuthModule
+    AuthModule,
+    AvatarModule,
+    MenuModule
   ],
   providers: [
     {provide: PROTECTED_FALLBACK_PAGE_URI, useValue: '/secured'},

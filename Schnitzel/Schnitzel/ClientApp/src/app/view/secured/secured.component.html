@@ -1,1 +1,16 @@
-<p>secured works!</p>
+<p-menubar>
+  <ng-template pTemplate="start">
+    <img src="assets/natwi_logo_black.png" height="40" class="mr-2">
+  </ng-template>
+  <ng-template pTemplate="end">
+    <div class="inline-flex flex-row flex-wrap cursor-pointer mr-3" (click)="menu.toggle($event)">
+      <div class="flex align-items-center justify-content-center">
+        <p-avatar icon="pi pi-user" styleClass="mr-2" size="large" shape="circle"></p-avatar>
+      </div>
+      <div class="flex align-items-center justify-content-center">
+        <span class="mr-2">{{user?.firstName}} {{user?.lastName}}</span> <i class="pi pi-angle-down"></i>
+      </div>
+    </div>
+    <p-menu #menu [popup]="true" [model]="userItems" styleClass="mt-1"></p-menu>
+  </ng-template>
+</p-menubar>

@@ -40,6 +40,7 @@ const routes: Routes = [
   {path: 'reset-password/:id/:token', component: PasswordResetComponent},
   {path: 'access-denied', component: AccessDeniedComponent},
   {path: 'not-found', component: NotFoundComponent},
+  { path: '',   redirectTo: '/secured', pathMatch: 'full' },
   {path: '**', redirectTo: 'not-found'}  // all paths which are not defined redirect to not found page
 ];
 
