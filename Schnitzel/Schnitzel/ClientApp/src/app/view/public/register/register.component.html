@@ -1,14 +1,15 @@
 <div class="flex justify-content-center flex-wrap card-container yellow-container mt-8">
   <form class="flex align-items-center justify-content-center">
-    <p-card [formGroup]="registerForm" header="Erstsemestrigentutorium" subheader="Registierung" [style]="{width: '500px'}">
+    <p-card [formGroup]="registerForm" header="Erstsemestrigentutorium" subheader="Registierung" [style]="{width: '600px'}">
       <ng-template pTemplate="header">
         <img alt="Card" src="assets/natwi_logo_black.png" class="p-3">
       </ng-template>
 
       <div class="field">
         <span class="p-float-label">
-            <input id="username" type="text" pInputText formControlName="userName" class="w-full" autocomplete="off">
-            <label for="username">Benutzername</label>
+          <input id="username" type="text" pInputText formControlName="userName" class="w-full" autocomplete="off">
+          <label for="username">Benutzername</label>
+          <small *ngIf="registerForm.get('userName')?.hasError('usernameTaken')" id="username-error" class="p-error">Benutzername bereits vergeben</small>
         </span>
       </div>
 
@@ -21,33 +22,69 @@
 
       <div class="field">
         <span class="p-float-label mt-4">
-            <input id="lastname" type="text" pInputText formControlName="lastName" class="w-full">
-            <label for="lastname">Nachname</label>
+          <input id="lastname" type="text" pInputText formControlName="lastName" class="w-full">
+          <label for="lastname">Nachname</label>
         </span>
       </div>
 
       <div class="field">
         <span class="p-float-label mt-4">
-            <input id="email" type="text" pInputText formControlName="email" class="w-full">
-            <label for="email">Email</label>
+          <input id="email" type="text" pInputText formControlName="email" class="w-full">
+          <label for="email">Email</label>
+          <small *ngIf="registerForm.get('email')?.hasError('email')" id="email-error" class="p-error">Ungültige Email-Addresse.</small>
         </span>
-      </div>
-
-      <div class="field">
-        <p-dropdown [options]="subjects" formControlName="subject" placeholder="Wähle eine Studienrichtung" optionLabel="name" optionValue="id" [showClear]="true" styleClass="w-full"></p-dropdown>
       </div>
 
       <div class="field">
         <span class="p-float-label mt-4">
-            <input id="password" type="password" pInputText formControlName="password" class="w-full">
-            <label for="password">Kennwort</label>
+          <p-dropdown placeholder="Select a gender" [options]="GenderTypes" styleClass="w-full" id="gender-dropdown" formControlName="gender" optionLabel="name" optionValue="content"></p-dropdown>
+          <label for="gender-dropdown">Geschlecht</label>
         </span>
       </div>
-      <p-messages [closable]="false"></p-messages>
+
+      <div class="field">
+        <span class="p-float-label mt-4">
+          <p-password styleClass="w-full" inputStyleClass="w-full" inputId="password" formControlName="password">
+            <ng-template pTemplate="header">
+              <h6>Wähle ein Kennwort</h6>
+            </ng-template>
+            <ng-template pTemplate="footer">
+              <p-divider></p-divider>
+              <p class="mt-2">Suggestions</p>
+              <ul class="pl-2 ml-2 mt-0" style="line-height: 1.5">
+                <li>At least one lowercase</li>
+                <li>At least one uppercase</li>
+                <li>At least one numeric</li>
+                <li>Minimum 8 characters</li>
+              </ul>
+            </ng-template>
+          </p-password>
+          <label for="password">Kennwort</label>
+          <small *ngIf="registerForm.get('password')?.hasError('pattern')" id="password-error" class="p-error">Das gewählte Kennwort ist zu leicht</small>
+        </span>
+      </div>
+
+      <div class="field">
+        <span class="p-float-label mt-4">
+          <input id="passwordConfirm" type="password" pInputText formControlName="passwordConfirm" class="w-full">
+          <label for="passwordConfirm">Kennwort wiederholen</label>
+          <small *ngIf="registerForm.hasError('password')" id="passwordConfirm-error" class="p-error">Die Kennwörter stimmen nicht überein</small>
+        </span>
+      </div>
+
+      <p-divider></p-divider>
+      <div class="dsgvo">
+        <p>Durch klicken auf Registrieren stellen Sie uns Ihre Daten (Vor- und Nachname, E-mail und Telefonnummer) auf Basis der aktuellen gesetzlichen Grundlage zur Verfügung. Wir verarbeiten diese Daten ausschließlich zur raschen Kontaktpersonennachverfolgung im Falle eines COVID-19-Verdachts und für die Funktionsweise der Schnitzeljagd. Die Verarbeitung Ihrer vorgenannten personenbezogenen Daten erfolgt entsprechend Art 6 Abs 1 lit c undlit d DSGVO auf Grund der uns treffenden gesetzlichen Verpfichtung.
+          <br>
+          <strong>Speicherdauer/Löschungsfrist:</strong> Wir löschen Ihre Daten nach 28 Tagen. Wir geben Ihre Daten ausschließlich an folgende Empfänger bzw. Empfängerkategorien weiter: Gesundheitsbehörden gemäß § 5 Abs. 3 Epidemiegesetz und § 10 Abs. 2 DSG (Rechtsgrundlagen im Sinne des Art 9 Abs 2 lit i DSGVO) auf Verlangen und  Dienstleistungseinheit für Sicherheit und Gesundheit der Universität Innsbruck,
+      </div>
+
+
+      <p-messages [(value)]="errorMessages" [enableService]="false" [closable]="false"></p-messages>
       <ng-template pTemplate="footer">
         <div class="grid">
-          <div class="col"><button pButton type="submit" icon="pi pi-sign-in" label="Registieren" class="w-full" [disabled]="registerForm.invalid" [loading]="registerLoading" (click)="doRegister()"></button></div>
-          <div class="col"><button pButton label="Zurück zur Anmeldung" icon="pi pi-sign-out" routerLink="/register" class="w-full"></button></div>
+          <div class="col"><button pButton type="submit" icon="pi pi-user-plus" label="Registieren" class="w-full" [disabled]="registerForm.invalid || registerLoading" [loading]="registerLoading" (click)="doRegister()"></button></div>
+          <div class="col"><button pButton label="Zurück zur Anmeldung" icon="pi pi-sign-out" routerLink="/login" class="w-full"></button></div>
         </div>
         <button pButton label="Kennwort vergessen?" class="p-button-text mt-1 w-full" routerLink="/reset-password"></button>
       </ng-template>

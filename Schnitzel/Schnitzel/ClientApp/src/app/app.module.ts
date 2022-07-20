@@ -21,6 +21,9 @@ import { RegisterComponent } from './view/public/register/register.component';
 import { PasswordResetComponent } from './view/public/password-reset/password-reset.component';
 import { ConfirmEmailComponent } from './view/public/confirm-email/confirm-email.component';
 import {DropdownModule} from "primeng/dropdown";
+import {PasswordModule} from "primeng/password";
+import {DividerModule} from "primeng/divider";
+import {BrowserAnimationsModule} from "@angular/platform-browser/animations";
 
 @NgModule({
   declarations: [
@@ -35,6 +38,7 @@ import {DropdownModule} from "primeng/dropdown";
     ConfirmEmailComponent,
   ],
   imports: [
+    BrowserAnimationsModule,
     BrowserModule.withServerTransition({appId: 'ng-cli-universal'}),
     HttpClientModule,
     FormsModule,
@@ -47,6 +51,8 @@ import {DropdownModule} from "primeng/dropdown";
     ReactiveFormsModule,
     ButtonModule,
     DropdownModule,
+    PasswordModule,
+    DividerModule,
   ],
   providers: [
     {provide: PROTECTED_FALLBACK_PAGE_URI, useValue: '/secured'},
