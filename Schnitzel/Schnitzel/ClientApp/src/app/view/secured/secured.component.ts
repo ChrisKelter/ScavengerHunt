@@ -17,7 +17,15 @@ export class SecuredComponent implements OnInit {
 
 
   constructor(private userService: UserService, private authService: AuthenticationService, private router: Router) {
+    let isAdmin = false
+    this.authService.isAdmin().subscribe(a =>  isAdmin = a);
     this.userItems = [
+      {
+        label: 'Verwaltung',
+        icon: 'pi pi-cog',
+        routerLink: '/admin',
+        visible: isAdmin
+      },
       {
         label: 'Abmelden',
         icon: 'pi pi-fw pi-sign-out',
