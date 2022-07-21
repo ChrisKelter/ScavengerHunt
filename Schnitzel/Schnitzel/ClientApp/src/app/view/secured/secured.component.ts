@@ -14,6 +14,7 @@ import {Router} from "@angular/router";
 export class SecuredComponent implements OnInit {
   user?: User;
   userItems: MenuItem[] = [];
+  userDisplayName?: string
 
 
   constructor(private userService: UserService, private authService: AuthenticationService, private router: Router) {
@@ -42,7 +43,10 @@ export class SecuredComponent implements OnInit {
   }
 
   loadCurrentUser(): void {
-    this.userService.current().subscribe(u => this.user = u);
+    this.userService.current().subscribe(u => {
+      this.user = u
+      this.userDisplayName = this.user.firstName + ' ' + this.user.lastName
+    });
   }
 
 }

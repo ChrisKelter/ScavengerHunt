@@ -37,6 +37,7 @@ import {MultiSelectModule} from "primeng/multiselect";
 import {AuthenticationService} from "./authentication/authentication.service";
 import {AvatarModule} from "primeng/avatar";
 import {MenuModule} from "primeng/menu";
+import { MenuComponent } from './component/menu/menu.component';
 
 @NgModule({
   declarations: [
@@ -50,6 +51,7 @@ import {MenuModule} from "primeng/menu";
     PasswordResetComponent,
     ConfirmEmailComponent,
     UserManagementComponent,
+    MenuComponent,
   ],
   imports: [
     BrowserAnimationsModule,
