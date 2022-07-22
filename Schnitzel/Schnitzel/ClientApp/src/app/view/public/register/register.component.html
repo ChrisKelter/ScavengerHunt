@@ -1,6 +1,6 @@
 <div class="flex justify-content-center flex-wrap card-container mt-8">
   <form class="flex align-items-center justify-content-center" [formGroup]="registerForm">
-    <p-card header="Erstsemestrigentutorium" subheader="Registierung" [style]="{width: '600px'}">
+    <p-card header="Erstsemestrigentutorium" subheader="Registierung" [style]="{width: '600px'}" #registerCard>
       <ng-template pTemplate="header">
         <img alt="Card" src="assets/natwi_logo_black.png" class="p-3">
       </ng-template>
@@ -80,11 +80,11 @@
       </div>
 
 
-      <p-messages [(value)]="errorMessages" [enableService]="false" [closable]="false"></p-messages>
+      <p-messages [(value)]="errorMessages" [enableService]="false" [closable]="false" id="messages"></p-messages>
       <ng-template pTemplate="footer">
         <div class="grid">
-          <div class="col"><button pButton type="submit" icon="pi pi-user-plus" label="Registieren" class="w-full" [disabled]="registerForm.invalid || registerLoading" [loading]="registerLoading" (click)="doRegister()"></button></div>
-          <div class="col"><button pButton label="Zurück zur Anmeldung" icon="pi pi-sign-out" routerLink="/login" class="w-full"></button></div>
+          <div class="col"><button id="register" pButton type="submit" icon="pi pi-user-plus" label="Registieren" class="w-full" [disabled]="registerForm.invalid || registerLoading" [loading]="registerLoading" (click)="doRegister()"></button></div>
+          <div class="col"><button id="login" pButton label="Zurück zur Anmeldung" icon="pi pi-sign-out" routerLink="/login" class="w-full"></button></div>
         </div>
       </ng-template>
     </p-card>

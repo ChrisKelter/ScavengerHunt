@@ -71,6 +71,7 @@ public class MailboxPage : Pom
         var linkTag = Message?.FindElement(By.TagName("a"));
         linkTag?.Click();
         _driver.SwitchTo().DefaultContent();
+        _driver.SwitchTo().Window(_driver.WindowHandles.First());
     }
 
     public void CloseTab()

@@ -166,8 +166,18 @@ public class ApplicationUserManagerTests : TestBase
             yield return new TestCaseData(new UserDto(){Id="max-id", UserName = "max", FirstName = "max-neu", LastName = "max-last", Email = "max-last-neu@example.com"}, "max");
         }
     }
-    
-    
+
+    public static IEnumerable<TestCaseData> UserRolesTetCaseData
+    {
+        get
+        {
+            yield return new TestCaseData("admin", new List<string>() { UserRoles.Admin, UserRoles.User });
+            yield return new TestCaseData("max", new List<string>() { UserRoles.Admin });
+            yield return new TestCaseData("susi", new List<string>() );
+        }
+    }
+
+
 
     [TestCaseSource("UsersInitializeTestCaseData")]
     public void UsersInitializeTest(ApplicationUser userToCheck)
@@ -486,13 +496,14 @@ public class ApplicationUserManagerTests : TestBase
     }
 
 
+    [TestCaseSource("UserRolesTetCaseData")]
     public async Task GetRolesSuccessTest(string userName, List<string> expectedRoles)
     {
        var user = await _userManager.Load(userName);
        Assert.NotNull(user);
        var roles = await _userManager.GetRoles(user!);
        Assert.NotNull(roles);
-       Assert.AreEqual(2, roles);
+       Assert.AreEqual(expectedRoles.Count, roles.Count);
        CollectionAssert.AreEquivalent(expectedRoles, roles);
     }
 

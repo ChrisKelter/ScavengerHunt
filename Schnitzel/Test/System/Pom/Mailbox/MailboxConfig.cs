@@ -10,7 +10,7 @@ public class MailboxConfig
     public const string PasswordId = "rcmloginpwd";
     public const string SubmitId = "rcmloginsubmit";
 
-    public const string SignOutId = "rcmbtn104";
+    public const string SignOutId = "rcmbtn107";
 
     public const string MessageListId = "messagelist";
     //public const string UnReadMessageXPath = "//*[@class='message unread']";

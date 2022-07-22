@@ -85,7 +85,7 @@ public class SeleniumWebApplicationFactory<TEntryPoint> : WebApplicationFactory<
                 }
             });
 
-        builder.UseUrls("https://127.0.0.1:44491");
+        builder.UseUrls("https://127.0.0.1:7275");
     }
 
     protected override IHost CreateHost(IHostBuilder builder)

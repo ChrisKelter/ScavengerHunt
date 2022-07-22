@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
 
@@ -51,7 +52,7 @@ public abstract class Pom
     {
         var msgEl = NullableElement(by);
         var eval = true;
-        if (string.IsNullOrEmpty(detail))
+        if (!string.IsNullOrEmpty(detail))
         {
             var detailElement = msgEl?.FindElement(By.ClassName("p-message-detail"));
             eval = detailElement?.Text == detail;

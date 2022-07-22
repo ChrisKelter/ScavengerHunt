@@ -7,14 +7,16 @@ public class LoginPage : Pom
     private readonly IWebElement _username;
     private readonly IWebElement _password;
     private readonly IWebElement _submit;
-    private readonly By _byMessageId = By.Id("login_failed_msg");
-     private readonly By _byTimeOutId = By.Id("login_blocked_msg");
+    private readonly IWebElement _registerButton;
+    private readonly By _byMessageId = By.Id("messages");
+
 
     public LoginPage(IWebDriver driver, string baseUrl) : base(driver, baseUrl + "/login")
     {
-        _username = driver.FindElement(By.Id("login_username"));
-        _password = driver.FindElement(By.Id("login_password"));
+        _username = driver.FindElement(By.Id("username"));
+        _password = driver.FindElement(By.Id("password"));
         _submit = driver.FindElement(By.Id("login"));
+        _registerButton = driver.FindElement(By.Id("register"));
     }
 
     public static LoginPage Open(IWebDriver driver, string baseUrl)
@@ -33,14 +35,18 @@ public class LoginPage : Pom
         SetPassword(password);
         Submit();
     }
+
+    public void Register()
+    {
+        _registerButton.Click();
+    }
     
     public bool AllDisplayed() => AllDisplayed(_username, _password, _submit);
 
     public bool LoginMessageDisplayed => ElementDisplayed(_byMessageId);
 
-    public void WaitForLoginMessage() => WaitForElementDisplayed(_byMessageId);
-
-    public void WaitForTimeOutMessage() => WaitForElementDisplayed(_byTimeOutId);
+    public void WaitForLoginMessageDisplayed() => WaitForElementDisplayed(_byMessageId);
+    
 
     public bool LoginMessageCheck(string summary = "", string detail = "") =>
         MessageElementCheck(_byMessageId, summary, detail);
