@@ -5,11 +5,8 @@ import { Component, OnInit } from '@angular/core';
   templateUrl: './access-denied.component.html',
   styleUrls: ['./access-denied.component.css']
 })
-export class AccessDeniedComponent implements OnInit {
+export class AccessDeniedComponent{
 
   constructor() { }
-
-  ngOnInit(): void {
-  }
 
 }

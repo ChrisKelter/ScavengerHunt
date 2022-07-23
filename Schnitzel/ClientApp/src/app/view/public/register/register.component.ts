@@ -12,7 +12,7 @@ import {Router} from "@angular/router";
   templateUrl: './register.component.html',
   styleUrls: ['./register.component.css']
 })
-export class RegisterComponent implements OnInit {
+export class RegisterComponent {
   errorMessages: Message[] = [];
   registerForm: FormGroup
   registerLoading: boolean = false
@@ -33,9 +33,6 @@ export class RegisterComponent implements OnInit {
       password: [undefined, [Validators.required, Validators.pattern(this.passwordStrength)]],
       passwordConfirm: [undefined, Validators.required]
     }, controlOptions)
-  }
-
-  ngOnInit(): void {
   }
 
   get GenderTypes() {
