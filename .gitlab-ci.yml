@@ -63,6 +63,9 @@ dotnet-build:
     - 'cd $SOURCE_CODE_PATH'
   script:
     - 'dotnet build'
+  only:
+    changes:
+      - $SOURCE_CODE_PATH**/*
 
 node-build:
   stage: build
@@ -73,6 +76,9 @@ node-build:
     - 'npm ci'
     - 'npm run lint'
     - 'npm run build'
+  only:
+    changes:
+      - $CLIENT_PATH**/*
 
 dotnet-test:
   stage: test
@@ -83,17 +89,22 @@ dotnet-test:
   script:
     - 'dotnet test /p:CollectCoverage=true --filter "FullyQualifiedName~Test.Integration|FullyQualifiedName~Test.Unit"'
   needs: [dotnet-build]
+  only:
+    changes:
+      - $SOURCE_CODE_PATH**/*
 
 dotnet-publish:
   stage: publish
   before_script:
     - 'cd $SOURCE_CODE_PATH'
   script:
-    - 'dotnet publish "Schnitzel.csproj" -c Release -o ../app/publish'
+    - 'dotnet publish "Schnitzel.csproj" -c Release -o ../$PUBLISH_PATH'
   artifacts:
     paths:
       - '$PUBLISH_PATH'
   needs: [dotnet-build, node-build]
+  only:
+    - main
 
 
 docker-publish:
@@ -107,4 +118,4 @@ docker-publish:
     - 'docker push $CI_REGISTRY_IMAGE'
   needs: [dotnet-publish]
   only:
-    #- main
+    - main
