@@ -1,5 +1,5 @@
 default:
-  image: '$CI_REGISTRY_IMAGE'
+  image: docker:19.03.4
   
   before_script:
     - 'cd $SOURCE_CODE_PATH'
@@ -78,6 +78,8 @@ build:
   artifacts:
     paths:
       - '$PUBLISH_PATH'
+  only:
+    - main
 
 
 tests:
@@ -92,6 +94,8 @@ tests:
     - 'cd $TEST_PATH'
     - 'dotnet test /p:CollectCoverage=true --filter "FullyQualifiedName~Test.Integration|FullyQualifiedName~Test.Unit"'
   needs: [build]
+  only:
+    - main
 
 
 publish:
