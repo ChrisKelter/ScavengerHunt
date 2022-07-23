@@ -31,6 +31,7 @@ cache:
 before_script:
   - 'cd $SOURCE_CODE_PATH'
   - 'dotnet restore --packages $NUGET_PACKAGES_DIRECTORY'
+  - 'cd ..'
 
 build:
   stage: build
@@ -61,10 +62,9 @@ tests:
   stage: test
   # Run the tests after successful build
   script:
-    - 'ls -a'
+    - 'readlink -f . || 0'
     - 'cd $TEST_PATH'
     - 'dotnet test /p:CollectCoverage=true --filter "FullyQualifiedName~Test.Integration|FullyQualifiedName~Test.Unit"'
-    - 'cd ..'
   needs: [build]
 
 
