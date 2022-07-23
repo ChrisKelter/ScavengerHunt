@@ -65,7 +65,7 @@ build:
   script:
     - 'readlink -f . || 0'
     - 'cd $CLIENT_PATH'
-    - 'npm install'
+    #- 'npm install'
     - 'cd ../..'
     - 'dotnet build'
     - 'cd Schnitzel'
