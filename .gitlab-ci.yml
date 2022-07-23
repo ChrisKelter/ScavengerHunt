@@ -98,7 +98,7 @@ dotnet-publish:
       - '$PUBLISH_PATH'
   needs: [dotnet-build, node-build]
   only:
-    #- main
+    - main
 
 
 docker-publish:
