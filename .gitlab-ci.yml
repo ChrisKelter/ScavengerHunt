@@ -76,6 +76,7 @@ node-build:
 
 dotnet-test:
   stage: test
+  coverage: '/\| Total[^|]*\|[^|]*\s+([\d\.]+)/'
   before_script:
     - 'cd $TEST_PATH'
   # Run the tests after successful build
