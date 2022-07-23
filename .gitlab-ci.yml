@@ -1,0 +1,72 @@
+image: mcr.microsoft.com/dotnet/sdk:6.0
+
+stages:
+  - build
+  - test
+  - publish
+  - deploy
+
+variables:
+  OBJECTS_DIRECTORY: 'obj'
+  NUGET_PACKAGES_DIRECTORY: '.nuget'
+  # A relative path to the source code from project repository root.
+  SOURCE_CODE_PATH: 'Schnitzel/Schnitzel/'
+  CLIENT_PATH: 'Schnitzel/Schnitzel/Client/'
+
+cache:
+  # Per-stage and per-branch caching.
+  key: "$CI_JOB_STAGE-$CI_COMMIT_REF_SLUG"
+  paths:
+    # 1) Main JSON file holding information about package dependency tree, packages versions,
+    # frameworks etc. It also holds information where to the dependencies were restored.
+    - '$SOURCE_CODE_PATH$OBJECTS_DIRECTORY/project.assets.json'
+    # 2) Other NuGet and MSBuild related files. Also needed.
+    - '$SOURCE_CODE_PATH$OBJECTS_DIRECTORY/*.csproj.nuget.*'
+    # 3) Path to the directory where restored dependencies are kept.
+    - '$NUGET_PACKAGES_DIRECTORY'
+
+# Restore project dependencies
+before_script:
+  - 'cd $SOURCE_CODE_PATH'
+  - 'dotnet restore --packages $NUGET_PACKAGES_DIRECTORY'
+
+build:
+  stage: build
+  #only:
+  #  changes:
+  #    - $SOURCE_CODE_PATH
+  before_script:
+    - curl -sL https://deb.nodesource.com/setup_16.x | bash -
+    - apt update -y
+    - apt install nodejs -y
+  # Build all projects discovered from solution file.
+  script:
+    - 'readlink -f . || 0'
+    - 'cd CLIENT_PATH'
+    - 'npm install'
+    - 'npm run build'
+    - 'cd ..'
+    - 'dotnet build'
+    - 'cd Schnitzel'
+    - 'dotnet publish "Schnitzel.csproj" -c Release -o ../app/publish'
+  artifacts:
+    paths:
+      - '$SOURCE_CODE_PATH/app/publish'
+
+
+tests:
+  stage: test
+  # Run the tests after successful build
+  script:
+    - 'dotnet test --no-restore'
+
+publish:
+  # Publish the project as docker image to the gitlab registry
+  stage: publish
+  image: docker:19.03.4
+  before_script:
+    - 'cd $SOURCE_CODE_PATH'
+    - 'docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY'
+  script:
+    - 'docker build -t $CI_REGISTRY_IMAGE .'
+    - 'docker push $CI_REGISTRY_IMAGE'
