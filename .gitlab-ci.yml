@@ -11,7 +11,7 @@ variables:
   NUGET_PACKAGES_DIRECTORY: '.nuget'
   # A relative path to the source code from project repository root.
   SOURCE_CODE_PATH: 'Schnitzel/'
-  TEST_PATH: 'Test/'
+  TEST_PATH: '/Test/'
   CLIENT_PATH: 'Schnitzel/ClientApp/'
   PUBLISH_PATH: 'app/publish'
 
