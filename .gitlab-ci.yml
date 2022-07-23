@@ -47,7 +47,7 @@ build:
     - 'cd $CLIENT_PATH'
     - 'npm install'
     - 'npm run build'
-    - 'cd ..'
+    - 'cd ../..'
     - 'dotnet build'
     - 'cd Schnitzel'
     - 'dotnet publish "Schnitzel.csproj" -c Release -o ../app/publish'
