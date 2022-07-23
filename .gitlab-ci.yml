@@ -51,7 +51,7 @@ build:
     - 'dotnet build'
     - 'cd Schnitzel'
     - 'dotnet publish "Schnitzel.csproj" -c Release -o ../app/publish'
-    - 'cd ..'
+    - 'cd ../..'
   artifacts:
     paths:
       - '$PUBLISH_PATH'
