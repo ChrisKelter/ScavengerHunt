@@ -86,9 +86,6 @@ dotnet-test:
   script:
     - 'dotnet test /p:CollectCoverage=true --filter "FullyQualifiedName~Test.Integration|FullyQualifiedName~Test.Unit"'
   needs: [dotnet-build]
-  only:
-    changes:
-      - '$SOURCE_CODE_PATH**/*'
 
 dotnet-publish:
   stage: publish
