@@ -1,5 +1,5 @@
 default:
-  image: '$CI_REGISTRY_IMAGE_CI'
+  image: '"$CI_REGISTRY_IMAGE"_CI'
   
   before_script:
     - 'cd $SOURCE_CODE_PATH'
@@ -49,8 +49,8 @@ docker-build:
     - 'docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY'
     - 'cd CI'
   script:
-    - 'docker build -t $CI_REGISTRY_IMAGE-CI .'
-    - 'docker push $CI_REGISTRY_IMAGE-CI'
+    - 'docker build -t "$CI_REGISTRY_IMAGE"_CI .'
+    - 'docker push "$CI_REGISTRY_IMAGE"_CI'
   only:
     changes:
       - CI/**/*
