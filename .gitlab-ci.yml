@@ -11,7 +11,7 @@ variables:
   NUGET_PACKAGES_DIRECTORY: '.nuget'
   # A relative path to the source code from project repository root.
   SOURCE_CODE_PATH: 'Schnitzel/Schnitzel/'
-  CLIENT_PATH: 'Schnitzel/Schnitzel/Client/'
+  CLIENT_PATH: 'Schnitzel/Schnitzel/ClientApp/'
 
 cache:
   # Per-stage and per-branch caching.
