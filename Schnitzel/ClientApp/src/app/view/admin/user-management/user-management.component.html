@@ -1,0 +1,169 @@
+<p-confirmPopup></p-confirmPopup>
+<p-toast></p-toast>
+<p-table #user_table styleClass="mt-5"  [showLoader]="false" [value]="users" dataKey="id" [rows]="10" [paginator]="true"
+         responsiveLayout="scroll" [loading]="loading" [globalFilterFields]="['userName','firstName','lastName','roles']" >
+  <ng-template pTemplate="caption">
+    <div class="flex align-items-center justify-content-between">
+      <h4 class="m-0">Benutzerverwaltung</h4>
+      <div>
+        <button pButton pRipple label="New" icon="pi pi-plus" class="p-button-success mr-2" (click)="onOpenNew()"></button>
+        <span class="p-input-icon-left">
+        <i class="pi pi-search"></i>
+        <input pInputText type="text" (input)="filterUsers($event)" placeholder="Benutzer..." />
+      </span>
+      </div>
+    </div>
+  </ng-template>
+
+  <ng-template pTemplate="header">
+    <tr>
+      <th pSortableColumn="userName">Benutzername<p-sortIcon field="userName"></p-sortIcon></th>
+      <th pSortableColumn="firstName">Vorname<p-sortIcon field="firstName"></p-sortIcon></th>
+      <th pSortableColumn="lastName">Nachname<p-sortIcon field="lastName"></p-sortIcon></th>
+      <th>Rollen</th>
+      <th></th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-user>
+    <tr>
+      <td>{{user.userName}}</td>
+      <td>{{user.firstName}}</td>
+      <td>{{user.lastName}}</td>
+      <td>
+        <p-tag styleClass="mr-2" severity="info" *ngFor="let role of user.roles" [value]="role"></p-tag>
+        <p-tag *ngIf="user.roles.length <= 0" severity="info" value="-"></p-tag>
+      </td>
+      <td>
+        <button pButton pRipple icon="pi pi-info" class="p-button-rounded p-button mr-2" (click)="onOpenInfo(user)"></button>
+        <button pButton pRipple icon="pi pi-user-edit" class="p-button-rounded p-button-success mr-2" (click)="onOpenEdit(user)"></button>
+        <button pButton pRipple icon="pi pi-shield" class="p-button-rounded p-button-success mr-2" (click)="onOpenChangeRole(user)"></button>
+        <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-warning" [disabled]="user.userName === currentUsername" (click)="onOpenRemove(user, $event)"></button>
+      </td>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="loadingbody">
+    <tr *ngFor="let row of loadingRows">
+      <td><p-skeleton></p-skeleton></td>
+      <td><p-skeleton></p-skeleton></td>
+      <td><p-skeleton></p-skeleton></td>
+      <td><p-skeleton></p-skeleton></td>
+      <td><p-skeleton></p-skeleton></td>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="emptymessage">
+    <p-message styleClass="mt-2" severity="info" text="No users stored"></p-message>
+  </ng-template>
+  <ng-template pTemplate="summary">
+    <div class="p-d-flex p-ai-center p-jc-between">
+      In total there are {{users ? users.length : 0 }} users.
+    </div>
+  </ng-template>
+</p-table>
+
+<p-dialog [(visible)]="userDialog" [style]="{width: '450px'}" header="Benutzer bearbeiten" [modal]="true" styleClass="p-fluid">
+  <form [formGroup]="userForm">
+    <div class="field">
+      <label for="username">Benutzername</label>
+      <input id="username" type="text" pInputText class="w-full" formControlName="userName" aria-describedby="username-error">
+      <small *ngIf="userForm.get('userName')?.hasError('usernameTaken')" id="username-error" class="p-error">Benutzername bereits fergeben</small>
+    </div>
+
+    <div class="field">
+      <label for="firstname">Vorname</label>
+      <input id="firstname" type="text" pInputText class="w-full" formControlName="firstName">
+    </div>
+    <div class="field">
+      <label for="lastname">Nachname</label>
+      <input id="lastname" type="text" pInputText class="w-full" formControlName="lastName">
+    </div>
+
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" type="email" pInputText class="w-full" formControlName="email" aria-describedby="email-error">
+      <small *ngIf="userForm.get('email')?.hasError('email')" id="email-error" class="p-error">Bitte korrekte E-Mail addresse angeben.</small>
+    </div>
+
+    <div class="field">
+      <label for="gender-dropdown">Geschlecht</label>
+      <p-dropdown  placeholder="Select a gender" [options]="GenderTypes" styleClass="w-full" id="gender-dropdown" formControlName="gender" optionLabel="name" optionValue="content"></p-dropdown>
+    </div>
+
+    <div class="field">
+      <span>Kennwort</span>
+      <p-password styleClass="w-full" inputStyleClass="w-full" inputId="password" formControlName="password">
+        <ng-template pTemplate="header">
+          <h6>Wähle ein Kennwort</h6>
+        </ng-template>
+        <ng-template pTemplate="footer">
+          <p-divider></p-divider>
+          <p class="mt-2">Suggestions</p>
+          <ul class="pl-2 ml-2 mt-0" style="line-height: 1.5">
+            <li>At least one lowercase</li>
+            <li>At least one uppercase</li>
+            <li>At least one numeric</li>
+            <li>Minimum 8 characters</li>
+          </ul>
+        </ng-template>
+      </p-password>
+      <small *ngIf="userForm.get('password')?.hasError('pattern')" id="password-error" class="p-error">Password ist zu schwach</small>
+    </div>
+
+    <div class="field">
+      <label for="passwordConfirm">Kennwort woederholen</label>
+      <input id="passwordConfirm" type="password" pInputText class="w-full" formControlName="passwordConfirm" aria-describedby="passwordConfirm-error">
+      <small *ngIf="userForm.hasError('password')" id="passwordConfirm-error" class="p-error">Die Kennwörter stimmen nicht überein.</small>
+    </div>
+
+    <button pButton icon="pi pi-check" iconPos="left" label="Speichern" type="submit" [disabled]="userForm.invalid" (click)="doSave()"></button>
+    <button (click)="doResendConfirmationMail()" class="mt-2" pButton icon="pi pi-send" iconPos="left" label="Email-Adresse bestätigen erneut senden" type="button" *ngIf="editUser?.emailConfirmed === false"></button>
+  </form>
+</p-dialog>
+
+<p-dialog [(visible)]="userRoleDialog" [style]="{width: '450px'}" header="User Roles" [modal]="true" styleClass="p-fluid">
+  <p-multiSelect appendTo="body" [options]="UserRolesArray" [(ngModel)]="selectedRoles" defaultLabel="Select a Role" display="chip" styleClass="mt-1" ></p-multiSelect>
+  <button class="mt-2" pButton icon="pi pi-check" label="Speichern" (click)="doUpdateRoles()"></button>
+</p-dialog>
+
+<p-dialog [(visible)]="userInfoDialog" [style]="{width: '450px'}" header="Benutzerinfo" [modal]="true" styleClass="p-fluid">
+  <div *ngIf="editUser">
+    <div class="field">
+      <span class="p-float-label mt-4">
+        <input readonly id="info-username" [(ngModel)]="editUser!!.userName" pInputText>
+        <label for="info-username">Benutzername</label>
+      </span>
+    </div>
+
+    <div class="field">
+      <span class="p-float-label mt-4">
+        <input readonly id="info-firstName" [(ngModel)]="editUser!!.firstName" pInputText>
+        <label for="info-firstName">Vorname</label>
+      </span>
+    </div>
+
+    <div class="field">
+      <span class="p-float-label mt-4">
+        <input readonly id="info-lastName" [(ngModel)]="editUser!!.lastName" pInputText>
+        <label for="info-lastName">Nachname</label>
+      </span>
+    </div>
+
+
+    <div class="field">
+      <span class="p-float-label mt-4">
+        <input readonly id="info-email" [(ngModel)]="editUser!!.email" pInputText>
+        <label for="info-email">Email-Adresse</label>
+      </span>
+    </div>
+
+    <div>
+      <div class="mb-1">Geschlecht</div>
+      <p-tag [value]="getGenderByNumber(editUser!!.gender)" styleClass="mr-2"></p-tag>
+    </div>
+
+    <div class="mt-2">
+      <div class="mb-1">Benutzerrollen</div>
+      <p-tag [value]="role" *ngFor="let role of editUser!!.roles" styleClass="mr-2"></p-tag>
+    </div>
+  </div>
+</p-dialog>
