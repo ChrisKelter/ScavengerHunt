@@ -61,6 +61,7 @@ tests:
   stage: test
   # Run the tests after successful build
   script:
+    - 'ls -a'
     - 'cd $TEST_PATH'
     - 'dotnet test /p:CollectCoverage=true --filter "FullyQualifiedName~Test.Integration|FullyQualifiedName~Test.Unit"'
     - 'cd ..'
