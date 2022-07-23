@@ -12,3 +12,5 @@ if [ "$(docker ps -aq -f status=exited -f name=schnitzel)" ]; then
 fi
 # 4) Start new container
 docker run -d -p 8080:80 --name schnitzel --restart=always --env ASPNETCORE_ENVIRONMENT=Development docker.uibk.ac.at:443/csav4726/schnitzel:latest
+# 5) Remove all dangling (unused) images
+docker image prune --force
