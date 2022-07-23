@@ -74,8 +74,6 @@ build:
   artifacts:
     paths:
       - '$PUBLISH_PATH'
-  only:
-    - main
 
 
 tests:
