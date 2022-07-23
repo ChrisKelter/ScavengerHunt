@@ -104,7 +104,7 @@ dotnet-publish:
       - '$PUBLISH_PATH'
   needs: [dotnet-build, node-build]
   only:
-    - main
+    #- main
 
 
 docker-publish:
@@ -118,4 +118,19 @@ docker-publish:
     - 'docker push $CI_REGISTRY_IMAGE'
   needs: [dotnet-publish]
   only:
-    - main
+    #- main
+
+deploy:
+  stage: deploy
+  before_script:
+    - mkdir -p ~/.ssh
+    - echo "${SSH_SCHNITZEL_DEPLOY}" > ~/.ssh/id_rsa
+    - chmod 700 ~/.ssh/id_rsa
+    - eval "$(ssh-agent -s)"
+    - ssh-add ~/.ssh/id_rsa
+    - echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
+  script:
+    - 'ssh schnitzel@binaryibk.at "./reload_container.sh && exit"'
+  needs: [docker-publish]
+  only:
+    #- main
