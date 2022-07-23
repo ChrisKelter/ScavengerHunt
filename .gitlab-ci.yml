@@ -69,7 +69,7 @@ build:
     - 'cd ../..'
     - 'dotnet build'
     - 'cd Schnitzel'
-    - 'dotnet publish "Schnitzel.csproj" -c Release -o ../app/publish'
+    #- 'dotnet publish "Schnitzel.csproj" -c Release -o ../app/publish'
     - 'cd ../..'
   artifacts:
     paths:
@@ -90,6 +90,16 @@ tests:
   needs: [build]
   only:
     - main
+
+dotnet-publish:
+  stage: publish
+  before_script:
+    - 'cd $SOURCE_CODE_PATH'
+  script:
+    - 'dotnet publish "Schnitzel.csproj" -c Release -o ../app/publish'
+  artifacts:
+    paths:
+      - '$PUBLISH_PATH'
 
 
 publish:
