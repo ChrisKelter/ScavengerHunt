@@ -47,7 +47,6 @@ build:
     - 'readlink -f . || 0'
     - 'cd $CLIENT_PATH'
     - 'npm install'
-    - 'npm run build'
     - 'cd ../..'
     - 'dotnet build'
     - 'cd Schnitzel'
@@ -60,6 +59,10 @@ build:
 
 tests:
   stage: test
+  before_script:
+    - curl -sL https://deb.nodesource.com/setup_16.x | bash -
+    - apt update -y
+    - apt install nodejs -y
   # Run the tests after successful build
   script:
     - 'readlink -f . || 0'
