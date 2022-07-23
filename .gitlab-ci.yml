@@ -61,22 +61,15 @@ docker-build:
 
 build:
   stage: build
-  #only:
-  #  changes:
-  #    - $SOURCE_CODE_PATH
-  before_script:
-    - curl -sL https://deb.nodesource.com/setup_16.x | bash -
-    - apt update -y
-    - apt install nodejs -y
   # Build all projects discovered from solution file.
   script:
     - 'readlink -f . || 0'
     - 'cd $CLIENT_PATH'
-    - 'npm install'
+    #- 'npm install'
     - 'cd ../..'
     - 'dotnet build'
     - 'cd Schnitzel'
-    - 'dotnet publish "Schnitzel.csproj" -c Release -o ../app/publish'
+    #- 'dotnet publish "Schnitzel.csproj" -c Release -o ../app/publish'
     - 'cd ../..'
   artifacts:
     paths:
@@ -84,6 +77,15 @@ build:
   only:
     - main
 
+node-build:
+  stage: build
+  before_script:
+    - 'cd $CLIENT_PATH'
+  script:
+    - 'npm audit --production'
+    - 'npm ci'
+    - 'npm run lint'
+    - 'npm run build'
 
 tests:
   stage: test
@@ -99,6 +101,16 @@ tests:
   needs: [build]
   only:
     - main
+
+dotnet-publish:
+  stage: publish
+  before_script:
+    - 'cd $SOURCE_CODE_PATH'
+  script:
+    - 'dotnet publish "Schnitzel.csproj" -c Release -o ../app/publish'
+  artifacts:
+    paths:
+      - '$PUBLISH_PATH'
 
 
 publish:
