@@ -1,13 +1,10 @@
 default:
-  image: docker:19.03.4
+  image: '$CI_REGISTRY_IMAGE/ci'
   
-  #before_script:
-  #  - 'cd $SOURCE_CODE_PATH'
-  #  - 'dotnet restore --packages $NUGET_PACKAGES_DIRECTORY'
-  #  - 'cd ..'
-
-
-#image: mcr.microsoft.com/dotnet/sdk:6.0
+  before_script:
+    - 'cd $SOURCE_CODE_PATH'
+    - 'dotnet restore --packages $NUGET_PACKAGES_DIRECTORY'
+    - 'cd ..'
 
 stages:
   - build
