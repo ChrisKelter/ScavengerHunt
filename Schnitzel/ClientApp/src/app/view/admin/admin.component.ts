@@ -19,7 +19,6 @@ export class AdminComponent implements OnInit {
   user?: User
 
   constructor(private userService: UserService, private authService: AuthenticationService, private router: Router) {
-    let isAdmin = false
     this.userItems = [
       {
         label: 'Zur Anwendung',
