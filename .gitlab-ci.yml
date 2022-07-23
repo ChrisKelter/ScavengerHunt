@@ -63,9 +63,6 @@ dotnet-build:
     - 'cd $SOURCE_CODE_PATH'
   script:
     - 'dotnet build'
-  only:
-    changes:
-      - '$SOURCE_CODE_PATH**/*'
 
 node-build:
   stage: build
