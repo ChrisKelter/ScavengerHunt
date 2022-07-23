@@ -1,5 +1,5 @@
 default:
-  image: '$CI_REGISTRY_IMAGE-CI'
+  image: '$CI_REGISTRY_IMAGE_CI'
   
   before_script:
     - 'cd $SOURCE_CODE_PATH'
