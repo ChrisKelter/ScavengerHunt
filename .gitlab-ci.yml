@@ -42,7 +42,7 @@ build:
   # Build all projects discovered from solution file.
   script:
     - 'readlink -f . || 0'
-    - 'cd CLIENT_PATH'
+    - 'cd $CLIENT_PATH'
     - 'npm install'
     - 'npm run build'
     - 'cd ..'
