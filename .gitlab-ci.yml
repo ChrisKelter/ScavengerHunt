@@ -11,6 +11,7 @@ variables:
   NUGET_PACKAGES_DIRECTORY: '.nuget'
   # A relative path to the source code from project repository root.
   SOURCE_CODE_PATH: 'Schnitzel/'
+  TEST_PATH: 'Test/'
   CLIENT_PATH: 'Schnitzel/ClientApp/'
   PUBLISH_PATH: 'app/publish'
 
@@ -59,15 +60,18 @@ tests:
   stage: test
   # Run the tests after successful build
   script:
-    - 'dotnet test --no-restore'
+    - "cd $TEST_PATH"
+    - 'dotnet test /p:CollectCoverage=true --filter "FullyQualifiedName~Test.Integration|FullyQualifiedName~Test.Unit"'
+  needs: [build]
+
 
 publish:
   # Publish the project as docker image to the gitlab registry
   stage: publish
   image: docker:19.03.4
   before_script:
-    #- 'cd $SOURCE_CODE_PATH'
     - 'docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY'
   script:
     - 'docker build -t $CI_REGISTRY_IMAGE .'
     - 'docker push $CI_REGISTRY_IMAGE'
+  needs: [build]
