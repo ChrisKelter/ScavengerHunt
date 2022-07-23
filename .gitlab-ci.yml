@@ -10,9 +10,9 @@ variables:
   OBJECTS_DIRECTORY: 'obj'
   NUGET_PACKAGES_DIRECTORY: '.nuget'
   # A relative path to the source code from project repository root.
-  SOURCE_CODE_PATH: 'Schnitzel/Schnitzel/'
-  CLIENT_PATH: 'Schnitzel/Schnitzel/ClientApp/'
-  PUBLISH_PATH: 'Schnitzel/app/publish'
+  SOURCE_CODE_PATH: 'Schnitzel/'
+  CLIENT_PATH: 'Schnitzel/ClientApp/'
+  PUBLISH_PATH: 'app/publish'
 
 cache:
   # Per-stage and per-branch caching.
@@ -46,7 +46,7 @@ build:
     - 'cd $CLIENT_PATH'
     - 'npm install'
     - 'npm run build'
-    - 'cd ../..'
+    - 'cd ..'
     - 'dotnet build'
     - 'cd Schnitzel'
     - 'dotnet publish "Schnitzel.csproj" -c Release -o ../app/publish'
@@ -66,7 +66,7 @@ publish:
   stage: publish
   image: docker:19.03.4
   before_script:
-    - 'cd $SOURCE_CODE_PATH'
+    #- 'cd $SOURCE_CODE_PATH'
     - 'docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY'
   script:
     - 'docker build -t $CI_REGISTRY_IMAGE .'
