@@ -112,7 +112,7 @@ docker-publish:
     - 'docker push $CI_REGISTRY_IMAGE'
   needs: [dotnet-publish]
   only:
-    #- main
+    - main
 
 deploy:
   stage: deploy
@@ -127,4 +127,4 @@ deploy:
     - 'ssh schnitzel@binaryibk.at "./reload_container.sh && exit"'
   needs: [docker-publish]
   only:
-    #- main
+    - main
