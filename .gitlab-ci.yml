@@ -1,4 +1,13 @@
-image: mcr.microsoft.com/dotnet/sdk:6.0
+default:
+  image: '$CI_REGISTRY_IMAGE-CI'
+  
+  before_script:
+    - 'cd $SOURCE_CODE_PATH'
+    - 'dotnet restore --packages $NUGET_PACKAGES_DIRECTORY'
+    - 'cd ..'
+
+
+#image: mcr.microsoft.com/dotnet/sdk:6.0
 
 stages:
   - build
@@ -28,10 +37,24 @@ cache:
     - '$NUGET_PACKAGES_DIRECTORY'
 
 # Restore project dependencies
-before_script:
-  - 'cd $SOURCE_CODE_PATH'
-  - 'dotnet restore --packages $NUGET_PACKAGES_DIRECTORY'
-  - 'cd ..'
+#before_script:
+#  - 'cd $SOURCE_CODE_PATH'
+# - 'dotnet restore --packages $NUGET_PACKAGES_DIRECTORY'
+#  - 'cd ..'
+docker-build:
+  stage: build
+  image: docker:19.03.4
+  
+  before_script:
+    - 'docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY'
+    - 'cd CI'
+  script:
+    - 'docker build -t $CI_REGISTRY_IMAGE-CI .'
+    - 'docker push $CI_REGISTRY_IMAGE-CI'
+  only:
+    changes:
+      - CI/**/*
+
 
 build:
   stage: build
