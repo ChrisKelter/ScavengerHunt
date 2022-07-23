@@ -7,6 +7,7 @@ default:
     - 'cd ..'
 
 stages:
+  - ci
   - build
   - test
   - publish
@@ -20,6 +21,7 @@ variables:
   TEST_PATH: 'Test/'
   CLIENT_PATH: 'Schnitzel/ClientApp/'
   PUBLISH_PATH: 'app/publish'
+  CI_DOCKER_PATH: 'CI'
 
 cache:
   # Per-stage and per-branch caching.
@@ -33,18 +35,14 @@ cache:
     # 3) Path to the directory where restored dependencies are kept.
     - '$NUGET_PACKAGES_DIRECTORY'
 
-# Restore project dependencies
-#before_script:
-#  - 'cd $SOURCE_CODE_PATH'
-# - 'dotnet restore --packages $NUGET_PACKAGES_DIRECTORY'
-#  - 'cd ..'
-docker-build:
-  stage: build
+
+image-build:
+  stage: ci
   image: docker:19.03.4
   
   before_script:
     - 'docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY'
-    - 'cd CI'
+    - 'cd $CI_DOCKER_PATH'
   script:
     - 'docker build -t $CI_REGISTRY_IMAGE/ci 
         --build-arg HTTPS_PROXY="$HTTPS_PROXY" 
@@ -56,26 +54,15 @@ docker-build:
     - 'docker push $CI_REGISTRY_IMAGE/ci'
   only:
     changes:
-      - CI/**/*
+      - $CI_DOCKER_PATH/**/*
 
 
-build:
+dotnet-build:
   stage: build
-  # Build all projects discovered from solution file.
+  before_script:
+    - 'cd $SOURCE_CODE_PATH'
   script:
-    - 'readlink -f . || 0'
-    - 'cd $CLIENT_PATH'
-    #- 'npm install'
-    - 'cd ../..'
     - 'dotnet build'
-    - 'cd Schnitzel'
-    #- 'dotnet publish "Schnitzel.csproj" -c Release -o ../app/publish'
-    - 'cd ../..'
-  artifacts:
-    paths:
-      - '$PUBLISH_PATH'
-  only:
-    - main
 
 node-build:
   stage: build
@@ -87,20 +74,14 @@ node-build:
     - 'npm run lint'
     - 'npm run build'
 
-tests:
+dotnet-test:
   stage: test
   before_script:
-    - curl -sL https://deb.nodesource.com/setup_16.x | bash -
-    - apt update -y
-    - apt install nodejs -y
+    - 'cd $TEST_PATH'
   # Run the tests after successful build
   script:
-    - 'readlink -f . || 0'
-    - 'cd $TEST_PATH'
     - 'dotnet test /p:CollectCoverage=true --filter "FullyQualifiedName~Test.Integration|FullyQualifiedName~Test.Unit"'
-  needs: [build]
-  only:
-    - main
+  needs: [dotnet-build]
 
 dotnet-publish:
   stage: publish
@@ -111,9 +92,10 @@ dotnet-publish:
   artifacts:
     paths:
       - '$PUBLISH_PATH'
+  needs: [dotnet-build, node-build]
 
 
-publish:
+docker-publish:
   # Publish the project as docker image to the gitlab registry
   stage: publish
   image: docker:19.03.4
@@ -122,6 +104,6 @@ publish:
   script:
     - 'docker build -t $CI_REGISTRY_IMAGE .'
     - 'docker push $CI_REGISTRY_IMAGE'
-  needs: [build]
+  needs: [dotnet-publish]
   only:
-    - main
+    #- main
