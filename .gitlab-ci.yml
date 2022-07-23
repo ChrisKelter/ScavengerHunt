@@ -61,13 +61,6 @@ docker-build:
 
 build:
   stage: build
-  #only:
-  #  changes:
-  #    - $SOURCE_CODE_PATH
-  before_script:
-    - curl -sL https://deb.nodesource.com/setup_16.x | bash -
-    - apt update -y
-    - apt install nodejs -y
   # Build all projects discovered from solution file.
   script:
     - 'readlink -f . || 0'
