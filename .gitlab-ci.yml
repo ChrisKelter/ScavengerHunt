@@ -12,6 +12,7 @@ variables:
   # A relative path to the source code from project repository root.
   SOURCE_CODE_PATH: 'Schnitzel/Schnitzel/'
   CLIENT_PATH: 'Schnitzel/Schnitzel/ClientApp/'
+  PUBLISH_PATH: 'Schnitzel/app/publish'
 
 cache:
   # Per-stage and per-branch caching.
@@ -51,7 +52,7 @@ build:
     - 'dotnet publish "Schnitzel.csproj" -c Release -o ../app/publish'
   artifacts:
     paths:
-      - '$SOURCE_CODE_PATHapp/publish'
+      - '$PUBLISH_PATH'
 
 
 tests:
