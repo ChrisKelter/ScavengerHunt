@@ -65,7 +65,7 @@ dotnet-build:
     - 'dotnet build'
   only:
     changes:
-   #   - $SOURCE_CODE_PATH**/*
+      - '$SOURCE_CODE_PATH**/*'
 
 node-build:
   stage: build
@@ -78,7 +78,7 @@ node-build:
     - 'npm run build'
   only:
     changes:
-   #   - $CLIENT_PATH**/*
+      - '$CLIENT_PATH**/*'
 
 dotnet-test:
   stage: test
@@ -91,7 +91,7 @@ dotnet-test:
   needs: [dotnet-build]
   only:
     changes:
-    #  - $SOURCE_CODE_PATH**/*
+      - '$SOURCE_CODE_PATH**/*'
 
 dotnet-publish:
   stage: publish
