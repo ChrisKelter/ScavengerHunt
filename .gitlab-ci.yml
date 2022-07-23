@@ -49,8 +49,8 @@ docker-build:
     - 'docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY'
     - 'cd CI'
   script:
-    - 'docker build -t $CI_REGISTRY_IMAGE-ci .'
-    - 'docker push $CI_REGISTRY_IMAGE-ci'
+    - 'docker build -t $CI_REGISTRY_IMAGE/ci --build-arg HTTPS_PROXY="$HTTPS_PROXY" --build-arg https_proxy="$HTTPS_PROXY" --build-arg HTTP_PROXY="$HTTP_PROXY" --build-arg http_proxy="$HTTP_PROXY" --build-arg no_proxy="$no_proxy" .'
+    - 'docker push $CI_REGISTRY_IMAGE/ci'
   only:
     changes:
       - CI/**/*
