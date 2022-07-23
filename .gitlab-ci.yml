@@ -74,7 +74,18 @@ build:
   artifacts:
     paths:
       - '$PUBLISH_PATH'
+  only:
+    - main
 
+node-build:
+  stage: build
+  before_script:
+    - 'cd $CLIENT_PATH'
+  script:
+    - 'npm audit --production'
+    - 'npm ci'
+    - 'npm run lint'
+    - 'npm run build'
 
 tests:
   stage: test
