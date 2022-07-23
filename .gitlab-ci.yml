@@ -81,3 +81,5 @@ publish:
     - 'docker build -t $CI_REGISTRY_IMAGE .'
     - 'docker push $CI_REGISTRY_IMAGE'
   needs: [build]
+  only:
+    - main
