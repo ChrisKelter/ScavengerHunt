@@ -66,21 +66,6 @@ export class AuthenticationService implements AuthService {
       );
   }
 
-  socialLogin(token: string) {
-    return this.http.post<AuthResponse>(this.baseUrl + this.authEndpoint + '/social', {token})
-      .pipe(
-        map(success => {
-          AuthenticationService.storeTokens(success);
-          return success;
-        }),
-        catchError(
-          (err) => {
-            this.logout();
-            return throwError(err);
-          }
-        ));
-  }
-
   public logout() {
     sessionStorage.removeItem('accessToken');
     sessionStorage.removeItem('refreshToken');
