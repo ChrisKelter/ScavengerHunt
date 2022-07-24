@@ -1,5 +1,7 @@
 ﻿using System;
+using System.IO;
 using System.Linq;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.AspNetCore.Hosting.Server.Features;
@@ -7,6 +9,7 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using NUnit.Framework;
@@ -46,6 +49,9 @@ public class SeleniumWebApplicationFactory<TEntryPoint> : WebApplicationFactory<
     {
         base.ConfigureWebHost(builder);
         builder.UseTestServer();
+        builder.UseContentRoot(Util.TestPath());
+        Console.WriteLine(Util.TestPath());
+
 
         //builder.ConfigureKestrel();
         

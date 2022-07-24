@@ -8,6 +8,7 @@
     "start:windows": "ng serve --port 44491 --ssl --ssl-cert %APPDATA%\\ASP.NET\\https\\%npm_package_name%.pem --ssl-key %APPDATA%\\ASP.NET\\https\\%npm_package_name%.key",
     "start:default": "ng serve --port 44491 --ssl --ssl-cert $HOME/.aspnet/https/${npm_package_name}.pem --ssl-key $HOME/.aspnet/https/${npm_package_name}.key",
     "build": "ng build",
+    "build_test": "ng build --output-path ../../Test/wwwroot",
     "build:ssr": "ng run Schnitzel:server:dev",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",

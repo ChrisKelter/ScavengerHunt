@@ -1,4 +1,6 @@
 ﻿using System;
+using System.IO;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.VisualStudio.TestPlatform.TestHost;
 using NUnit.Framework;
@@ -15,9 +17,8 @@ public abstract class SeleniumTestBase
     private SeleniumWebApplicationFactory<Program> _factory = null!;
     private IServiceScope _scope = null!;
     private IContextManager _contextManager = null!;
-    private AngularClient _angularClient = null!;
     protected WebDriver Driver = null!;
-    protected const string RootUrl = "https://localhost:44491";
+    protected const string RootUrl = "https://127.0.0.1:7275";
 
     [OneTimeSetUp]
     public void OneTimeSetUp()
@@ -25,8 +26,7 @@ public abstract class SeleniumTestBase
         _factory = new SeleniumWebApplicationFactory<Program>();
         _scope = _factory.Services.CreateScope();
         _contextManager = _scope.ServiceProvider.GetRequiredService<IContextManager>();
-        _angularClient = new AngularClient();
-        _angularClient.Start().Wait();
+        AngularBuild.Build();
         
         TestContext.Error.WriteLine(_factory.CreateClient().BaseAddress);
         
@@ -39,7 +39,6 @@ public abstract class SeleniumTestBase
         Driver.Quit();
         _scope.Dispose();
         _factory.Dispose();
-        _angularClient.Dispose();
     }
 
     [SetUp]

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using NUnit.Framework;
 using OpenQA.Selenium;
@@ -26,7 +27,37 @@ public class DropDownPrimeNG
     public void SelectByText(string text)
     {
         _select.Click();
+        _driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(5);
         FindElement(text)?.Click();
+        /*var position = DropDownPosition(text);
+        if (position > 0)
+        {
+            for (int i = 0; i < position; i++)
+            {
+                _actions.SendKeys(Keys.Down);
+            }
+
+            _driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(10);
+
+
+            _actions.SendKeys(Keys.Enter);
+        }*/
+    }
+
+    private int DropDownPosition(string text)
+    {
+        new WebDriverWait(_driver, SeleniumTestBase.DefaultTimeOut).Until(_ =>
+            _driver.FindElement(By.TagName("p-dropdownitem")));
+        _driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(5);
+
+        var elements = _select.FindElements(By.TagName("p-dropdownitem"));
+        if (elements is not null)
+        {
+            var texts = elements.Select(e => e.GetAttribute("textContent")).ToList();
+            return texts.FindIndex(t => t == text);
+        }
+
+        return -1;
     }
     
 

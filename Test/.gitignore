@@ -232,3 +232,4 @@ _Pvt_Extensions
 
 # Custom
 coverage.json
+/wwwroot/
