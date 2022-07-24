@@ -1,4 +1,4 @@
-﻿namespace DSCP;
+﻿namespace Schnitzel;
 
 public static class Util
 {

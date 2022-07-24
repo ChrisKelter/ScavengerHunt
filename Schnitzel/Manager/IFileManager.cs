@@ -1,6 +1,6 @@
 ﻿using Schnitzel.Data.Model;
 
-namespace DSCP.Manager;
+namespace Schnitzel.Manager;
 
 public interface IFileManager
 {

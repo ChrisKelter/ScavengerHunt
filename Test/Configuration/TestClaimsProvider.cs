@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Security.Claims;
-using DSCP;
+using Schnitzel;
 
 namespace Test.Authentication
 {

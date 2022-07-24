@@ -23,12 +23,7 @@ public class AuthenticationManagerTests : TestBase
     [TestCase("admin", "Passwd1!")]
     public async Task AuthenticateSuccessTest(string userName, string password)
     {
-        AuthRequestDto requestDto = new()
-        {
-            Username = userName,
-            Password = password
-        };
-
+        AuthRequestDto requestDto = new(userName, password);
         var res = await _authenticationManager.Authenticate(requestDto);
         Assert.NotNull(res.AccessToken);
         Assert.NotNull(res.RefreshToken);
@@ -39,12 +34,7 @@ public class AuthenticationManagerTests : TestBase
     [TestCase("not-existing", "Passwd2!", "user")]
     public async Task AuthenticateFailTest(string userName, string password, string type)
     {
-        AuthRequestDto requestDto = new()
-        {
-            Username = userName,
-            Password = password
-        };
-
+        AuthRequestDto requestDto = new(userName, password);
         if (type == "password")
             Assert.ThrowsAsync<AuthenticationFailedException>(async () =>
             {
@@ -65,11 +55,7 @@ public class AuthenticationManagerTests : TestBase
     [TestCase("admin", "Passwd1!")]
     public async Task RefreshTokenSuccessTest(string userName, string password)
     {
-        AuthRequestDto requestDto = new()
-        {
-            Username = userName,
-            Password = password
-        };
+        AuthRequestDto requestDto = new(userName, password);
 
         var authResult = await _authenticationManager.Authenticate(requestDto);
         Assert.NotNull(authResult);

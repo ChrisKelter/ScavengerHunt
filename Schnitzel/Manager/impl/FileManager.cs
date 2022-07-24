@@ -1,5 +1,4 @@
-﻿using DSCP.Manager;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Schnitzel.Data.Model;
 
 namespace Schnitzel.Manager.impl;

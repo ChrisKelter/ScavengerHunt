@@ -1,5 +1,4 @@
 ﻿using System;
-using DSCP.Manager;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.VisualStudio.TestPlatform.TestHost;
 using NUnit.Framework;

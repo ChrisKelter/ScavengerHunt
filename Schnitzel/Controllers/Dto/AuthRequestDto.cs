@@ -1,9 +1,4 @@
 ﻿namespace Schnitzel.Controllers.Dto;
 
-public class AuthRequestDto
-{
-    public string Username { get; set; } = null!;
-    public string Password { get; set; } = null!;
-}
-
+public record AuthRequestDto(string Username, string Password);
 public record SocialAuthRequest(string Token);

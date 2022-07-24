@@ -1,7 +1,3 @@
-﻿namespace DSCP.Controllers.DTO;
+﻿namespace Schnitzel.Controllers.Dto;
 
-public class ConfirmEmailRequest
-{
-    public string UserId { get; set; } = null!;
-    public string Token { get; set; } = null!;
-}
+public record ConfirmEmailRequest(string UserId,string Token);

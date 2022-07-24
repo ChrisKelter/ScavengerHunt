@@ -48,10 +48,10 @@ public class AuthenticationManager : IAuthenticationManager
     {
         // TODO: may renew and revoke refresh token
         return new AuthResponseDto
-        {
-            AccessToken = await _tokenManager.RefreshAccessToken(refreshToken),
-            RefreshToken = refreshToken
-        };
+        (
+            AccessToken : await _tokenManager.RefreshAccessToken(refreshToken),
+            RefreshToken : refreshToken
+        );
     }
 
     public async Task<bool> RevokeRefreshToken(string refreshToken) =>

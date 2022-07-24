@@ -2,7 +2,6 @@
 using System.Security.Authentication;
 using System.Security.Claims;
 using System.Text;
-using DSCP;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Schnitzel.Controllers.Dto;
@@ -216,11 +215,10 @@ public class TokenManager : ITokenManager
         if (!managerResult.Succeeded)
             throw new AuthenticationFailedException("Could not login user!");
 
-        return new AuthResponseDto
-        {
-            AccessToken = accessToken,
-            RefreshToken = refreshToken.Token
-        };
+        return new AuthResponseDto(
+            AccessToken: accessToken,
+            RefreshToken: refreshToken.Token
+        );
     }
     
 }

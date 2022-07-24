@@ -1,6 +1,5 @@
 ﻿using System.Text;
 using System.Text.Encodings.Web;
-using DSCP;
 using MailKit.Net.Smtp;
 using MimeKit;
 using MimeKit.Text;

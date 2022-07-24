@@ -1,4 +1,4 @@
-﻿namespace DSCP;
+﻿namespace Schnitzel;
 
 /// <summary>
 /// Claims of the JWT used
