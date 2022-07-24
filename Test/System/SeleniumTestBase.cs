@@ -27,7 +27,7 @@ public abstract class SeleniumTestBase
         _scope = _factory.Services.CreateScope();
         _contextManager = _scope.ServiceProvider.GetRequiredService<IContextManager>();
         _angularClient = new AngularClient();
-        //_angularClient.Start().Wait();
+        _angularClient.Start().Wait();
         
         TestContext.Error.WriteLine(_factory.CreateClient().BaseAddress);
         
