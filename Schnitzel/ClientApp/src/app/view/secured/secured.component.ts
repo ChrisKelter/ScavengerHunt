@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, Inject, OnInit} from '@angular/core';
 import {UserService} from "../../service/user.service";
 import {User} from "../../model/user";
 import { MenuItem } from 'primeng/api';
@@ -17,7 +17,7 @@ export class SecuredComponent implements OnInit {
   userDisplayName?: string
 
 
-  constructor(private userService: UserService, private authService: AuthenticationService, private router: Router) {
+  constructor(private userService: UserService, private authService: AuthenticationService, private router: Router, @Inject(PUBLIC_FALLBACK_PAGE_URI) private publicFallbackPageUri: string) {
     let isAdmin = false
     this.authService.isAdmin().subscribe(a =>  isAdmin = a);
     this.userItems = [
@@ -30,9 +30,9 @@ export class SecuredComponent implements OnInit {
       {
         label: 'Abmelden',
         icon: 'pi pi-fw pi-sign-out',
-        command: event => {
+        command: () => {
           this.authService.logout();
-          this.router.navigate([PUBLIC_FALLBACK_PAGE_URI]).then();
+          this.router.navigate([publicFallbackPageUri]).then();
         }
       }
     ];
