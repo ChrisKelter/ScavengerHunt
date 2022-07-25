@@ -1,0 +1,130 @@
+using System.Text;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using Schnitzel;
+using Schnitzel.Data;
+using Schnitzel.Data.Model;
+using Schnitzel.Manager;
+using Schnitzel.Manager.impl;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+builder.Services.AddScoped<IContextManager, DbContextManager>();
+builder.Services.AddScoped<IApplicationUserManager, ApplicationUserManager>();
+builder.Services.AddScoped<ITokenManager, TokenManager>();
+builder.Services.AddScoped<IAuthenticationManager, AuthenticationManager>();
+builder.Services.AddScoped<IMailManager, MailManager>();
+builder.Services.AddScoped<IFileManager, FileManager>();
+
+
+builder.Services.AddControllersWithViews();
+
+// add connection to database
+if (builder.Environment.IsDevelopment())
+{
+    builder.Services.AddDbContext<SchnitzelDbContext>(options =>
+        options.UseSqlite("Data Source=schnitzel.db"));
+}
+
+else
+{
+    var connectionString = builder.Configuration.GetConnectionString("SchnitzelContext");
+    builder.Services.AddDbContext<SchnitzelDbContext>(options =>
+    {
+        options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString));
+    });
+}
+
+// For Identity
+builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
+    .AddEntityFrameworkStores<SchnitzelDbContext>()
+    .AddDefaultTokenProviders();
+
+builder.Services.Configure<IdentityOptions>(options =>
+{
+    options.ClaimsIdentity.UserNameClaimType = JwtClaimNames.Name;
+    options.ClaimsIdentity.UserIdClaimType = JwtClaimNames.Sub;
+    options.ClaimsIdentity.RoleClaimType = JwtClaimNames.Roles;
+
+    // configure SignIn options
+    options.SignIn.RequireConfirmedEmail = true;
+});
+
+// Adding Authentication  
+builder.Services.AddAuthentication(options =>
+    {
+        options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+        options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+        options.DefaultScheme = JwtBearerDefaults.AuthenticationScheme;
+    })
+
+    // Adding Jwt Bearer  
+    .AddJwtBearer(options =>
+    {
+        options.SaveToken = true;
+        options.RequireHttpsMetadata = false;
+        options.TokenValidationParameters = new TokenValidationParameters()
+        {
+            ValidateIssuer = true,
+            ValidateAudience = true,
+            ValidAudience = builder.Configuration["AuthOptions:ValidAudience"],
+            ValidIssuer = builder.Configuration["AuthOptions:ValidIssuer"],
+            IssuerSigningKey =
+                new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["AuthOptions:Secret"]))
+        };
+    });
+
+
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+if (!app.Environment.IsDevelopment())
+{
+    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+    app.UseHsts();
+}
+
+// init mock data for database and filemanager
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    try
+    {
+        DbInitializer.Initialize(services).Wait();
+    }
+    catch (Exception e)
+    {
+        var logger = services.GetRequiredService<ILogger<Program>>();
+        logger.LogError(e, "An error occurred creating the DB");
+    }
+
+    // Initialize storage 
+    var fileManager = services.GetRequiredService<IFileManager>();
+    fileManager.InitializeStorage();
+}
+
+app.UseHttpsRedirection();
+app.UseStaticFiles();
+app.UseRouting();
+
+app.UseAuthentication();
+app.UseAuthorization();
+
+
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller}/{action=Index}/{id?}");
+
+app.MapFallbackToFile("index.html");
+;
+
+app.Run();
+
+// so we can used for testing
+// Details see: https://docs.microsoft.com/en-us/aspnet/core/migration/50-to-60-samples?view=aspnetcore-6.0
+public partial class Program
+{
+}

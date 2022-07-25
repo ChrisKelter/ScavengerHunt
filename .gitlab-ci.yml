@@ -1,0 +1,130 @@
+default:
+  image: '$CI_REGISTRY_IMAGE/ci'
+  
+  before_script:
+    - 'cd $SOURCE_CODE_PATH'
+    - 'dotnet restore --packages $NUGET_PACKAGES_DIRECTORY'
+    - 'cd ..'
+
+stages:
+  - ci
+  - build
+  - test
+  - publish
+  - deploy
+
+variables:
+  OBJECTS_DIRECTORY: 'obj'
+  NUGET_PACKAGES_DIRECTORY: '.nuget'
+  # A relative path to the source code from project repository root.
+  SOURCE_CODE_PATH: 'Schnitzel/'
+  TEST_PATH: 'Test/'
+  CLIENT_PATH: 'Schnitzel/ClientApp/'
+  PUBLISH_PATH: 'app/publish'
+  CI_DOCKER_PATH: 'CI'
+
+cache:
+  # Per-stage and per-branch caching.
+  key: "$CI_JOB_STAGE-$CI_COMMIT_REF_SLUG"
+  paths:
+    # 1) Main JSON file holding information about package dependency tree, packages versions,
+    # frameworks etc. It also holds information where to the dependencies were restored.
+    - '$SOURCE_CODE_PATH$OBJECTS_DIRECTORY/project.assets.json'
+    # 2) Other NuGet and MSBuild related files. Also needed.
+    - '$SOURCE_CODE_PATH$OBJECTS_DIRECTORY/*.csproj.nuget.*'
+    # 3) Path to the directory where restored dependencies are kept.
+    - '$NUGET_PACKAGES_DIRECTORY'
+
+
+image-build:
+  stage: ci
+  image: docker:19.03.4
+  
+  before_script:
+    - 'docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY'
+    - 'cd $CI_DOCKER_PATH'
+  script:
+    - 'docker build -t $CI_REGISTRY_IMAGE/ci 
+        --build-arg HTTPS_PROXY="$HTTPS_PROXY" 
+        --build-arg https_proxy="$HTTPS_PROXY" 
+        --build-arg HTTP_PROXY="$HTTP_PROXY" 
+        --build-arg http_proxy="$HTTP_PROXY" 
+        --build-arg no_proxy="$no_proxy" 
+        .'
+    - 'docker push $CI_REGISTRY_IMAGE/ci'
+  only:
+    changes:
+      - $CI_DOCKER_PATH/**/*
+
+
+dotnet-build:
+  stage: build
+  before_script:
+    - 'cd $SOURCE_CODE_PATH'
+  script:
+    - 'dotnet build'
+
+node-build:
+  stage: build
+  before_script:
+    - 'cd $CLIENT_PATH'
+  script:
+    - 'npm audit --production'
+    - 'npm ci'
+    - 'npm run lint'
+    - 'npm run build'
+
+dotnet-test:
+  stage: test
+  coverage: '/\| Total[^|]*\|[^|]*\s+([\d\.]+)/'
+  before_script:
+    - 'cd $TEST_PATH'
+  # Run the tests after successful build
+  script:
+    - 'dotnet test /p:CollectCoverage=true --filter "FullyQualifiedName~Test.Integration|FullyQualifiedName~Test.Unit"'
+  needs: [dotnet-build]
+  only:
+    changes:
+      - '$SOURCE_CODE_PATH**/*'
+
+dotnet-publish:
+  stage: publish
+  before_script:
+    - 'cd $SOURCE_CODE_PATH'
+  script:
+    - 'dotnet publish "Schnitzel.csproj" -c Release -o ../$PUBLISH_PATH'
+  artifacts:
+    paths:
+      - '$PUBLISH_PATH'
+  needs: [dotnet-build, node-build]
+  only:
+    - main
+
+
+docker-publish:
+  # Publish the project as docker image to the gitlab registry
+  stage: publish
+  image: docker:19.03.4
+  before_script:
+    - 'docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY'
+  script:
+    - 'docker build -t $CI_REGISTRY_IMAGE .'
+    - 'docker push $CI_REGISTRY_IMAGE'
+  needs: [dotnet-publish]
+  only:
+    - main
+
+deploy:
+  stage: deploy
+  before_script:
+    - mkdir -p ~/.ssh
+    - echo "${SSH_SCHNITZEL_DEPLOY}" > ~/.ssh/id_rsa
+    - chmod 700 ~/.ssh/id_rsa
+    - eval "$(ssh-agent -s)"
+    - ssh-add ~/.ssh/id_rsa
+    - echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
+  script:
+    - 'ssh schnitzel@binaryibk.at "./reload_container.sh && exit"'
+  needs: [docker-publish]
+  only:
+    - main
