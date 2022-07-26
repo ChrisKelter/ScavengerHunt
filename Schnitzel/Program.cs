@@ -3,7 +3,9 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi.Models;
 using Schnitzel;
+using Schnitzel.Controllers;
 using Schnitzel.Data;
 using Schnitzel.Data.Model;
 using Schnitzel.Manager;
@@ -18,6 +20,7 @@ builder.Services.AddScoped<ITokenManager, TokenManager>();
 builder.Services.AddScoped<IAuthenticationManager, AuthenticationManager>();
 builder.Services.AddScoped<IMailManager, MailManager>();
 builder.Services.AddScoped<IFileManager, FileManager>();
+builder.Services.AddScoped<ITeamManager, TeamManager>();
 
 
 builder.Services.AddControllersWithViews();
@@ -27,6 +30,31 @@ if (builder.Environment.IsDevelopment())
 {
     builder.Services.AddDbContext<SchnitzelDbContext>(options =>
         options.UseSqlite("Data Source=schnitzel.db"));
+    builder.Services.AddSwaggerGen(options =>
+        {
+            var jwtSecurityScheme = new OpenApiSecurityScheme
+            {
+                Scheme = "bearer",
+                BearerFormat = "JWT",
+                Name = "JWT Authentication",
+                In = ParameterLocation.Header,
+                Type = SecuritySchemeType.Http,
+
+                Reference = new OpenApiReference
+                {
+                    Id = JwtBearerDefaults.AuthenticationScheme,
+                    Type = ReferenceType.SecurityScheme
+                }
+            };
+
+            options.AddSecurityDefinition(jwtSecurityScheme.Reference.Id, jwtSecurityScheme);
+
+             options.AddSecurityRequirement(new OpenApiSecurityRequirement
+             {
+                 { jwtSecurityScheme, Array.Empty<string>() }
+             });
+        }
+    );
 }
 
 else
@@ -87,6 +115,12 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+
 // init mock data for database and filemanager
 using (var scope = app.Services.CreateScope())
 {
@@ -119,7 +153,6 @@ app.MapControllerRoute(
     pattern: "{controller}/{action=Index}/{id?}");
 
 app.MapFallbackToFile("index.html");
-;
 
 app.Run();
 

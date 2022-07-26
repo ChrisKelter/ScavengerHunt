@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Identity;
+using Schnitzel.Controllers;
 
 namespace Schnitzel.Data.Model;
 
@@ -30,6 +31,8 @@ public class ApplicationUser : IdentityUser
     public override string ToString() => $"{UserName} ({Id})";
     
     public List<RefreshToken> RefreshTokens { get; set; } = null!;
+
+    public Team? Team {get; set;}
     
     public override bool Equals(object? obj)
     {
