@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import {NgModule} from '@angular/core';
 import {UserRole} from "./model/userRole";
 import {RouterModule, Routes} from "@angular/router";
 import {AccessDeniedComponent} from "./view/error/access-denied/access-denied.component";
@@ -12,8 +12,7 @@ import {RegisterComponent} from "./view/public/register/register.component";
 import {ConfirmEmailComponent} from "./view/public/confirm-email/confirm-email.component";
 import {PasswordResetComponent} from "./view/public/password-reset/password-reset.component";
 import {UserManagementComponent} from "./view/admin/user-management/user-management.component";
-
-
+import {WelcomeComponent} from "./view/secured/welcome/welcome.component";
 
 
 const adminRoles: UserRole[] = [
@@ -26,12 +25,28 @@ const userRoles: UserRole[] = [
 ]
 
 const routes: Routes = [
-  {path: 'secured', component: SecuredComponent, canActivate: [ProtectedGuard], canActivateChild: [ProtectedGuard], children: [
-
-    ]},
-  {path: 'admin', component: AdminComponent, canActivate: [ProtectedRoleGuard], canActivateChild:[ProtectedRoleGuard], data: {roles: adminRoles}, children: [
+  {
+    path: 'secured',
+    component: SecuredComponent,
+    canActivate: [ProtectedGuard],
+    canActivateChild: [ProtectedGuard],
+    children: [
+      {path: '', component: WelcomeComponent},
+      {path: 'welcome', component: WelcomeComponent},
+    ]
+  },
+  {
+    path: 'admin',
+    component: AdminComponent,
+    canActivate: [ProtectedRoleGuard],
+    canActivateChild: [ProtectedRoleGuard],
+    data: {roles: adminRoles},
+    children: [
+      {path: '', component: UserManagementComponent},
       {path: 'user', component: UserManagementComponent, data: {roles: adminRoles}},
-    ]},
+
+    ]
+  },
   {path: 'login', component: LoginComponent, canActivate: [PublicGuard]},
   {path: 'register', component: RegisterComponent},
   {path: 'confirm-email', component: ConfirmEmailComponent},
@@ -40,7 +55,7 @@ const routes: Routes = [
   {path: 'reset-password/:id/:token', component: PasswordResetComponent},
   {path: 'access-denied', component: AccessDeniedComponent},
   {path: 'not-found', component: NotFoundComponent},
-  { path: '',   redirectTo: '/secured', pathMatch: 'full' },
+  {path: '', redirectTo: '/secured', pathMatch: 'full'},
   {path: '**', redirectTo: 'not-found'}  // all paths which are not defined redirect to not found page
 ];
 
@@ -48,4 +63,5 @@ const routes: Routes = [
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {
+}

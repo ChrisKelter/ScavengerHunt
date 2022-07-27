@@ -14,3 +14,6 @@ public record TeamResponseDto(string TeamName, string TeamId, string AccessCode,
     {
     }
 }
+
+public record TeamCreateRequest(string Name);
+public record TeamJoinRequest(string AccessCode);

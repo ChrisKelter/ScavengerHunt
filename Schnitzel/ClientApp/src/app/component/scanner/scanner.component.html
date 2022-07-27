@@ -1,0 +1,5 @@
+<p-dialog #dialog [header]="header" [(visible)]="isScanning" position="bottom"
+          [draggable]="false" [modal]="true" [dismissableMask]="true" [style]="{width:'100vw'}">
+  <zxing-scanner [enable]="isScanning" [formats]="formats" [style]="{height:'100% !important'}"
+                 (scanSuccess)="scanSuccess($event)"></zxing-scanner>
+</p-dialog>

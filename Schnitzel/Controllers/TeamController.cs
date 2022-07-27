@@ -20,7 +20,7 @@ public class TeamController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<TeamResponseDto?>> Get()
+    public async Task<ActionResult<TeamResponseDto?>> Current()
     {
         var user = await _userManager.RequireCurrentUser(User);
         var team = await _teamManager.Load(user);
@@ -28,18 +28,18 @@ public class TeamController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<ActionResult<TeamResponseDto>> Create(string teamName)
+    public async Task<ActionResult<TeamResponseDto>> Create(TeamCreateRequest request)
     {
         var user = await _userManager.RequireCurrentUser(User);
-        var team = await _teamManager.Create(teamName, user);
+        var team = await _teamManager.Create(request.Name, user);
         return team != null ? new TeamResponseDto(team) : BadRequest("Team already exists");
     }
 
     [HttpPut]
-    public async Task<ActionResult<TeamResponseDto>> Join(string accessCode)
+    public async Task<ActionResult<TeamResponseDto>> Join(TeamJoinRequest request)
     {
         var user = await _userManager.RequireCurrentUser(User);
-        var team = await _teamManager.Join(accessCode, user);
+        var team = await _teamManager.Join(request.AccessCode, user);
         return team != null ? new TeamResponseDto(team) : BadRequest("Invalid access code");
     }
 

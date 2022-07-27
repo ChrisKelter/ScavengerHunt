@@ -38,6 +38,10 @@ import {AuthenticationService} from "./authentication/authentication.service";
 import {AvatarModule} from "primeng/avatar";
 import {MenuModule} from "primeng/menu";
 import { MenuComponent } from './component/menu/menu.component';
+import {ScannerComponent} from "./component/scanner/scanner.component";
+import {ZXingScannerModule} from "@zxing/ngx-scanner";
+import {WelcomeComponent} from "./view/secured/welcome/welcome.component";
+import {PanelModule} from "primeng/panel";
 
 @NgModule({
   declarations: [
@@ -52,6 +56,8 @@ import { MenuComponent } from './component/menu/menu.component';
     ConfirmEmailComponent,
     UserManagementComponent,
     MenuComponent,
+    ScannerComponent,
+    WelcomeComponent
   ],
   imports: [
     BrowserAnimationsModule,
@@ -80,7 +86,9 @@ import { MenuComponent } from './component/menu/menu.component';
     MultiSelectModule,
     AuthModule,
     AvatarModule,
-    MenuModule
+    MenuModule,
+    ZXingScannerModule,
+    PanelModule,
   ],
   providers: [
     {provide: PROTECTED_FALLBACK_PAGE_URI, useValue: '/secured'},

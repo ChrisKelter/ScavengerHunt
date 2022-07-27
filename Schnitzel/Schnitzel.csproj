@@ -30,6 +30,7 @@
     </ItemGroup>
 
     <ItemGroup>
+      <Folder Include="ClientApp\src\app\component\team" />
       <Folder Include="ClientApp\src\app\view\public" />
     </ItemGroup>
 
