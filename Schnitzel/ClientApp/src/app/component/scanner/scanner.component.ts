@@ -10,7 +10,7 @@ export class ScannerComponent {
   isScanning = false;
   formats = [BarcodeFormat.QR_CODE];
   @Input() header = "";
-  @Output() onSuccess: EventEmitter<string> = new EventEmitter<string>()
+  @Output() success: EventEmitter<string> = new EventEmitter<string>()
 
 
   start(): void {
@@ -19,7 +19,7 @@ export class ScannerComponent {
 
   scanSuccess(code: string) {
     this.isScanning = false
-    this.onSuccess.emit(code)
+    this.success.emit(code)
   }
 }
 
