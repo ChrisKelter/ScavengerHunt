@@ -1,6 +1,4 @@
-﻿import {UserRole} from "./userRole";
-import {GenderType} from "./generType";
-
+﻿
 export class Team {
   constructor(
     public id: string,

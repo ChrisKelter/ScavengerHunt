@@ -16,6 +16,11 @@ public class SchnitzelDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<RefreshToken> RefreshTokens { get; set; } = null!;
     public DbSet<FileData> FileData { get; set; } = null!;
     public DbSet<Team> Team { get; set; } = null!;
+    public DbSet<Configuration> Configuration { get; set; } = null!;
+    public DbSet<Place> Place { get; set; } = null!;
+    public DbSet<PlaceCapture> PlaceCapture { get; set; } = null!;
+    public DbSet<PlacePoints> PlacePoints { get; set; } = null!;
+    public DbSet<Subject> Subject { get; set; } = null!;
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -37,6 +42,7 @@ public class SchnitzelDbContext : IdentityDbContext<ApplicationUser>
             .WithOne(r => r.User)
             .OnDelete(DeleteBehavior.Cascade);
 
+        // hasMany and With One is normally not needed EF can determine it on the fly
         modelBuilder.Entity<Team>(builder =>
         {
             builder
@@ -47,7 +53,11 @@ public class SchnitzelDbContext : IdentityDbContext<ApplicationUser>
                 .WithOne(u => u.Team)
                 .OnDelete(DeleteBehavior.NoAction);
         });
-
+/*
+        modelBuilder.Entity<Place>()
+            .HasOne(p => p.Subject)
+            .WithMany(s => s.Places);
+*/
         base.OnModelCreating(modelBuilder);
     }
 }

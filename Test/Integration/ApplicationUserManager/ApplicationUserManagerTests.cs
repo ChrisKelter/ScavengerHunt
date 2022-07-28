@@ -136,7 +136,7 @@ public class ApplicationUserManagerTests : TestBase
     {
         get
         {
-            yield return new TestCaseData(new ApplicationUser(){Id = "new-id", UserName = "new", FirstName = "New", LastName = "new", Gender = GenderType.Female, Email = "test@not.at"});
+            yield return new TestCaseData(new ApplicationUser(){Id = "new-id", UserName = "new", FirstName = "New", LastName = "new", Email = "test@not.at"});
         }
     }
     
@@ -144,7 +144,7 @@ public class ApplicationUserManagerTests : TestBase
     {
         get
         {
-            yield return new TestCaseData(new ApplicationUser(){Id = "new-id", UserName = "new", FirstName = "New", LastName = "new", Gender = GenderType.Female, Email = "test@not.at"}, "Passwd1!");
+            yield return new TestCaseData(new ApplicationUser(){Id = "new-id", UserName = "new", FirstName = "New", LastName = "new", Email = "test@not.at"}, "Passwd1!");
         }
     }
     

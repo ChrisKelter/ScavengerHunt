@@ -13,11 +13,7 @@ public class ApplicationUser : IdentityUser
     public string FirstName { get; set; } = null!;
     /// <value>Gets and Sets the LastName</value>
     public string LastName { get; set; } = null!;
-    /// <value>Gets and Sets the Gender</value>
-    public GenderType Gender { get; set; } = GenderType.NotSpecified;
-    /// <value>Gets and Sets the Birthday</value>
-    public DateOnly Birthday { get; set; }
-     /// <value>Gets and Sets the time of the creation of the user</value>
+    /// <value>Gets and Sets the time of the creation of the user</value>
     public DateTime CreateObjectDateTime { get; set; } = DateTime.Now;
     /// <value>Gets and Sets the time of the last update of the user</value>
     public DateTime UpdateObjectDateTime { get; set; } = DateTime.Now;
@@ -33,6 +29,7 @@ public class ApplicationUser : IdentityUser
     public List<RefreshToken> RefreshTokens { get; set; } = null!;
 
     public Team? Team {get; set;}
+    public Subject? Subject { get; set; }
     
     public override bool Equals(object? obj)
     {

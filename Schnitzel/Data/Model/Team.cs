@@ -12,6 +12,7 @@ public class Team
 
     public string Name { get; set; } = "";
     public List<ApplicationUser> Members { get; set; } = new();
+    public Subject Subject { get; set; } = new();
     public string AccessCode { get; set; } = "";
 
     public TeamStatus Status { get; set; } = TeamStatus.Lobby;

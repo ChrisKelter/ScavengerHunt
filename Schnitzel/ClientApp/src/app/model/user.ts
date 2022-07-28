@@ -1,5 +1,4 @@
 ﻿import {UserRole} from "./userRole";
-import {GenderType} from "./generType";
 
 export class User {
   constructor(
@@ -9,7 +8,6 @@ export class User {
     public lastName: string,
     public roles: UserRole[],
     public email: string,
-    public gender: GenderType,
     public password?: string,
     public emailConfirmed?: boolean
   ) {

@@ -13,7 +13,6 @@ import {UserRole} from "../../../model/userRole";
 import {UserService} from "../../../service/user.service";
 import {ConfirmationService, MessageService} from "primeng/api";
 import {CustomValidators} from "../../../util/CustomValidators";
-import {GenderType} from "../../../model/generType";
 
 @Component({
   selector: 'app-user-management',
@@ -53,7 +52,6 @@ export class UserManagementComponent implements OnInit {
       password: [undefined, [Validators.pattern(passwordStrength)]],
       passwordConfirm: [undefined],
       email: [undefined, [Validators.required, Validators.email]],
-      gender: [undefined, Validators.required]
     }, controlOptions)
   }
 
@@ -209,23 +207,8 @@ export class UserManagementComponent implements OnInit {
     )
   }
 
-  public getGenderByNumber(gender: GenderType): string {
-    return GenderType[gender]
-  }
-
   get currentUsername(): string | undefined {
     return this.user?.userName;
-  }
-
-  get GenderTypes() {
-    return Object.entries(GenderType)
-      .filter(value => isNaN(Number(value[0])))
-      .map(value => {
-        return {
-          content: value[1],
-          name: value[0]
-        }
-      });
   }
 
   get UserNameValidators(): AsyncValidatorFn {

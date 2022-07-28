@@ -18,7 +18,7 @@ public class ConfirmEmailTest : SeleniumTestBase
     {
         Driver.Navigate().GoToUrl(_registerUrl);
         RegistrationPage registrationPage = new RegistrationPage(Driver, RootUrl);
-        registrationPage.Register("username", "firstname", "lastname", "dscp.test-receiver@kelter.at", "Male", "Passwd1!", "Passwd1!");
+        registrationPage.Register("username", "firstname", "lastname", "dscp.test-receiver@kelter.at", "Passwd1!", "Passwd1!");
         
         registrationPage.WaitForRegisterSuccessMessage();
         Assert.IsTrue(registrationPage.RegisterSuccessMessageDisplayed);
