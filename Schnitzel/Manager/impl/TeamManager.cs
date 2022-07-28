@@ -18,7 +18,11 @@ class TeamManager : ITeamManager
 
     public async Task<Team?> Create(string teamName, ApplicationUser creator)
     {
-        var team = new Team(teamName, GenerateUniqueAccessCode());
+        var team = new Team
+        {
+            Name = teamName, 
+            AccessCode = GenerateUniqueAccessCode()
+        };
         team.Members.Add(creator);
 
         var result = await _contextManager.Create(team);

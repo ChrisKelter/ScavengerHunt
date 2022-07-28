@@ -1,3 +1,5 @@
+using Schnitzel.Data.Model;
+
 namespace Schnitzel.Controllers.Dto;
 
 public record TeamResponseDto(string TeamName, string TeamId, string AccessCode, List<string> Members)
