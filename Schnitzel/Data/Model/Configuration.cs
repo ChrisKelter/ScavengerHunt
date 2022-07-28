@@ -9,5 +9,6 @@ public class Configuration
     public int MinPoints { get; set; }
     public int MaxPoints { get; set; }
     public int DifferencePoints { get; set; }
-    public string InactiveChallangeText = "";
+    public string InactiveChallengeText = "";
+    public DateTime UpdateObjectDateTime { get; set; } = DateTime.Now; 
 }
