@@ -25,6 +25,7 @@ builder.Services.AddScoped<ISubjectManager, SubjectManager>();
 builder.Services.AddScoped<IPlaceManager, PlaceManager>();
 builder.Services.AddScoped<IConfigurationManager, ConfigurationManager>();
 builder.Services.AddScoped<IPlacePointsManager, PlacePointsManager>();
+builder.Services.AddScoped<IPlaceCaptureManager, PlaceCaptureManager>();
 
 
 builder.Services.AddControllersWithViews();

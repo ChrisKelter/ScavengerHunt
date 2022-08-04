@@ -19,25 +19,34 @@ public class PlacePointsManager : IPlacePointsManager
     public async Task<ManagerResult> Update(PlacePoints placePoints)
     {
         if (! await Exists(placePoints.Place)) return ManagerResult.Failed("There exists no entry for this place");
-        return await _contextManager.Update(placePoints);
+        
+        var configuration = await _configurationManager.Load();
+        if (configuration is null) return ManagerResult.Failed("Failed to load configuration to create place point entry");
+
+        if (placePoints.Points > configuration.MinPoints)
+        {
+            placePoints.Points = Math.Max(configuration.MinPoints, placePoints.Points - configuration.DifferencePoints);
+            return await _contextManager.Update(placePoints);
+        }
+        
+        return ManagerResult.Success;
     }
 
     public async Task<ManagerResult> Create(Place place)
     {
+        if (place.UniquePoints > 0) return ManagerResult.Failed("Place with unique points is not allowed to have place points");
+        
         if (await Exists(place)) return ManagerResult.Failed("Entry does already exist for this place");
         var points = place.UniquePoints;
 
-        if (points == 0)
-        {
-            var configuration = await _configurationManager.Load();
-            if (configuration is null) return ManagerResult.Failed("Failed to load configuration to create place point entry");
-            points = configuration.MaxPoints;
-        }
-        
+        var configuration = await _configurationManager.Load();
+        if (configuration is null)
+            return ManagerResult.Failed("Failed to load configuration to create place point entry");
+
         var placePoints = new PlacePoints()
         {
             Place = place,
-            Points = points
+            Points = configuration.MaxPoints
         };
         return await _contextManager.Create(placePoints);
     }
