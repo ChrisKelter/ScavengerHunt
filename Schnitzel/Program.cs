@@ -5,7 +5,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using Schnitzel;
-using Schnitzel.Controllers;
 using Schnitzel.Data;
 using Schnitzel.Data.Model;
 using Schnitzel.Manager;
@@ -25,6 +24,7 @@ builder.Services.AddScoped<ITeamManager, TeamManager>();
 builder.Services.AddScoped<ISubjectManager, SubjectManager>();
 builder.Services.AddScoped<IPlaceManager, PlaceManager>();
 builder.Services.AddScoped<IConfigurationManager, ConfigurationManager>();
+builder.Services.AddScoped<IPlacePointsManager, PlacePointsManager>();
 
 
 builder.Services.AddControllersWithViews();

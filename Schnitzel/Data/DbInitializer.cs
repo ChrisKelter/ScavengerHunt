@@ -23,6 +23,7 @@ public class DbInitializer
         var subjectManager = services.GetRequiredService<ISubjectManager>();
         var placeManager = services.GetRequiredService<IPlaceManager>();
         var configurationManager = services.GetRequiredService<IConfigurationManager>();
+        var placePointManager = services.GetRequiredService<IPlacePointsManager>();
 
         await context.Database.EnsureDeletedAsync();
         await context.Database.EnsureCreatedAsync();
@@ -86,8 +87,10 @@ public class DbInitializer
         await subjectManager.Create(lehramt);
         
         // Create places
-        await placeManager.Create(new Place() { Name = "Place for all" });
-        await placeManager.Create(new Place() { Name = "Place for all with unique points", UniquePoints = 5 });
+        var placeForAll = new Place() { Name = "Place for all" };
+        var placeForAllUniquePoints = new Place() { Name = "Place for all with unique points", UniquePoints = 5 };
+        await placeManager.Create(placeForAll);
+        await placeManager.Create(placeForAllUniquePoints);
         await placeManager.Create(new Place() { Name = "Place for Math", Subject = mathematik });
         await placeManager.Create(new Place() { Name = "Place for Informatik", Subject = informatik });
         await placeManager.Create(new Place() { Name = "Place for Physik", Subject = physik });
@@ -96,6 +99,10 @@ public class DbInitializer
         // Create default configuration with loading
         var config = await configurationManager.Load();
         if (config is null) logger.LogInformation("Configuration could not be created and loaded");
+        
+        // create one default place point for the place for all without unique points
+        await placePointManager.Create(placeForAll);
+        await placePointManager.Create(placeForAllUniquePoints);
     }
     
     /// <summary>

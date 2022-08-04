@@ -54,6 +54,11 @@ public class SchnitzelDbContext : IdentityDbContext<ApplicationUser>
                 .WithOne(u => u.Team)
                 .OnDelete(DeleteBehavior.NoAction);
         });
+
+        modelBuilder.Entity<Place>()
+            .HasOne(p => p.PlacePoints)
+            .WithOne(p => p.Place)
+            .HasForeignKey<PlacePoints>(b => b.PlaceId);
 /*
         modelBuilder.Entity<Place>()
             .HasOne(p => p.Subject)
