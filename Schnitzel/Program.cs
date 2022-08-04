@@ -10,6 +10,7 @@ using Schnitzel.Data;
 using Schnitzel.Data.Model;
 using Schnitzel.Manager;
 using Schnitzel.Manager.impl;
+using ConfigurationManager = Schnitzel.Manager.impl.ConfigurationManager;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,6 +23,8 @@ builder.Services.AddScoped<IMailManager, MailManager>();
 builder.Services.AddScoped<IFileManager, FileManager>();
 builder.Services.AddScoped<ITeamManager, TeamManager>();
 builder.Services.AddScoped<ISubjectManager, SubjectManager>();
+builder.Services.AddScoped<IPlaceManager, PlaceManager>();
+builder.Services.AddScoped<IConfigurationManager, ConfigurationManager>();
 
 
 builder.Services.AddControllersWithViews();

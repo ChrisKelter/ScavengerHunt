@@ -12,6 +12,7 @@ public class Place : ITrackingEntity
     public Coordinates Coordinates { get; set; } = new();
     public Subject? Subject { get; set; } = null;
     public int UniquePoints { get; set; }
+    public PlacePoints? PlacePoints { get; set; } = null;
     public DateTime CreateObjectDateTime { get; set; } = DateTime.Now;
     public DateTime UpdateObjectDateTime { get; set; } = DateTime.Now; 
 }

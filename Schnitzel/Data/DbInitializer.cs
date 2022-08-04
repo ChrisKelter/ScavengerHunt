@@ -21,6 +21,8 @@ public class DbInitializer
         var userManager = services.GetRequiredService<IApplicationUserManager>();
         var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
         var subjectManager = services.GetRequiredService<ISubjectManager>();
+        var placeManager = services.GetRequiredService<IPlaceManager>();
+        var configurationManager = services.GetRequiredService<IConfigurationManager>();
 
         await context.Database.EnsureDeletedAsync();
         await context.Database.EnsureCreatedAsync();
@@ -74,11 +76,26 @@ public class DbInitializer
         if (!addSusi.Succeeded) logger.LogInformation("Could not add susi, user may already exist");
 
         // Create Subjects
-        await subjectManager.Create(new Subject() { Name = "Mathematik" });
-        await subjectManager.Create(new Subject() { Name = "Informatik" });
-        await subjectManager.Create(new Subject() { Name = "Physik" });
-        await subjectManager.Create(new Subject() { Name = "Lehramt" });
-
+        var mathematik = new Subject() { Name = "Mathematik" };
+        var informatik = new Subject() { Name = "Informatik" };
+        var physik = new Subject() { Name = "Physik" };
+        var lehramt = new Subject() { Name = "Lehramt" };
+        await subjectManager.Create(mathematik);
+        await subjectManager.Create(informatik);
+        await subjectManager.Create(physik);
+        await subjectManager.Create(lehramt);
+        
+        // Create places
+        await placeManager.Create(new Place() { Name = "Place for all" });
+        await placeManager.Create(new Place() { Name = "Place for all with unique points", UniquePoints = 5 });
+        await placeManager.Create(new Place() { Name = "Place for Math", Subject = mathematik });
+        await placeManager.Create(new Place() { Name = "Place for Informatik", Subject = informatik });
+        await placeManager.Create(new Place() { Name = "Place for Physik", Subject = physik });
+        await placeManager.Create(new Place() { Name = "Place for Lehramt", Subject = lehramt });
+        
+        // Create default configuration with loading
+        var config = await configurationManager.Load();
+        if (config is null) logger.LogInformation("Configuration could not be created and loaded");
     }
     
     /// <summary>
