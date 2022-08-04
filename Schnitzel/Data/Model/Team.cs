@@ -5,7 +5,7 @@ namespace Schnitzel.Data.Model;
 
 [Index(nameof(Name), IsUnique = true)]
 [Index(nameof(AccessCode), IsUnique = true)]
-public class Team
+public class Team : ITrackingEntity
 {
     [Key] 
     public string Id { get; set; } = Guid.NewGuid().ToString();
@@ -16,5 +16,7 @@ public class Team
     public string AccessCode { get; set; } = "";
 
     public TeamStatus Status { get; set; } = TeamStatus.Lobby;
+    public DateTime CreateObjectDateTime { get; set; } = DateTime.Now;
+    public DateTime UpdateObjectDateTime { get; set; } = DateTime.Now; 
     
 }

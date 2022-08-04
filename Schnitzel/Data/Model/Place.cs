@@ -2,7 +2,7 @@
 
 namespace Schnitzel.Data.Model;
 
-public class Place
+public class Place : ITrackingEntity
 {
     [Key]
     public string Id { get; set; } = Guid.NewGuid().ToString();
@@ -12,4 +12,6 @@ public class Place
     public Coordinates Coordinates { get; set; } = new();
     public Subject? Subject { get; set; } = null;
     public int UniquePoints { get; set; }
+    public DateTime CreateObjectDateTime { get; set; } = DateTime.Now;
+    public DateTime UpdateObjectDateTime { get; set; } = DateTime.Now; 
 }

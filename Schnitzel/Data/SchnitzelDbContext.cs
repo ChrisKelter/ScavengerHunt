@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using Schnitzel.Controllers;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Schnitzel.Data.Model;
 
 namespace Schnitzel.Data;
@@ -10,6 +10,7 @@ public class SchnitzelDbContext : IdentityDbContext<ApplicationUser>
     public SchnitzelDbContext(DbContextOptions<SchnitzelDbContext> options)
         : base(options)
     {
+        ChangeTracker.StateChanged += OnEntityStateChanged;
     }
 
     // Add DbSet of models here
@@ -59,5 +60,25 @@ public class SchnitzelDbContext : IdentityDbContext<ApplicationUser>
             .WithMany(s => s.Places);
 */
         base.OnModelCreating(modelBuilder);
+    }
+    
+    /// <summary>
+    /// Automatically sets the CreateObjectDateTime and/or UpdateObjectDateTime for ITrackingEntity
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    private static void OnEntityStateChanged(object? sender, EntityStateChangedEventArgs e)
+    {
+        if (e.Entry.Entity is not ITrackingEntity entity) return;
+        switch (e.NewState)
+        {
+            case EntityState.Modified:
+                entity.UpdateObjectDateTime = DateTime.Now;
+                break;
+            case EntityState.Added:
+                entity.CreateObjectDateTime = DateTime.Now;
+                entity.UpdateObjectDateTime = DateTime.Now;
+                break;
+        }
     }
 }

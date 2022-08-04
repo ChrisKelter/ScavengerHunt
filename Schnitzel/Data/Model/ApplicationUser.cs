@@ -7,7 +7,7 @@ namespace Schnitzel.Data.Model;
 /// User entity which contains all relevant information about the user.
 /// This Class extends the IdentityUser entity from the .net framework
 /// </summary>
-public class ApplicationUser : IdentityUser
+public class ApplicationUser : IdentityUser, ITrackingEntity
 {
     /// <value>Gets and Sets the FirstName</value>
     public string FirstName { get; set; } = null!;

@@ -2,7 +2,7 @@
 
 namespace Schnitzel.Data.Model;
 
-public class Configuration
+public class Configuration : ITrackingEntity
 {
     [Key] public string Id { get; set; } = Guid.NewGuid().ToString();
     public bool Active { get; set; } = false;
@@ -10,5 +10,6 @@ public class Configuration
     public int MaxPoints { get; set; }
     public int DifferencePoints { get; set; }
     public string InactiveChallengeText = "";
+    public DateTime CreateObjectDateTime { get; set; } = DateTime.Now;
     public DateTime UpdateObjectDateTime { get; set; } = DateTime.Now; 
 }
