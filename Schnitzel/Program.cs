@@ -21,6 +21,7 @@ builder.Services.AddScoped<IAuthenticationManager, AuthenticationManager>();
 builder.Services.AddScoped<IMailManager, MailManager>();
 builder.Services.AddScoped<IFileManager, FileManager>();
 builder.Services.AddScoped<ITeamManager, TeamManager>();
+builder.Services.AddScoped<ISubjectManager, SubjectManager>();
 
 
 builder.Services.AddControllersWithViews();

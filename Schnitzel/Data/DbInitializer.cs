@@ -20,6 +20,7 @@ public class DbInitializer
         var logger = services.GetRequiredService<ILogger<DbInitializer>>();
         var userManager = services.GetRequiredService<IApplicationUserManager>();
         var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
+        var subjectManager = services.GetRequiredService<ISubjectManager>();
 
         await context.Database.EnsureDeletedAsync();
         await context.Database.EnsureCreatedAsync();
@@ -72,8 +73,12 @@ public class DbInitializer
         }, password);
         if (!addSusi.Succeeded) logger.LogInformation("Could not add susi, user may already exist");
 
-        // Add other data here
-        
+        // Create Subjects
+        await subjectManager.Create(new Subject() { Name = "Mathematik" });
+        await subjectManager.Create(new Subject() { Name = "Informatik" });
+        await subjectManager.Create(new Subject() { Name = "Physik" });
+        await subjectManager.Create(new Subject() { Name = "Lehramt" });
+
     }
     
     /// <summary>
