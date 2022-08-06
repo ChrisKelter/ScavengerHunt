@@ -14,7 +14,7 @@ public class SubjectManager : ISubjectManager
     
     public async Task<Subject?> Load(string id)
     {
-        return await _contextManager.DbContext.Subject.FirstAsync(e => e.Id == id);
+        return await _contextManager.DbContext.Subject.FirstOrDefaultAsync(e => e.Id == id);
     }
 
     public async Task<bool> Exists(string name)

@@ -14,7 +14,7 @@ public class PlaceManager : IPlaceManager
     
     public async Task<Place?> Load(string id)
     {
-        return  await _contextManager.DbContext.Place.FirstAsync(e => e.Id == id);
+        return  await _contextManager.DbContext.Place.FirstOrDefaultAsync(e => e.Id == id);
     }
 
     public async Task<ManagerResult> Create(Place place)

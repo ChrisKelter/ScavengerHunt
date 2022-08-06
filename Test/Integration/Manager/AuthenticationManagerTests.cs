@@ -14,7 +14,7 @@ public class AuthenticationManagerTests : TestBase
     private IConfiguration _configuration = null!;
     
     [SetUp]
-    public void SetupUserManagerTests()
+    public void SetupManagerTest()
     {
         _authenticationManager = Scope.ServiceProvider.GetRequiredService<IAuthenticationManager>();
         _configuration = Scope.ServiceProvider.GetRequiredService<IConfiguration>();

@@ -11,7 +11,7 @@ public class ConfigurationManagerTest : TestBase
     private IConfigurationManager _configurationManager = null!;
     private IContextManager _contextManager = null!;
     [SetUp]
-    public void SetupUserManagerTests()
+    public void SetupManagerTest()
     {
         _configurationManager = Scope.ServiceProvider.GetRequiredService<IConfigurationManager>();
         _contextManager = Scope.ServiceProvider.GetRequiredService<IContextManager>();

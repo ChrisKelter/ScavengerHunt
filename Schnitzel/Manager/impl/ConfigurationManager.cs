@@ -14,7 +14,7 @@ public class ConfigurationManager : IConfigurationManager
     
     public async Task<Configuration?> Load()
     {
-        if (await Exists()) return await _contextManager.DbContext.Configuration.FirstAsync();
+        if (await Exists()) return await _contextManager.DbContext.Configuration.FirstOrDefaultAsync();
 
         Configuration configuration = new Configuration()
         {

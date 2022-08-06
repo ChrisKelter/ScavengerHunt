@@ -15,7 +15,7 @@ public class PlaceCaptureManagerTest : TestBase
     private ITeamManager _teamManager = null!;
     private IPlaceManager _placeManager = null!;
     [SetUp]
-    public void SetupUserManagerTests()
+    public void SetupManagerTest()
     {
         _placeCaptureManager = Scope.ServiceProvider.GetRequiredService<IPlaceCaptureManager>();
         _contextManager = Scope.ServiceProvider.GetRequiredService<IContextManager>();

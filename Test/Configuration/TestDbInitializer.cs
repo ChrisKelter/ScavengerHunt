@@ -84,10 +84,10 @@ public class TestDbInitializer
         if (!addSusi.Succeeded) logger.LogInformation("Could not add susi, user may already exist");
         
         // Create Subjects
-        var mathematik = new Subject() { Name = "Mathematik" };
-        var informatik = new Subject() { Name = "Informatik" };
-        var physik = new Subject() { Name = "Physik" };
-        var lehramt = new Subject() { Name = "Lehramt" };
+        var mathematik = new Subject() { Id = "mathematik", Name = "Mathematik" };
+        var informatik = new Subject() { Id = "informatik", Name = "Informatik" };
+        var physik = new Subject() { Id = "physik", Name = "Physik" };
+        var lehramt = new Subject() { Id = "lehramt", Name = "Lehramt" };
         await subjectManager.Create(mathematik);
         await subjectManager.Create(informatik);
         await subjectManager.Create(physik);

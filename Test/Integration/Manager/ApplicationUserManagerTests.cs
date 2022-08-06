@@ -15,7 +15,7 @@ public class ApplicationUserManagerTests : TestBase
 {
     private IApplicationUserManager _userManager = null!;
     [SetUp]
-    public void SetupUserManagerTests()
+    public void SetupManagerTest()
     {
         _userManager = Scope.ServiceProvider.GetRequiredService<IApplicationUserManager>();
     }
