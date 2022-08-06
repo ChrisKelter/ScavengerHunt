@@ -27,10 +27,13 @@ public class ConfigurationManager : IConfigurationManager
         if (success.Succeeded) return configuration;
         return null;
     }
+    
+    
 
-    private Task<ManagerResult> Create(Configuration configuration)
+    private async Task<ManagerResult> Create(Configuration configuration)
     {
-        return _contextManager.Create(configuration);
+        if (await Exists()) return ManagerResult.Failed("a configuration exists already");
+        return await _contextManager.Create(configuration);
     }
 
     private async Task<bool> Exists()
