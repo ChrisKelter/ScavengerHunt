@@ -37,7 +37,6 @@ public class PlacePointsManager : IPlacePointsManager
         if (place.UniquePoints > 0) return ManagerResult.Failed("Place with unique points is not allowed to have place points");
         
         if (await Exists(place)) return ManagerResult.Failed("Entry does already exist for this place");
-        var points = place.UniquePoints;
 
         var configuration = await _configurationManager.Load();
         if (configuration is null)
