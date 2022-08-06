@@ -3,7 +3,6 @@ using System.Threading.Tasks;
 using Microsoft.Extensions.DependencyInjection;
 using NUnit.Framework;
 using Schnitzel.Manager;
-using Schnitzel.Data.Model;
 
 namespace Test.Integration.Manager;
 

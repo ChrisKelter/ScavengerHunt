@@ -26,6 +26,9 @@ public class TestDbInitializer
         var logger = services.GetRequiredService<ILogger<TestDbInitializer>>();
         var userManager = services.GetRequiredService<IApplicationUserManager>();
         var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
+        var subjectManager = services.GetRequiredService<ISubjectManager>();
+        var placeManager = services.GetRequiredService<IPlaceManager>();
+        var teamManager = services.GetRequiredService<ITeamManager>();
 
         await context.Database.EnsureDeletedAsync();
         await context.Database.EnsureCreatedAsync();
@@ -79,6 +82,30 @@ public class TestDbInitializer
             Email = "susi@example.com",
         }, password);
         if (!addSusi.Succeeded) logger.LogInformation("Could not add susi, user may already exist");
+        
+        // Create Subjects
+        var mathematik = new Subject() { Name = "Mathematik" };
+        var informatik = new Subject() { Name = "Informatik" };
+        var physik = new Subject() { Name = "Physik" };
+        var lehramt = new Subject() { Name = "Lehramt" };
+        await subjectManager.Create(mathematik);
+        await subjectManager.Create(informatik);
+        await subjectManager.Create(physik);
+        await subjectManager.Create(lehramt);
+        
+        // Create places
+        var placeForAll = new Place() { Id = "place-01", Name = "Place for all" };
+        var placeForAllUniquePoints = new Place() { Id = "place-02", Name = "Place for all with unique points", UniquePoints = 5 };
+        await placeManager.Create(placeForAll);
+        await placeManager.Create(placeForAllUniquePoints);
+        await placeManager.Create(new Place() { Id = "place-03", Name = "Place for Math", Subject = mathematik });
+        await placeManager.Create(new Place() { Id = "place-04", Name = "Place for Informatik", Subject = informatik });
+        await placeManager.Create(new Place() { Id = "place-05", Name = "Place for Physik", Subject = physik });
+        await placeManager.Create(new Place() { Id = "place-06", Name = "Place for Lehramt", Subject = lehramt });
+        
+        // Create Team
+        var teamMax = await teamManager.Create("max", max);
+        var teamAdmin = await teamManager.Create("admin", admin);
     }
 
     /// <summary>
