@@ -9,7 +9,7 @@ using Schnitzel.Data.Model;
 using Schnitzel.Manager;
 using Schnitzel.Manager.Exception;
 
-namespace Test.Integration.ApplicationUserManager;
+namespace Test.Integration.Manager;
 
 public class ApplicationUserManagerTests : TestBase
 {

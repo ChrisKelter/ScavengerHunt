@@ -6,7 +6,7 @@ using Schnitzel.Controllers.Dto;
 using Schnitzel.Manager;
 using Schnitzel.Manager.Exception;
 
-namespace Test.Integration.AuthenticationManager;
+namespace Test.Integration.Manager;
 
 public class AuthenticationManagerTests : TestBase
 {
