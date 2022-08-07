@@ -96,8 +96,8 @@ public class TestDbInitializer
         if (!addSusi.Succeeded) logger.LogInformation("Could not add susi, user may already exist");
 
         // Create places
-        var placeForAll = new Place() { Id = "place-01", Name = "Place for all" };
-        var placeForAllUniquePoints = new Place() { Id = "place-02", Name = "Place for all with unique points", UniquePoints = 5 };
+        var placeForAll = new Place() { Id = "place-01", Name = "Place for all", Coordinates = new Coordinates(){Latitude = 0.5, Longitude = 1.5}};
+        var placeForAllUniquePoints = new Place() {Id = "place-02", Name = "Place for all with unique points", UniquePoints = 5, Coordinates = new Coordinates(){Latitude = 0.1, Longitude = 3.5}};
         await placeManager.Create(placeForAll);
         await placeManager.Create(placeForAllUniquePoints);
         await placeManager.Create(new Place() { Id = "place-03", Name = "Place for Math", Subject = mathematik });
