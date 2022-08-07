@@ -33,6 +33,15 @@ public class DbInitializer
         await InitializeRoles(roleManager);
 
         // Add Seeding here
+        logger.LogInformation("Initializing subjects");
+        var mathematik = new Subject() { Name = "Mathematik" };
+        var informatik = new Subject() { Name = "Informatik" };
+        var physik = new Subject() { Name = "Physik" };
+        var lehramt = new Subject() { Name = "Lehramt" };
+        await subjectManager.Create(mathematik);
+        await subjectManager.Create(informatik);
+        await subjectManager.Create(physik);
+        await subjectManager.Create(lehramt);
 
         logger.LogInformation("Initializing User data");
         const string password = "Passwd1!";
@@ -42,7 +51,8 @@ public class DbInitializer
             FirstName = "Admin",
             LastName = "Istrator",
             Email = "admin@example.com",
-            EmailConfirmed = true
+            EmailConfirmed = true,
+            Subject = informatik
         };
 
         if ((await userManager.Create(admin, password)).Succeeded)
@@ -58,7 +68,8 @@ public class DbInitializer
             FirstName = "Max",
             LastName = "Mustermann",
             Email = "max@example.com",
-            EmailConfirmed = true
+            EmailConfirmed = true,
+            Subject = mathematik
         };
         if ((await userManager.Create(max, password)).Succeeded)
         {
@@ -72,20 +83,11 @@ public class DbInitializer
             FirstName = "Susi",
             LastName = "Kaufgern",
             Email = "susi@example.com",
-            EmailConfirmed = true
+            EmailConfirmed = true,
+            Subject = physik
         }, password);
         if (!addSusi.Succeeded) logger.LogInformation("Could not add susi, user may already exist");
 
-        // Create Subjects
-        var mathematik = new Subject() { Name = "Mathematik" };
-        var informatik = new Subject() { Name = "Informatik" };
-        var physik = new Subject() { Name = "Physik" };
-        var lehramt = new Subject() { Name = "Lehramt" };
-        await subjectManager.Create(mathematik);
-        await subjectManager.Create(informatik);
-        await subjectManager.Create(physik);
-        await subjectManager.Create(lehramt);
-        
         // Create places
         var placeForAll = new Place() { Name = "Place for all" };
         var placeForAllUniquePoints = new Place() { Name = "Place for all with unique points", UniquePoints = 5 };

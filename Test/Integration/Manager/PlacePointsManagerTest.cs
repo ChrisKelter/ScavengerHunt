@@ -13,7 +13,6 @@ public class PlacePointsManagerTest : TestBase
 {
     private IContextManager _contextManager = null!;
     private IPlaceManager _placeManager = null!;
-    private ISubjectManager _subjectManager = null!;
     private IPlacePointsManager _placePointsManager = null!;
     
     [SetUp]
@@ -21,7 +20,6 @@ public class PlacePointsManagerTest : TestBase
     {
         _contextManager = Scope.ServiceProvider.GetRequiredService<IContextManager>();
         _placeManager = Scope.ServiceProvider.GetRequiredService<IPlaceManager>();
-        _subjectManager = Scope.ServiceProvider.GetRequiredService<ISubjectManager>();
         _placePointsManager = Scope.ServiceProvider.GetRequiredService<IPlacePointsManager>();
     }
 

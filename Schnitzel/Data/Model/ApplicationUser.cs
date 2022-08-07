@@ -29,7 +29,7 @@ public class ApplicationUser : IdentityUser, ITrackingEntity
     public List<RefreshToken> RefreshTokens { get; set; } = null!;
 
     public Team? Team {get; set;}
-    public Subject? Subject { get; set; }
+    public Subject Subject { get; set; } = new();
     
     public override bool Equals(object? obj)
     {

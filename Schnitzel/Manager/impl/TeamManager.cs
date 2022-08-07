@@ -21,7 +21,8 @@ class TeamManager : ITeamManager
         var team = new Team
         {
             Name = teamName, 
-            AccessCode = GenerateUniqueAccessCode()
+            AccessCode = GenerateUniqueAccessCode(),
+            Subject = creator.Subject
         };
         team.Members.Add(creator);
 
