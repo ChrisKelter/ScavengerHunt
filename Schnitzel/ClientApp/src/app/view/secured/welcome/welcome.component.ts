@@ -67,7 +67,7 @@ export class WelcomeComponent implements OnInit {
     this.router.navigate(['/secured/challenge/lobby'], {replaceUrl: true}).catch(e => console.error(e));
   }
 
-  onScanSuccess(qr: string) {
+  scanSuccess(qr: string) {
     this.joinForm.get('id')?.setValue(qr);
     this.doJoin();
   }
