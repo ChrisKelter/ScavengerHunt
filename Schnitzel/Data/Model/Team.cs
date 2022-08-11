@@ -11,7 +11,7 @@ public class Team : ITrackingEntity
     public string Id { get; set; } = Guid.NewGuid().ToString();
 
     public string Name { get; set; } = "";
-    public List<ApplicationUser> Members { get; set; } = new();
+    public ISet<ApplicationUser> Members { get; set; } = new HashSet<ApplicationUser>();
     public Subject Subject { get; set; } = new();
     public string AccessCode { get; set; } = "";
 

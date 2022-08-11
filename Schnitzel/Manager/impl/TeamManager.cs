@@ -17,6 +17,8 @@ class TeamManager : ITeamManager
 
     public async Task<Team?> Create(string teamName, ApplicationUser creator)
     {
+        await LeaveIfNecessary(creator);
+
         var team = new Team
         {
             Name = teamName, 
@@ -30,12 +32,14 @@ class TeamManager : ITeamManager
         _logger.LogError("Could not create team: {}", result);
         return null;
     }
-
+    
     public async Task<Team?> Join(string accessCode, ApplicationUser user)
     {
         var team = await _contextManager.DbContext.Team.FirstOrDefaultAsync(t => t.AccessCode == accessCode);
         if (team is null) return null;
 
+        await LeaveIfNecessary(user);
+        
         team.Members.Add(user);
         var result = await _contextManager.Update(team);
         if(result.Succeeded) return team;
@@ -60,6 +64,15 @@ class TeamManager : ITeamManager
     {
         await _contextManager.DbContext.Entry(user).Reference(u=>u.Team).LoadAsync();
         return user.Team;
+    }
+
+    private async Task LeaveIfNecessary(ApplicationUser user)
+    {
+        if (await Load(user) is not null)
+        {
+            _logger.LogInformation("User already in team -> leaving");
+            await Leave(user);
+        }
     }
 
     private string GenerateUniqueAccessCode()

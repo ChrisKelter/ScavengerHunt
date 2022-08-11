@@ -19,6 +19,9 @@ public class TeamController : ControllerBase
         _userManager = userManager;
     }
 
+    /// <summary>
+    /// Gets the current team of the authorized user. Returns null if the player is not in a team.
+    /// </summary>
     [HttpGet]
     public async Task<ActionResult<TeamResponseDto?>> Current()
     {
@@ -27,6 +30,10 @@ public class TeamController : ControllerBase
         return team != null ? new TeamResponseDto(team) : null;
     }
 
+    /// <summary>
+    /// Create a new team.
+    /// </summary>
+    /// <param name="request">The team creation request containing the name of the team</param>
     [HttpPost]
     public async Task<ActionResult<TeamResponseDto>> Create(TeamCreateRequest request)
     {
@@ -35,6 +42,10 @@ public class TeamController : ControllerBase
         return team != null ? new TeamResponseDto(team) : BadRequest("Team already exists");
     }
 
+    /// <summary>
+    /// Join a team. 
+    /// </summary>
+    /// <param name="request">The TeamJoinRequest containing the access code</param>
     [HttpPut]
     public async Task<ActionResult<TeamResponseDto>> Join(TeamJoinRequest request)
     {
@@ -43,6 +54,9 @@ public class TeamController : ControllerBase
         return team != null ? new TeamResponseDto(team) : BadRequest("Invalid access code");
     }
 
+    /// <summary>
+    /// Leave the current team.
+    /// </summary>
     [HttpDelete]
     public async Task<ActionResult> Leave()
     {
