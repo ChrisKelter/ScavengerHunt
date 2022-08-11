@@ -11,6 +11,4 @@ public interface IContextManager
     public Task<ManagerResult> Update<TEntity>(TEntity entity) where TEntity : class;
 
     public Task<ManagerResult> Remove<TEntity>(TEntity entity) where TEntity : class;
-
-    public Task<ManagerResult> SaveContextChanges();
 }

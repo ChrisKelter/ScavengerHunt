@@ -9,13 +9,13 @@ using Schnitzel.Data.Model;
 using Schnitzel.Manager;
 using Schnitzel.Manager.Exception;
 
-namespace Test.Integration.ApplicationUserManager;
+namespace Test.Integration.Manager;
 
 public class ApplicationUserManagerTests : TestBase
 {
     private IApplicationUserManager _userManager = null!;
     [SetUp]
-    public void SetupUserManagerTests()
+    public void SetupManagerTest()
     {
         _userManager = Scope.ServiceProvider.GetRequiredService<IApplicationUserManager>();
     }
@@ -136,7 +136,7 @@ public class ApplicationUserManagerTests : TestBase
     {
         get
         {
-            yield return new TestCaseData(new ApplicationUser(){Id = "new-id", UserName = "new", FirstName = "New", LastName = "new", Gender = GenderType.Female, Email = "test@not.at"});
+            yield return new TestCaseData(new ApplicationUser(){Id = "new-id", UserName = "new", FirstName = "New", LastName = "new", Email = "test@not.at"});
         }
     }
     
@@ -144,7 +144,7 @@ public class ApplicationUserManagerTests : TestBase
     {
         get
         {
-            yield return new TestCaseData(new ApplicationUser(){Id = "new-id", UserName = "new", FirstName = "New", LastName = "new", Gender = GenderType.Female, Email = "test@not.at"}, "Passwd1!");
+            yield return new TestCaseData(new ApplicationUser(){Id = "new-id", UserName = "new", FirstName = "New", LastName = "new", Email = "test@not.at"}, "Passwd1!");
         }
     }
     

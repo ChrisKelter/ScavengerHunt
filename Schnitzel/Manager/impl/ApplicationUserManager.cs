@@ -66,11 +66,9 @@ public class ApplicationUserManager : IApplicationUserManager
 
     public async Task<ManagerResult> UpdateByDto(ApplicationUser user, UserDto userDto, ApplicationUser currentUser)
     {
-        user.Gender = userDto.Gender;
         user.FirstName = userDto.FirstName;
         user.LastName = userDto.LastName;
         user.Email = userDto.Email;
-        user.Birthday = DateOnly.FromDateTime(userDto.Birthday);
         user.UpdateObjectUser = currentUser;
         return await Update(user);
     }
@@ -125,7 +123,7 @@ public class ApplicationUserManager : IApplicationUserManager
         return ManagerResult.FromIdentityResult(result);
     }
 
-    public async Task<ManagerResult> AddToRoles(ApplicationUser user, IEnumerable<string> roles)
+    private async Task<ManagerResult> AddToRoles(ApplicationUser user, IEnumerable<string> roles)
     {
         var result = await _userManager.AddToRolesAsync(user, roles);
         return ManagerResult.FromIdentityResult(result);
@@ -137,7 +135,7 @@ public class ApplicationUserManager : IApplicationUserManager
         return ManagerResult.FromIdentityResult(result);
     }*/
 
-    public async Task<ManagerResult> RemoveFromRoles(ApplicationUser user, IEnumerable<string> roles)
+    private async Task<ManagerResult> RemoveFromRoles(ApplicationUser user, IEnumerable<string> roles)
     {
         var result = await _userManager.RemoveFromRolesAsync(user, roles);
         return ManagerResult.FromIdentityResult(result);
@@ -176,8 +174,6 @@ public class ApplicationUserManager : IApplicationUserManager
             FirstName = newUser.FirstName,
             LastName = newUser.LastName,
             Email = newUser.Email,
-            Gender = newUser.Gender,
-            Birthday = DateOnly.FromDateTime(newUser.Birthday),
             CreateObjectUser = current,
             UpdateObjectUser = current
         };

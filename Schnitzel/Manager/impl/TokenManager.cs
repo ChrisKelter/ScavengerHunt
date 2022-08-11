@@ -18,7 +18,7 @@ public class TokenManager : ITokenManager
 {
     private readonly IApplicationUserManager _userManager;
     private readonly IContextManager _contextManager;
-    private ILogger<TokenManager> _logger;
+    private readonly ILogger<TokenManager> _logger;
     
     // JWT options
     private readonly double _accessTokenLifetimeMinutes;
@@ -49,7 +49,7 @@ public class TokenManager : ITokenManager
     /// </summary>
     /// <param name="user">for which the refresh token should be created</param>
     /// <returns>Returns a tuple of <see cref="ManagerResult"/> with information if the token has been saved in the database and <see cref="RefreshToken"/></returns>
-    public async Task<(ManagerResult, RefreshToken)> GenerateRefreshToken(ApplicationUser user)
+    private async Task<(ManagerResult, RefreshToken)> GenerateRefreshToken(ApplicationUser user)
     {
         var claims = GenerateJwtClaimsList();
         var token = GenerateJwtSecurityToken(claims, DateTime.UtcNow.AddHours(_refreshTokenLifetimeHours));
@@ -70,8 +70,8 @@ public class TokenManager : ITokenManager
     /// contain the id, username and roles of the user.
     /// </summary>
     /// <param name="user">for which the token will be created</param>
-    /// <returns>a JWT access token formated as string</returns>
-    public async Task<string> GenerateAccessToken(ApplicationUser user)
+    /// <returns>a JWT access token formatted as string</returns>
+    private async Task<string> GenerateAccessToken(ApplicationUser user)
     {
         var claims = GenerateJwtClaimsList();
         var userClaims = await LoadUserRolesAsClaims(user);
@@ -124,7 +124,7 @@ public class TokenManager : ITokenManager
     {
         var authClaims = new List<Claim>  
         {
-            new(JwtClaimNames.Jti, Guid.NewGuid().ToString()),  
+            new(JwtClaimNames.Jti, Guid.NewGuid().ToString())
         };
 
         return authClaims;

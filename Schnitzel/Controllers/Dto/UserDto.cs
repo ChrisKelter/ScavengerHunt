@@ -15,8 +15,6 @@ public class UserDto
             Id = user.Id,
             UserName = user.UserName,
             Email = user.Email,
-            Gender = user.Gender,
-            Birthday = user.Birthday.ToDateTime(TimeOnly.Parse("01:00")),
             UpdateObjectDateTime = user.UpdateObjectDateTime,
             CreateObjectDateTime = user.CreateObjectDateTime,
             EmailConfirmed = user.EmailConfirmed
@@ -37,13 +35,8 @@ public class UserDto
     public string Email { get; set; } = null!;
     public DateTime? UpdateObjectDateTime { get; set; }
     public DateTime? CreateObjectDateTime { get; set; }
-    
-    public GenderType Gender { get; set; }
-    
-    public DateTime Birthday { get; set; }
     public string? Password { get; set; }
     public IList<string>? Roles { get; set; }
     
-    public string? Profile { get; set; }
     public bool? EmailConfirmed { get; set; }
 }

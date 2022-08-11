@@ -11,7 +11,7 @@ public class LoginTest : SeleniumTestBase
 {
     private readonly string _loginUrl;
 
-    public LoginTest()
+    public LoginTest()  
     {
         _loginUrl = RootUrl +  "/login";
     }

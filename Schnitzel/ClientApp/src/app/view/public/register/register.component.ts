@@ -4,7 +4,6 @@ import {User} from "../../../model/user";
 import {UserService} from "../../../service/user.service";
 import {Message} from "primeng/api";
 import {CustomValidators} from "../../../util/CustomValidators";
-import {GenderType} from "../../../model/generType";
 import {Router} from "@angular/router";
 
 @Component({
@@ -29,21 +28,9 @@ export class RegisterComponent {
       firstName: [undefined, Validators.required],
       lastName: [undefined, Validators.required],
       email: [undefined, [Validators.required, Validators.email]],
-      gender: [undefined, Validators.required],
       password: [undefined, [Validators.required, Validators.pattern(this.passwordStrength)]],
       passwordConfirm: [undefined, Validators.required]
     }, controlOptions)
-  }
-
-  get GenderTypes() {
-    return Object.entries(GenderType)
-      .filter(value => isNaN(Number(value[0])))
-      .map(value => {
-        return {
-          content: value[1],
-          name: value[0]
-        }
-      });
   }
 
   doRegister(): void {

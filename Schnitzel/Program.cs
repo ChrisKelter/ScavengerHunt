@@ -3,11 +3,13 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi.Models;
 using Schnitzel;
 using Schnitzel.Data;
 using Schnitzel.Data.Model;
 using Schnitzel.Manager;
 using Schnitzel.Manager.impl;
+using ConfigurationManager = Schnitzel.Manager.impl.ConfigurationManager;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -18,6 +20,12 @@ builder.Services.AddScoped<ITokenManager, TokenManager>();
 builder.Services.AddScoped<IAuthenticationManager, AuthenticationManager>();
 builder.Services.AddScoped<IMailManager, MailManager>();
 builder.Services.AddScoped<IFileManager, FileManager>();
+builder.Services.AddScoped<ITeamManager, TeamManager>();
+builder.Services.AddScoped<ISubjectManager, SubjectManager>();
+builder.Services.AddScoped<IPlaceManager, PlaceManager>();
+builder.Services.AddScoped<IConfigurationManager, ConfigurationManager>();
+builder.Services.AddScoped<IPlacePointsManager, PlacePointsManager>();
+builder.Services.AddScoped<IPlaceCaptureManager, PlaceCaptureManager>();
 
 
 builder.Services.AddControllersWithViews();
@@ -27,6 +35,31 @@ if (builder.Environment.IsDevelopment())
 {
     builder.Services.AddDbContext<SchnitzelDbContext>(options =>
         options.UseSqlite("Data Source=schnitzel.db"));
+    builder.Services.AddSwaggerGen(options =>
+        {
+            var jwtSecurityScheme = new OpenApiSecurityScheme
+            {
+                Scheme = "bearer",
+                BearerFormat = "JWT",
+                Name = "JWT Authentication",
+                In = ParameterLocation.Header,
+                Type = SecuritySchemeType.Http,
+
+                Reference = new OpenApiReference
+                {
+                    Id = JwtBearerDefaults.AuthenticationScheme,
+                    Type = ReferenceType.SecurityScheme
+                }
+            };
+
+            options.AddSecurityDefinition(jwtSecurityScheme.Reference.Id, jwtSecurityScheme);
+
+             options.AddSecurityRequirement(new OpenApiSecurityRequirement
+             {
+                 { jwtSecurityScheme, Array.Empty<string>() }
+             });
+        }
+    );
 }
 
 else
@@ -66,7 +99,7 @@ builder.Services.AddAuthentication(options =>
     {
         options.SaveToken = true;
         options.RequireHttpsMetadata = false;
-        options.TokenValidationParameters = new TokenValidationParameters()
+        options.TokenValidationParameters = new TokenValidationParameters
         {
             ValidateIssuer = true,
             ValidateAudience = true,
@@ -87,7 +120,13 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-// init mock data for database and filemanager
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+
+// init mock data for database and file manager
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
@@ -119,7 +158,6 @@ app.MapControllerRoute(
     pattern: "{controller}/{action=Index}/{id?}");
 
 app.MapFallbackToFile("index.html");
-;
 
 app.Run();
 

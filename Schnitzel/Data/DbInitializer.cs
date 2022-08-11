@@ -9,6 +9,10 @@ namespace Schnitzel.Data;
 /// </summary>
 public class DbInitializer
 {
+    protected DbInitializer()
+    {
+        
+    }
     /// <summary>
     /// Ensures that the database has been created.
     /// Create and add the required user roles and stores them in the database.
@@ -20,6 +24,10 @@ public class DbInitializer
         var logger = services.GetRequiredService<ILogger<DbInitializer>>();
         var userManager = services.GetRequiredService<IApplicationUserManager>();
         var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
+        var subjectManager = services.GetRequiredService<ISubjectManager>();
+        var placeManager = services.GetRequiredService<IPlaceManager>();
+        var configurationManager = services.GetRequiredService<IConfigurationManager>();
+        var placePointManager = services.GetRequiredService<IPlacePointsManager>();
 
         await context.Database.EnsureDeletedAsync();
         await context.Database.EnsureCreatedAsync();
@@ -29,6 +37,15 @@ public class DbInitializer
         await InitializeRoles(roleManager);
 
         // Add Seeding here
+        logger.LogInformation("Initializing subjects");
+        var mathematik = new Subject() { Name = "Mathematik" };
+        var informatik = new Subject() { Name = "Informatik" };
+        var physik = new Subject() { Name = "Physik" };
+        var lehramt = new Subject() { Name = "Lehramt" };
+        await subjectManager.Create(mathematik);
+        await subjectManager.Create(informatik);
+        await subjectManager.Create(physik);
+        await subjectManager.Create(lehramt);
 
         logger.LogInformation("Initializing User data");
         const string password = "Passwd1!";
@@ -38,7 +55,8 @@ public class DbInitializer
             FirstName = "Admin",
             LastName = "Istrator",
             Email = "admin@example.com",
-            EmailConfirmed = true
+            EmailConfirmed = true,
+            Subject = informatik
         };
 
         if ((await userManager.Create(admin, password)).Succeeded)
@@ -54,7 +72,8 @@ public class DbInitializer
             FirstName = "Max",
             LastName = "Mustermann",
             Email = "max@example.com",
-            EmailConfirmed = true
+            EmailConfirmed = true,
+            Subject = mathematik
         };
         if ((await userManager.Create(max, password)).Succeeded)
         {
@@ -68,12 +87,28 @@ public class DbInitializer
             FirstName = "Susi",
             LastName = "Kaufgern",
             Email = "susi@example.com",
-            EmailConfirmed = true
+            EmailConfirmed = true,
+            Subject = physik
         }, password);
         if (!addSusi.Succeeded) logger.LogInformation("Could not add susi, user may already exist");
 
-        // Add other data here
+        // Create places
+        var placeForAll = new Place() { Name = "Place for all", Coordinates = new Coordinates(0.5,1.5)};
+        var placeForAllUniquePoints = new Place() { Name = "Place for all with unique points", UniquePoints = 5, Coordinates = new Coordinates(0.1,3.5)};
+        await placeManager.Create(placeForAll);
+        await placeManager.Create(placeForAllUniquePoints);
+        await placeManager.Create(new Place() { Name = "Place for Math", Subject = mathematik });
+        await placeManager.Create(new Place() { Name = "Place for Informatik", Subject = informatik });
+        await placeManager.Create(new Place() { Name = "Place for Physik", Subject = physik });
+        await placeManager.Create(new Place() { Name = "Place for Lehramt", Subject = lehramt });
         
+        // Create default configuration with loading
+        var config = await configurationManager.Load();
+        if (config is null) logger.LogInformation("Configuration could not be created and loaded");
+        
+        // create one default place point for the place for all without unique points
+        await placePointManager.Create(placeForAll);
+        await placePointManager.Create(placeForAllUniquePoints);
     }
     
     /// <summary>

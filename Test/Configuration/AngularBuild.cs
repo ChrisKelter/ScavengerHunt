@@ -8,7 +8,7 @@ using NUnit.Framework;
 
 namespace Test.Configuration;
 
-public class AngularBuild
+public static class AngularBuild
 {
     /// <summary>
     /// https://stackoverflow.com/questions/12392913/process-start-and-path-environment-variable
@@ -89,7 +89,7 @@ public class AngularBuild
             return false;
         }
         
-        // write to wwwrootPath is earlier than to clientAppPath (t1 later than t2 -> < 0 is ture)
-        return DateTime.Compare(Directory.GetLastWriteTime(wwwrootPath), Directory.GetLastWriteTime(clientAppPath)) > 0;
+        // build is newer than last source code change -> no build required
+        return Util.LastWriteTime(wwwrootPath) >= Util.LastWriteTime(clientAppPath);
     }
 }
