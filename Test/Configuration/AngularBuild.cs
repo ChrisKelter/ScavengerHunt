@@ -89,7 +89,7 @@ public class AngularBuild
             return false;
         }
         
-        // write to wwwrootPath is earlier than to clientAppPath (t1 later than t2 -> < 0 is ture)
-        return DateTime.Compare(Directory.GetLastWriteTime(wwwrootPath), Directory.GetLastWriteTime(clientAppPath)) > 0;
+        // build is newer than last source code change -> no build required
+        return Util.LastWriteTime(wwwrootPath) >= Util.LastWriteTime(clientAppPath);
     }
 }
