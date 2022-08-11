@@ -63,14 +63,6 @@ public class SchnitzelDbContext : IdentityDbContext<ApplicationUser>
                 .HasOne(p => p.PlacePoints)
                 .WithOne(p => p.Place)
                 .HasForeignKey<PlacePoints>(b => b.PlaceId);
-            
-            // convert Coordinates to JSON and back instead storing it in an own entity. 
-            builder.Property(e => e.Coordinates).HasConversion(
-                v => JsonConvert.SerializeObject(v,
-                    new JsonSerializerSettings() { NullValueHandling = NullValueHandling.Ignore }),
-                v => JsonConvert.DeserializeObject<Coordinates>(v,
-                    new JsonSerializerSettings() { NullValueHandling = NullValueHandling.Ignore }) ?? new Coordinates()
-            );
         });
 /*
         modelBuilder.Entity<Place>()

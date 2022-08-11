@@ -9,7 +9,7 @@ public class Place : ITrackingEntity
 
     public string Name { get; set; } = "";
     public string Description { get; set; } = "";
-    public Coordinates Coordinates { get; set; } = new();
+    public Coordinates? Coordinates { get; set; }
     public Subject? Subject { get; set; } = null;
     public int UniquePoints { get; set; } = 0;
     public PlacePoints? PlacePoints { get; set; } = null;

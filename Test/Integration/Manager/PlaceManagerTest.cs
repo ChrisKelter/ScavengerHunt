@@ -50,7 +50,7 @@ public class PlaceManagerTest : TestBase
                 Assert.AreEqual(null, place.Subject);
                 Assert.IsTrue(place.CreateObjectDateTime < DateTime.Now);
                 Assert.IsTrue(place.UpdateObjectDateTime < DateTime.Now);
-                Assert.AreEqual(new Coordinates(){Latitude = 0.5, Longitude = 1.5}, place.Coordinates);
+                Assert.AreEqual(new Coordinates(0.5,1.5), place.Coordinates);
             } 
             
             else if (place.Id == "place-02")
@@ -61,7 +61,7 @@ public class PlaceManagerTest : TestBase
                 Assert.AreEqual(null, place.Subject);
                 Assert.IsTrue(place.CreateObjectDateTime < DateTime.Now);
                 Assert.IsTrue(place.UpdateObjectDateTime < DateTime.Now);
-                Assert.AreEqual(new Coordinates(){Latitude = 0.1, Longitude = 3.5}, place.Coordinates);
+                Assert.AreEqual(new Coordinates(0.1,3.5), place.Coordinates);
             } 
             
             else if (place.Id == "place-03")
@@ -72,7 +72,7 @@ public class PlaceManagerTest : TestBase
                 Assert.AreEqual(mathematik, place.Subject);
                 Assert.IsTrue(place.CreateObjectDateTime < DateTime.Now);
                 Assert.IsTrue(place.UpdateObjectDateTime < DateTime.Now);
-                Assert.AreEqual(new Coordinates(), place.Coordinates);
+                Assert.AreEqual(null, place.Coordinates);
             } 
             
             else if (place.Id == "place-04")
@@ -83,7 +83,7 @@ public class PlaceManagerTest : TestBase
                 Assert.AreEqual(informatik, place.Subject);
                 Assert.IsTrue(place.CreateObjectDateTime < DateTime.Now);
                 Assert.IsTrue(place.UpdateObjectDateTime < DateTime.Now);
-                Assert.AreEqual(new Coordinates(), place.Coordinates);
+                Assert.AreEqual(null, place.Coordinates);
             } 
             
             else if (place.Id == "place-05")
@@ -94,7 +94,7 @@ public class PlaceManagerTest : TestBase
                 Assert.AreEqual(physik, place.Subject);
                 Assert.IsTrue(place.CreateObjectDateTime < DateTime.Now);
                 Assert.IsTrue(place.UpdateObjectDateTime < DateTime.Now);
-                Assert.AreEqual(new Coordinates(), place.Coordinates);
+                Assert.AreEqual(null, place.Coordinates);
             } 
             
             
@@ -106,7 +106,7 @@ public class PlaceManagerTest : TestBase
                 Assert.AreEqual(lehramt, place.Subject);
                 Assert.IsTrue(place.CreateObjectDateTime < DateTime.Now);
                 Assert.IsTrue(place.UpdateObjectDateTime < DateTime.Now);
-                Assert.AreEqual(new Coordinates(), place.Coordinates);
+                Assert.AreEqual(null, place.Coordinates);
             } 
         }
     }
@@ -123,7 +123,7 @@ public class PlaceManagerTest : TestBase
         Assert.AreEqual(null, place.Subject);
         Assert.IsTrue(place.CreateObjectDateTime < DateTime.Now);
         Assert.IsTrue(place.UpdateObjectDateTime < DateTime.Now);
-        Assert.AreEqual(new Coordinates(){Latitude = 0.5, Longitude = 1.5}, place.Coordinates);
+        Assert.AreEqual(new Coordinates( 0.5, 1.5), place.Coordinates);
     }
 
     [Test]
@@ -143,7 +143,7 @@ public class PlaceManagerTest : TestBase
             Description = "Test",
             Subject = mathematik,
             UniquePoints = 10,
-            Coordinates = new Coordinates(){Latitude = 1.1, Longitude = 1.3}
+            Coordinates = new Coordinates(1.1,1.3)
         };
 
         var exists = await _contextManager.DbContext.Place.AnyAsync(e => e.Name == place.Name);
@@ -160,7 +160,7 @@ public class PlaceManagerTest : TestBase
         Assert.AreEqual(mathematik, place.Subject);
         Assert.IsTrue(place.CreateObjectDateTime < DateTime.Now);
         Assert.IsTrue(place.UpdateObjectDateTime < DateTime.Now);
-        Assert.AreEqual(new Coordinates(){Latitude = 1.1, Longitude = 1.3}, place.Coordinates);
+        Assert.AreEqual(new Coordinates(1.1,1.3), place.Coordinates);
     }
 
     [Test]
@@ -175,7 +175,7 @@ public class PlaceManagerTest : TestBase
         place.Name = "New Name";
         place.Subject = mathematik;
         place.UniquePoints = 4;
-        place.Coordinates = new Coordinates() { Latitude = 0.1, Longitude = 5.3 };
+        place.Coordinates = new Coordinates(0.1,5.3);
 
         var res = await _placeManager.Update(place);
         Assert.IsTrue(res.Succeeded);
@@ -186,7 +186,7 @@ public class PlaceManagerTest : TestBase
         Assert.AreEqual("New Name", loadAfterUpdate.Name);
         Assert.AreEqual(mathematik, loadAfterUpdate.Subject);
         Assert.AreEqual(4, loadAfterUpdate.UniquePoints);
-        Assert.AreEqual(new Coordinates(){Latitude = 0.1, Longitude = 5.3}, place.Coordinates);
+        Assert.AreEqual(new Coordinates(0.1,5.3), place.Coordinates);
     }
 
     [Test]
