@@ -1,4 +1,3 @@
-using Schnitzel.Controllers;
 using Schnitzel.Data.Model;
 
 namespace Schnitzel.Manager;

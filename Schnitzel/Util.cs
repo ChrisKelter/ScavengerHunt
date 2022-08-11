@@ -8,7 +8,7 @@ public static class Util
         {
             Scheme = request.Scheme,
             Host = request.Host.Host,
-            Port = request.Host.Port.GetValueOrDefault(80),
+            Port = request.Host.Port.GetValueOrDefault(80)
         };
         return uriBuilder.Uri;
     }

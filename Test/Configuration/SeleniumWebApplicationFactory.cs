@@ -24,7 +24,6 @@ namespace Test.Configuration;
 /// <typeparam name="TEntryPoint">Type of the Startup.cs of which the TestServer should be created.</typeparam>
 public class SeleniumWebApplicationFactory<TEntryPoint> : WebApplicationFactory<TEntryPoint> where TEntryPoint : class
 {
-    private bool _disposed;
     private IHost? _host;
 
     public string ServerAddress
@@ -134,6 +133,7 @@ public class SeleniumWebApplicationFactory<TEntryPoint> : WebApplicationFactory<
     protected override void Dispose(bool disposing)
     {
         base.Dispose(disposing);
+        if(_host is null) return;
         try
         {
             TestContext.Error.WriteLine("Stopping host");
@@ -141,6 +141,7 @@ public class SeleniumWebApplicationFactory<TEntryPoint> : WebApplicationFactory<
             TestContext.Error.WriteLine("Disposing host");
             _host?.Dispose();
             TestContext.Error.WriteLine("Disposing done");
+            _host = null;
         }
         catch(Exception e)
         {

@@ -1,13 +1,11 @@
-﻿using System.Text.Json.Serialization;
-using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
-using Newtonsoft.Json;
 using Schnitzel.Data.Model;
 
 namespace Schnitzel.Data;
 
-public class SchnitzelDbContext : IdentityDbContext<ApplicationUser>
+public sealed class SchnitzelDbContext : IdentityDbContext<ApplicationUser>
 {
     public SchnitzelDbContext(DbContextOptions<SchnitzelDbContext> options)
         : base(options)

@@ -50,6 +50,13 @@ public class FileManager : IFileManager
         return await SaveStream(sourceStream, contentType, fileName);
     }
 
+    public async Task<FileData[]> Save(List<IFormFile> formFiles)
+    {
+        return await Task.WhenAll(
+            formFiles.Select(async f => await Save(f)).ToList()
+        );
+    }
+
     private async Task<FileData> SaveStream(Stream sourceStream, string contentType, string fileName)
     {
         var directory = _configuration["Files:Directory"];
@@ -66,19 +73,12 @@ public class FileManager : IFileManager
         throw new System.Exception("Failed to store data in database");
     }
 
-    public async Task<FileData[]> Save(List<IFormFile> formFiles)
-    {
-        return await Task.WhenAll(
-            formFiles.Select(async f => await Save(f)).ToList()
-        );
-    }
-
-    public async Task<(byte[], string, string)> Load(string fileId)
+    public async Task<(byte[], string, string)> Load(string id)
     {
         var directory = _configuration["Files:Directory"];
         if (directory is null) throw new System.Exception("storage directory not set");
 
-        var fileData = await LoadModel(fileId);
+        var fileData = await LoadModel(id);
         if (fileData is null) throw new System.Exception("File not stored");
         
         var filePath = Path.Combine(_webHostEnvironment.ContentRootPath, directory, fileData.Name);

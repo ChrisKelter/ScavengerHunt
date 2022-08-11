@@ -42,7 +42,7 @@ public class PlacePointsManager : IPlacePointsManager
         if (configuration is null)
             return ManagerResult.Failed("Failed to load configuration to create place point entry");
 
-        var placePoints = new PlacePoints()
+        var placePoints = new PlacePoints
         {
             Place = place,
             Points = configuration.MaxPoints

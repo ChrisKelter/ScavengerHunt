@@ -9,6 +9,10 @@ namespace Schnitzel.Data;
 /// </summary>
 public class DbInitializer
 {
+    protected DbInitializer()
+    {
+        
+    }
     /// <summary>
     /// Ensures that the database has been created.
     /// Create and add the required user roles and stores them in the database.

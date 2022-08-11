@@ -8,7 +8,7 @@ using NUnit.Framework;
 
 namespace Test.Configuration;
 
-public class AngularBuild
+public static class AngularBuild
 {
     /// <summary>
     /// https://stackoverflow.com/questions/12392913/process-start-and-path-environment-variable

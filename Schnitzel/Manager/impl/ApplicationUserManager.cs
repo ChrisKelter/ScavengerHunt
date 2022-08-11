@@ -123,7 +123,7 @@ public class ApplicationUserManager : IApplicationUserManager
         return ManagerResult.FromIdentityResult(result);
     }
 
-    public async Task<ManagerResult> AddToRoles(ApplicationUser user, IEnumerable<string> roles)
+    private async Task<ManagerResult> AddToRoles(ApplicationUser user, IEnumerable<string> roles)
     {
         var result = await _userManager.AddToRolesAsync(user, roles);
         return ManagerResult.FromIdentityResult(result);
@@ -135,7 +135,7 @@ public class ApplicationUserManager : IApplicationUserManager
         return ManagerResult.FromIdentityResult(result);
     }*/
 
-    public async Task<ManagerResult> RemoveFromRoles(ApplicationUser user, IEnumerable<string> roles)
+    private async Task<ManagerResult> RemoveFromRoles(ApplicationUser user, IEnumerable<string> roles)
     {
         var result = await _userManager.RemoveFromRolesAsync(user, roles);
         return ManagerResult.FromIdentityResult(result);

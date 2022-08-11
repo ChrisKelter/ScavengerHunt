@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Identity;
-using Schnitzel.Controllers;
 
 namespace Schnitzel.Data.Model;
 
@@ -18,15 +17,15 @@ public class ApplicationUser : IdentityUser, ITrackingEntity
     /// <value>Gets and Sets the time of the last update of the user</value>
     public DateTime UpdateObjectDateTime { get; set; } = DateTime.Now;
     /// <value>Gets and sets the user, that created the user</value>
-    public ApplicationUser? CreateObjectUser { get; set; } = null!;
-    public string? CreateObjectUserForeignKey { get; set; } = null!;
+    public ApplicationUser? CreateObjectUser { get; set; }
+    public string? CreateObjectUserForeignKey { get; set; }
     /// <value>Gets and sets the user, that updated the user the last time</value>
-    public ApplicationUser? UpdateObjectUser { get; set; } = null!;
-    public string? UpdateObjectUserForeignKey { get; set; } = null!;
+    public ApplicationUser? UpdateObjectUser { get; set; }
+    public string? UpdateObjectUserForeignKey { get; set; }
 
     public override string ToString() => $"{UserName} ({Id})";
     
-    public List<RefreshToken> RefreshTokens { get; set; } = null!;
+    public List<RefreshToken> RefreshTokens { get; set; } = new();
 
     public Team? Team {get; set;}
     public Subject Subject { get; set; } = new();

@@ -1,5 +1,5 @@
-﻿using System.Threading.Tasks;
-using Microsoft.Extensions.Configuration;
+﻿using System;
+using System.Threading.Tasks;
 using Microsoft.Extensions.DependencyInjection;
 using NUnit.Framework;
 using Schnitzel.Controllers.Dto;
@@ -11,13 +11,11 @@ namespace Test.Integration.Manager;
 public class AuthenticationManagerTests : TestBase
 {
     private IAuthenticationManager _authenticationManager = null!;
-    private IConfiguration _configuration = null!;
     
     [SetUp]
     public void SetupManagerTest()
     {
         _authenticationManager = Scope.ServiceProvider.GetRequiredService<IAuthenticationManager>();
-        _configuration = Scope.ServiceProvider.GetRequiredService<IConfiguration>();
     }
 
     [TestCase("admin", "Passwd1!")]
@@ -29,27 +27,17 @@ public class AuthenticationManagerTests : TestBase
         Assert.NotNull(res.RefreshToken);
     }
     
-    [TestCase("admin", "Passwd2!", "password")]
-    [TestCase("susi", "Passwd1!", "email")]
-    [TestCase("not-existing", "Passwd2!", "user")]
-    public async Task AuthenticateFailTest(string userName, string password, string type)
+    [TestCase("admin", "Passwd2!", typeof(AuthenticationFailedException))]
+    [TestCase("susi", "Passwd1!", typeof(EmailNotConfirmedException))]
+    [TestCase("not-existing", "Passwd2!", typeof(UserNotFoundException))]
+    public void AuthenticateFailTest(string userName, string password, Type type)
     {
         AuthRequestDto requestDto = new(userName, password);
-        if (type == "password")
-            Assert.ThrowsAsync<AuthenticationFailedException>(async () =>
-            {
-                await _authenticationManager.Authenticate(requestDto);
-            });
-        else if (type == "user")
-            Assert.ThrowsAsync<UserNotFoundException>(async () =>
-            {
-                await _authenticationManager.Authenticate(requestDto);
-            });
-        else if (type == "email")
-            Assert.ThrowsAsync<EmailNotConfirmedException>(async () =>
-            {
-                await _authenticationManager.Authenticate(requestDto);
-            });
+        
+        Assert.ThrowsAsync(type, async () =>
+        {
+            await _authenticationManager.Authenticate(requestDto);
+        });
     }
 
     [TestCase("admin", "Passwd1!")]
@@ -65,16 +53,16 @@ public class AuthenticationManagerTests : TestBase
     
     public async Task RefreshTokenFailTest(string token)
     {
-        
+        // TODO
     }
 
     public async Task RevokeRefreshTokenSuccessTest()
     {
-        
+        // TODO
     }
 
     public async Task RevokeRefreshTokenFailTest()
     {
-        
+        // TODO
     }
 }

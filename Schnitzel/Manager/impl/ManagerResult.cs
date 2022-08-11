@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Identity;
 namespace Schnitzel.Manager.impl;
 
 /// <summary>
-/// ManagerResult describes if the manipulation of the database (save, create, update delte) has been successful or failed.
+/// ManagerResult describes if the manipulation of the database (save, create, update delete) has been successful or failed.
 /// If it has been failed additional information will be stored and accessible in the <see cref="Errors"/> field.
 /// </summary>
 public class ManagerResult

@@ -16,7 +16,7 @@ public class ConfigurationManager : IConfigurationManager
     {
         if (await Exists()) return await _contextManager.DbContext.Configuration.FirstOrDefaultAsync();
 
-        Configuration configuration = new Configuration()
+        var configuration = new Configuration
         {
             Active = false,
             MinPoints = 5,

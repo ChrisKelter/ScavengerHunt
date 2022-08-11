@@ -1,5 +1,6 @@
 ﻿using System.Text;
 using System.Text.Encodings.Web;
+using System.Web;
 using MailKit.Net.Smtp;
 using MimeKit;
 using MimeKit.Text;
@@ -98,7 +99,7 @@ public class MailManager : IMailManager
 
     public async Task SendFeedbackMail(string feedback, ApplicationUser? user)
     {
-        var encodedFeedback = System.Web.HttpUtility.HtmlEncode(feedback).Replace("\n", "<br/>");
+        var encodedFeedback = HttpUtility.HtmlEncode(feedback).Replace("\n", "<br/>");
         var username = user == null ? "an anonymous user" : $"{user.FirstName} {user.LastName} ({user.UserName})";
 
         var content = $@"

@@ -15,6 +15,9 @@ namespace Test.Configuration;
 /// </summary>
 public class TestDbInitializer
 {
+    protected TestDbInitializer()
+    {
+    }
     /// <summary>
     /// Ensures that the database has been created.
     /// Create and add the required user roles and stores them in the database.

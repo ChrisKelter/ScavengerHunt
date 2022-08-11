@@ -30,7 +30,7 @@ public class PlaceCaptureManager : IPlaceCaptureManager
 
     private async Task<ManagerResult> CreateWithUniquePoints(Place place, Team team)
     {
-        var placeCaptureUniquePoints = new PlaceCapture()
+        var placeCaptureUniquePoints = new PlaceCapture
         {
             Place = place,
             Team = team,
@@ -49,7 +49,7 @@ public class PlaceCaptureManager : IPlaceCaptureManager
         
         if (place.PlacePoints is null) return ManagerResult.Failed("PlacePoints does not exist for this place!");
 
-        var placeCapture = new PlaceCapture()
+        var placeCapture = new PlaceCapture
         {
             Place = place,
             Team = team,

@@ -4,7 +4,7 @@ using System.Linq;
 
 namespace Test;
 
-public class Util
+public static class Util
 {
     private static readonly string MainProjectMainSolutionFile = "Schnitzel.sln";
     
@@ -38,7 +38,6 @@ public class Util
         if (parentDir is not null && parentDir.GetFiles().Any(f => f.Name == MainProjectMainSolutionFile))
         {
             return Path.Combine(parentDir.FullName, "Test");
-            //return parentDir.FullName + Path.DirectorySeparatorChar + "Test";
         }
 
         throw new FileNotFoundException("could not find TestPath directory");
