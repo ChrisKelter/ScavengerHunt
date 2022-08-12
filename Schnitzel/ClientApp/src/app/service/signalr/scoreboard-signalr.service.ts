@@ -13,7 +13,7 @@ export class ScoreboardSignalrService extends SignalrService implements IScorebo
 
   constructor(@Inject('BASE_URL') baseUrl: string) {
     super(baseUrl + 'hub/scoreboard');
-    this.initiateConnection();
+    this.initiateConnection().catch(console.error);
   }
 
   private readonly updated: Subject<string> = new BehaviorSubject<string>('');

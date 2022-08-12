@@ -1,4 +1,5 @@
 import * as signalR from '@microsoft/signalr';
+import {LogLevel} from '@microsoft/signalr';
 import {Subject} from "rxjs";
 
 export type ClientMethod = { name: string; method: (...args: any[]) => void };
@@ -19,6 +20,7 @@ export abstract class SignalrService {
     return new Promise((resolve, reject) => {
       this.connection = new signalR.HubConnectionBuilder()
         .withUrl(this.hubUrl) // the SignalR server url
+        .configureLogging(LogLevel.Warning)
         .build();
 
       this.setSignalrClientMethods();
@@ -37,7 +39,6 @@ export abstract class SignalrService {
         });
     });
   }
-
 
   private setSignalrClientMethods(): void {
     this.clientMethods.forEach(m => this.connection?.on(m.name, m.method));
