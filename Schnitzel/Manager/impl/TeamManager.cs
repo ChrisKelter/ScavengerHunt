@@ -21,6 +21,12 @@ public class TeamManager : ITeamManager
 
     public async Task<Result<Team>> Create(string teamName, ApplicationUser creator)
     {
+        if (teamName.Length < 1)
+        {
+            _logger.LogInformation("{} tried to create a team with empty name", creator.UserName);
+            return new NameEmptyError();
+        }
+        
         if (IsNameTaken(teamName))
         {
             _logger.LogInformation("{} tried to create a team with existing name {}", creator.UserName, teamName);
@@ -155,6 +161,7 @@ public class TeamManager : ITeamManager
     }
 }
 
+public record NameEmptyError() : ErrorResult<Team>("Team name must not be empty");
 public record NameTakenError() : ErrorResult<Team>("Team name already taken");
 public record InvalidAccessCodeError() : ErrorResult<Team>("Invalid access code");
 public record InvalidSubjectError() : ErrorResult<Team>("Invalid subject");
