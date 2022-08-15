@@ -5,15 +5,19 @@ using Schnitzel.Hubs;
 
 namespace Schnitzel.Manager.impl;
 
-class GameManager : IGameManager
+public class GameManager : IGameManager
 {
     public record InvalidCodeError() : ErrorResult("Invalid place code");
 
     public record NotInTeamError() : ErrorResult<GameStatus>("Your are not in a team");
 
     public record InvalidStatusError() : ErrorResult<GameStatus>("Invalid status for this action");
+
     public record DatabaseError() : ErrorResult("Database error");
+
     public record InvalidSubjectError() : ErrorResult("Invalid subject");
+
+    public record ResubmitError() : ErrorResult("Already submitted this place");
 
 
     private readonly ITeamManager _teamManager;
@@ -73,7 +77,11 @@ class GameManager : IGameManager
         {
             _logger.LogError("{} ({}) could not capture place {}: {}", user.UserName, team.Name, place.Name,
                 captureResult);
-            return new DatabaseError();
+            
+            // TODO: change result type of PlaceCaptureManager to typed Result so this can be checked without string comparison
+            return captureResult.Errors.Any(e => e.Contains("exists already"))
+                ? new ResubmitError()
+                : new DatabaseError();
         }
 
         await _teamHub.Clients.Group(team.Id).LocationFound();
