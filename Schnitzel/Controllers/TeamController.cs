@@ -38,8 +38,8 @@ public class TeamController : ControllerBase
     public async Task<ActionResult<TeamResponseDto>> Create(TeamCreateRequest request)
     {
         var user = await _userManager.RequireCurrentUser(User);
-        var team = await _teamManager.Create(request.Name, user);
-        return team != null ? new TeamResponseDto(team) : BadRequest("Team already exists");
+        var result = await _teamManager.Create(request.Name, user);
+        return result.IsSuccess ? new TeamResponseDto(result.Value) : BadRequest(result.Reason);
     }
 
     /// <summary>
@@ -62,8 +62,8 @@ public class TeamController : ControllerBase
     public async Task<ActionResult<TeamResponseDto>> Join(TeamJoinRequest request)
     {
         var user = await _userManager.RequireCurrentUser(User);
-        var team = await _teamManager.Join(request.AccessCode, user);
-        return team != null ? new TeamResponseDto(team) : BadRequest("Invalid access code");
+        var result = await _teamManager.Join(request.AccessCode, user);
+        return result.IsSuccess ? new TeamResponseDto(result.Value) : BadRequest(result.Reason);
     }
 
     /// <summary>
@@ -73,6 +73,7 @@ public class TeamController : ControllerBase
     public async Task<ActionResult> Leave()
     {
         var user = await _userManager.RequireCurrentUser(User);
-        return await _teamManager.Leave(user) ? Ok() : BadRequest("You are not in a team");
+        var result = await _teamManager.Leave(user);
+        return result.IsSuccess ? Ok() : BadRequest(result.Reason);
     }
 }
