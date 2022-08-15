@@ -8,6 +8,18 @@ namespace Schnitzel.Manager.impl;
 
 public class TeamManager : ITeamManager
 {
+    public record NameEmptyError() : ErrorResult<Team>("Team name must not be empty");
+
+    public record NameTakenError() : ErrorResult<Team>("Team name already taken");
+
+    public record InvalidAccessCodeError() : ErrorResult<Team>("Invalid access code");
+
+    public record InvalidSubjectError() : ErrorResult<Team>("Invalid subject");
+
+    public record NotInTeamError() : ErrorResult<Team>("Your are not in a team");
+
+    public record DatabaseError() : ErrorResult<Team>("Database error");
+
     private readonly IContextManager _contextManager;
     private readonly IHubContext<TeamHub, ITeamHub> _hub;
     private readonly ILogger<TeamManager> _logger;
@@ -26,7 +38,7 @@ public class TeamManager : ITeamManager
             _logger.LogInformation("{} tried to create a team with empty name", creator.UserName);
             return new NameEmptyError();
         }
-        
+
         if (IsNameTaken(teamName))
         {
             _logger.LogInformation("{} tried to create a team with existing name {}", creator.UserName, teamName);
@@ -68,7 +80,8 @@ public class TeamManager : ITeamManager
 
         if (team.Subject != user.Subject)
         {
-            _logger.LogInformation("{}({}) tried to join team {} in other subject {}", user.UserName, user.Subject.Name, team.Name, team.Subject.Name);
+            _logger.LogInformation("{}({}) tried to join team {} in other subject {}", user.UserName, user.Subject.Name,
+                team.Name, team.Subject.Name);
             return new InvalidSubjectError();
         }
 
@@ -160,10 +173,3 @@ public class TeamManager : ITeamManager
         }
     }
 }
-
-public record NameEmptyError() : ErrorResult<Team>("Team name must not be empty");
-public record NameTakenError() : ErrorResult<Team>("Team name already taken");
-public record InvalidAccessCodeError() : ErrorResult<Team>("Invalid access code");
-public record InvalidSubjectError() : ErrorResult<Team>("Invalid subject");
-public record NotInTeamError() : ErrorResult<Team>("Your are not in a team");
-public record DatabaseError() : ErrorResult<Team>("Database error");
