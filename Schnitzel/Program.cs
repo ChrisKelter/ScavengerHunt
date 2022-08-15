@@ -121,10 +121,8 @@ var app = builder.Build();
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
-{
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
-}
 
 if (app.Environment.IsDevelopment())
 {
@@ -160,8 +158,8 @@ app.UseAuthorization();
 
 
 app.MapControllerRoute(
-    name: "default",
-    pattern: "{controller}/{action=Index}/{id?}");
+    "default",
+    "{controller}/{action=Index}/{id?}");
 
 app.MapFallbackToFile("index.html");
 
@@ -178,6 +176,10 @@ app.Run();
 
 // so we can used for testing
 // Details see: https://docs.microsoft.com/en-us/aspnet/core/migration/50-to-60-samples?view=aspnetcore-6.0
-public partial class Program
+
+namespace Schnitzel
 {
+    public class Program
+    {
+    }
 }

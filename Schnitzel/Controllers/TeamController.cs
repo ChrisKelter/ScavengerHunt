@@ -43,6 +43,18 @@ public class TeamController : ControllerBase
     }
 
     /// <summary>
+    ///     Join the hub of users team with the SignalR connection
+    /// </summary>
+    /// <param name="connectionId">ID of the SignalR connection</param>
+    [HttpPost("hub/{connectionId}")]
+    public async Task<ActionResult<TeamResponseDto>> JoinHub(string connectionId)
+    {
+        var user = await _userManager.RequireCurrentUser(User);
+        await _teamManager.JoinHub(user, connectionId);
+        return Ok();
+    }
+
+    /// <summary>
     /// Join a team. 
     /// </summary>
     /// <param name="request">The TeamJoinRequest containing the access code</param>

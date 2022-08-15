@@ -1,13 +1,12 @@
 import * as signalR from '@microsoft/signalr';
-import {LogLevel} from '@microsoft/signalr';
-import {Subject} from "rxjs";
+import {BehaviorSubject} from "rxjs";
 
 export type ClientMethod = { name: string; method: (...args: any[]) => void };
 
 export abstract class SignalrService {
   protected abstract clientMethods: ClientMethod[];
   private readonly hubUrl: string;
-  private _connectionId = new Subject<string>();
+  private _connectionId = new BehaviorSubject<string>("");
   public readonly connectionId$ = this._connectionId.asObservable();
 
   private connection?: signalR.HubConnection;
@@ -20,7 +19,6 @@ export abstract class SignalrService {
     return new Promise((resolve, reject) => {
       this.connection = new signalR.HubConnectionBuilder()
         .withUrl(this.hubUrl) // the SignalR server url
-        .configureLogging(LogLevel.Warning)
         .build();
 
       this.setSignalrClientMethods();

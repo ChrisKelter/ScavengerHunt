@@ -8,5 +8,5 @@ public class ScoreboardHub : Hub<IScoreboardHub>
 
 public interface IScoreboardHub
 {
-    Task Updated(string SubjectId);
+    Task Updated(string subjectId);
 }

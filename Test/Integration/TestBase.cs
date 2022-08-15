@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Microsoft.Extensions.DependencyInjection;
 using NUnit.Framework;
+using Schnitzel;
 using Schnitzel.Manager;
 using Test.Configuration;
 

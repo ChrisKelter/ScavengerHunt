@@ -2,7 +2,7 @@ using Schnitzel.Data.Model;
 
 namespace Schnitzel.Controllers.Dto;
 
-public record TeamResponseDto(string TeamName, string TeamId, string AccessCode, List<string> Members)
+public record TeamResponseDto(string Name, string Id, string AccessCode, List<string> Members)
 {
     public TeamResponseDto(Team team) : this(
         team.Name,
@@ -18,4 +18,5 @@ public record TeamResponseDto(string TeamName, string TeamId, string AccessCode,
 }
 
 public record TeamCreateRequest(string Name);
+
 public record TeamJoinRequest(string AccessCode);

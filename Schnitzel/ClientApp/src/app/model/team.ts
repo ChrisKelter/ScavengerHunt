@@ -1,7 +1,6 @@
-﻿
-export class Team {
+﻿export class Team {
   constructor(
-    public id: string,
+    readonly id: string,
     public name: string,
     public accessCode: string,
     public members: string[],

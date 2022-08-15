@@ -8,4 +8,5 @@ public interface ITeamManager
     Task<Team?> Join(string accessCode, ApplicationUser user);
     Task<bool> Leave(ApplicationUser user);
     Task<Team?> Load(ApplicationUser user);
+    Task JoinHub(ApplicationUser user, string connectionId);
 }

@@ -1,15 +1,15 @@
-import { Injectable } from '@angular/core';
+import {Injectable} from '@angular/core';
 import {AbstractApiService, ApiService} from "./api.service";
 import {Observable} from "rxjs";
-import {User} from "../model/user";
 import {Team} from "../model/team";
+import {TeamSignalrService} from "./signalr/team-signalr.service";
+import {filter, map, mergeAll} from "rxjs/operators";
 
 @Injectable({
   providedIn: 'root'
 })
 export class TeamService extends AbstractApiService {
-
-  constructor(private apiService: ApiService) {
+  constructor(private apiService: ApiService, private signalrService: TeamSignalrService) {
     super('/team');
   }
 
@@ -17,15 +17,25 @@ export class TeamService extends AbstractApiService {
     return this.apiService.get<Team>(this.endpoint());
   }
 
-  public create(name:string): Observable<Team> {
+  public create(name: string): Observable<Team> {
     return this.apiService.post<Team>(this.endpoint(), {name});
   }
 
-  public join(accessCode:string): Observable<Team> {
+  public join(accessCode: string): Observable<Team> {
     return this.apiService.put<Team>(this.endpoint(), {accessCode});
   }
 
   public leave(): Observable<boolean> {
     return this.apiService.delete<boolean>(this.endpoint());
+  }
+
+  public joinHub(): Observable<any> {
+    return this.signalrService.connectionId$.pipe(
+      filter(id => id != ""),
+      map((connectionId: string) => {
+        return this.apiService.post(this.endpoint(`/hub/${connectionId}`), {})
+      }),
+      mergeAll()
+    );
   }
 }
