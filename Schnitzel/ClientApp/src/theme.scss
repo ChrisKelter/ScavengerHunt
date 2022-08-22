@@ -1,0 +1,9 @@
+﻿@import "light-theme";
+
+@media (prefers-color-scheme: light), (prefers-color-scheme: no-preference) {
+  @import "light-theme";
+}
+
+@media (prefers-color-scheme: dark) {
+  @import "dark-theme";
+}
