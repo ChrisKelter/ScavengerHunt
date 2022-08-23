@@ -7,6 +7,7 @@ using Microsoft.OpenApi.Models;
 using Schnitzel;
 using Schnitzel.Data;
 using Schnitzel.Data.Model;
+using Schnitzel.Hubs;
 using Schnitzel.Manager;
 using Schnitzel.Manager.impl;
 using ConfigurationManager = Schnitzel.Manager.impl.ConfigurationManager;
@@ -29,6 +30,7 @@ builder.Services.AddScoped<IPlaceCaptureManager, PlaceCaptureManager>();
 
 
 builder.Services.AddControllersWithViews();
+builder.Services.AddSignalR();
 
 // add connection to database
 if (builder.Environment.IsDevelopment())
@@ -124,6 +126,7 @@ if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
+    app.UseHttpsRedirection();
 }
 
 // init mock data for database and file manager
@@ -145,7 +148,6 @@ using (var scope = app.Services.CreateScope())
     fileManager.InitializeStorage();
 }
 
-app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
 
@@ -158,6 +160,15 @@ app.MapControllerRoute(
     pattern: "{controller}/{action=Index}/{id?}");
 
 app.MapFallbackToFile("index.html");
+
+// signalR endpoints
+app.UseEndpoints(endpoints =>
+{
+    endpoints.MapControllers();
+    endpoints.MapHub<TeamHub>("/hub/team");
+    endpoints.MapHub<ScoreboardHub>("/hub/scoreboard");
+});
+
 
 app.Run();
 
