@@ -1,65 +1,154 @@
 using System.Security.Cryptography;
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
 using Schnitzel.Data.Model;
+using Schnitzel.Hubs;
 
 namespace Schnitzel.Manager.impl;
 
-class TeamManager : ITeamManager
+public class TeamManager : ITeamManager
 {
     private readonly IContextManager _contextManager;
+    private readonly IHubContext<TeamHub, ITeamHub> _hub;
     private readonly ILogger<TeamManager> _logger;
 
-    public TeamManager(IContextManager contextManager, ILogger<TeamManager> logger)
+    public TeamManager(IContextManager contextManager, ILogger<TeamManager> logger, IHubContext<TeamHub, ITeamHub> hub)
     {
         _contextManager = contextManager;
         _logger = logger;
+        _hub = hub;
     }
 
-    public async Task<Team?> Create(string teamName, ApplicationUser creator)
+    public async Task<Result<Team>> Create(string teamName, ApplicationUser creator)
     {
+        if (teamName.Length < 1)
+        {
+            _logger.LogInformation("{} tried to create a team with empty name", creator.UserName);
+            return new NameEmptyError();
+        }
+        
+        if (IsNameTaken(teamName))
+        {
+            _logger.LogInformation("{} tried to create a team with existing name {}", creator.UserName, teamName);
+            return new NameTakenError();
+        }
+
+        await _contextManager.DbContext.Entry(creator).Reference(u => u.Subject).LoadAsync();
+
+        if (await Load(creator) != null)
+        {
+            _logger.LogInformation("User already in team -> leaving");
+            await Leave(creator);
+        }
+
         var team = new Team
         {
-            Name = teamName, 
+            Name = teamName,
             AccessCode = GenerateUniqueAccessCode(),
             Subject = creator.Subject
         };
         team.Members.Add(creator);
 
-        var result = await _contextManager.Create(team);
-        if (result.Succeeded) return team;
-        _logger.LogError("Could not create team: {}", result);
-        return null;
+        var dbResult = await _contextManager.Create(team);
+        if (!dbResult.Succeeded)
+        {
+            _logger.LogError("Could not create team: {}", dbResult);
+            return new DatabaseError();
+        }
+
+        return new SuccessResult<Team>(team);
     }
 
-    public async Task<Team?> Join(string accessCode, ApplicationUser user)
+    public async Task<Result<Team>> Join(string accessCode, ApplicationUser user)
     {
         var team = await _contextManager.DbContext.Team.FirstOrDefaultAsync(t => t.AccessCode == accessCode);
-        if (team is null) return null;
+        if (team is null) return new InvalidAccessCodeError();
+
+        await LoadSubject(user);
+
+        if (team.Subject != user.Subject)
+        {
+            _logger.LogInformation("{}({}) tried to join team {} in other subject {}", user.UserName, user.Subject.Name, team.Name, team.Subject.Name);
+            return new InvalidSubjectError();
+        }
+
+        var currentTeam = await Load(user);
+        if (team == currentTeam)
+        {
+            _logger.LogInformation("User tried to join team they are already in");
+            return new SuccessResult<Team>(team);
+        }
+
+        if (currentTeam != null)
+        {
+            _logger.LogInformation("User already in team -> leaving");
+            await Leave(user);
+        }
 
         team.Members.Add(user);
-        var result = await _contextManager.Update(team);
-        if(result.Succeeded) return team;
+        var dbResult = await _contextManager.Update(team);
+        if (!dbResult.Succeeded)
+        {
+            _logger.LogError("could not join team: {}", dbResult);
+            return new DatabaseError();
+        }
 
-        _logger.LogError("could not join team: {}", result);
-        return null;
+        await _hub.Clients.Group(team.Id).MembershipChanged();
+        return new SuccessResult<Team>(team);
     }
 
-    public async Task<bool> Leave(ApplicationUser user)
+    public async Task<Result> Leave(ApplicationUser user)
     {
         var team = await Load(user);
-        if (team is null) return false;
-        var removed =  team.Members.Remove(user);
-        
-        var result = await _contextManager.Update(team);
-        if(result.Succeeded) return removed;
-        _logger.LogError("could not leave team: {}", result.Errors.ToString());
-        return false;
+        if (team is null) return new NotInTeamError();
+
+        team.Members.Remove(user);
+        var dbResult = await _contextManager.Update(team);
+        if (!dbResult.Succeeded)
+        {
+            _logger.LogError("could not leave team: {}", dbResult);
+            return new DatabaseError();
+        }
+
+        if (team.Status == TeamStatus.Lobby && team.Members.Count == 0)
+        {
+            _logger.LogInformation("Team {} is empty and only ever came to lobby -> deleting", team.Name);
+            await _contextManager.Remove(team);
+        }
+
+        await _hub.Clients.Group(team.Id).MembershipChanged();
+        return new SuccessResult();
     }
 
     public async Task<Team?> Load(ApplicationUser user)
     {
-        await _contextManager.DbContext.Entry(user).Reference(u=>u.Team).LoadAsync();
+        await _contextManager.DbContext.Entry(user).Reference(u => u.Team).LoadAsync();
         return user.Team;
+    }
+
+    public async Task JoinHub(ApplicationUser user, string connectionId)
+    {
+        var team = await Load(user);
+        if (team is null)
+        {
+            _logger.LogWarning("{} tried to join team hub without being in a team", user.UserName);
+            return;
+        }
+
+        await _hub.Groups.AddToGroupAsync(connectionId, team.Id);
+        _logger.LogInformation("{} joined team hub for team {} ({})", user.UserName, team.Name, team.Id);
+    }
+
+    private bool IsNameTaken(string teamName)
+    {
+        return _contextManager.DbContext.Team
+            .Any(t => t.Name == teamName);
+    }
+
+    // TODO: Should this be done this way, or with auto-include or by using the subject-manager?
+    private async Task LoadSubject(ApplicationUser user)
+    {
+        await _contextManager.DbContext.Entry(user).Reference(u => u.Subject).LoadAsync();
     }
 
     private string GenerateUniqueAccessCode()
@@ -67,10 +156,14 @@ class TeamManager : ITeamManager
         while (true)
         {
             var accessCode = RandomNumberGenerator.GetInt32(100000, 1000000).ToString();
-            if (!_contextManager.DbContext.Team.Any(t => t.AccessCode == accessCode))
-            {
-                return accessCode;
-            }
+            if (!_contextManager.DbContext.Team.Any(t => t.AccessCode == accessCode)) return accessCode;
         }
     }
 }
+
+public record NameEmptyError() : ErrorResult<Team>("Team name must not be empty");
+public record NameTakenError() : ErrorResult<Team>("Team name already taken");
+public record InvalidAccessCodeError() : ErrorResult<Team>("Invalid access code");
+public record InvalidSubjectError() : ErrorResult<Team>("Invalid subject");
+public record NotInTeamError() : ErrorResult<Team>("Your are not in a team");
+public record DatabaseError() : ErrorResult<Team>("Database error");

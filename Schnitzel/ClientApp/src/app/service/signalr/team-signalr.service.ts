@@ -14,7 +14,7 @@ export class TeamSignalrService extends SignalrService implements ITeamSignalrSe
 
   constructor(@Inject('BASE_URL') baseUrl: string) {
     super(baseUrl + 'hub/team');
-    this.initiateConnection();
+    this.initiateConnection().catch(console.error);
   }
 
   private readonly membershipChanged: Subject<void> = new Subject<void>();

@@ -1,31 +1,31 @@
-import { BrowserModule } from '@angular/platform-browser';
-import { NgModule } from '@angular/core';
+import {BrowserModule} from '@angular/platform-browser';
+import {NgModule} from '@angular/core';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
-import { HttpClientModule } from '@angular/common/http';
-import { AppComponent } from './app.component';
-import { AppRoutingModule } from './app-routing.module';
-import { NotFoundComponent } from './view/error/not-found/not-found.component';
+import {HttpClientModule} from '@angular/common/http';
+import {AppComponent} from './app.component';
+import {AppRoutingModule} from './app-routing.module';
+import {NotFoundComponent} from './view/error/not-found/not-found.component';
 import {MenubarModule} from "primeng/menubar";
-import { AccessDeniedComponent } from './view/error/access-denied/access-denied.component';
-import { SecuredComponent } from './view/secured/secured.component';
-import { AdminComponent } from './view/admin/admin.component';
+import {AccessDeniedComponent} from './view/error/access-denied/access-denied.component';
+import {SecuredComponent} from './view/secured/secured.component';
+import {AdminComponent} from './view/admin/admin.component';
 import {MessageModule} from "primeng/message";
 import {MessagesModule} from "primeng/messages";
 import {AUTH_SERVICE, AuthModule, PROTECTED_FALLBACK_PAGE_URI, PUBLIC_FALLBACK_PAGE_URI} from "ngx-auth";
 import {ACCESS_DENIED_FALLBACK_PAGE_URI, LOGIN_SUCCESS_FALLBACK_PAGE_URI} from "./authentication/tokens";
-import { LoginComponent } from './view/public/login/login.component';
+import {LoginComponent} from './view/public/login/login.component';
 import {CardModule} from "primeng/card";
 import {InputTextModule} from "primeng/inputtext";
 import {ButtonModule} from "primeng/button";
-import { RegisterComponent } from './view/public/register/register.component';
-import { PasswordResetComponent } from './view/public/password-reset/password-reset.component';
-import { ConfirmEmailComponent } from './view/public/confirm-email/confirm-email.component';
+import {RegisterComponent} from './view/public/register/register.component';
+import {PasswordResetComponent} from './view/public/password-reset/password-reset.component';
+import {ConfirmEmailComponent} from './view/public/confirm-email/confirm-email.component';
 import {DropdownModule} from "primeng/dropdown";
 import {PasswordModule} from "primeng/password";
 import {DividerModule} from "primeng/divider";
 import {BrowserAnimationsModule} from "@angular/platform-browser/animations";
 import {ProgressSpinnerModule} from "primeng/progressspinner";
-import { UserManagementComponent } from './view/admin/user-management/user-management.component';
+import {UserManagementComponent} from './view/admin/user-management/user-management.component';
 import {ConfirmPopupModule} from "primeng/confirmpopup";
 import {ToastModule} from "primeng/toast";
 import {TableModule} from "primeng/table";
@@ -37,11 +37,13 @@ import {MultiSelectModule} from "primeng/multiselect";
 import {AuthenticationService} from "./authentication/authentication.service";
 import {AvatarModule} from "primeng/avatar";
 import {MenuModule} from "primeng/menu";
-import { MenuComponent } from './component/menu/menu.component';
+import {MenuComponent} from './component/menu/menu.component';
 import {ScannerComponent} from "./component/scanner/scanner.component";
 import {ZXingScannerModule} from "@zxing/ngx-scanner";
 import {WelcomeComponent} from "./view/secured/welcome/welcome.component";
 import {PanelModule} from "primeng/panel";
+import {LobbyComponent} from "./view/secured/lobby/lobby.component";
+import {QrCodeModule} from "ng-qrcode";
 
 @NgModule({
   declarations: [
@@ -57,7 +59,8 @@ import {PanelModule} from "primeng/panel";
     UserManagementComponent,
     MenuComponent,
     ScannerComponent,
-    WelcomeComponent
+    WelcomeComponent,
+    LobbyComponent
   ],
   imports: [
     BrowserAnimationsModule,
@@ -89,6 +92,7 @@ import {PanelModule} from "primeng/panel";
     MenuModule,
     ZXingScannerModule,
     PanelModule,
+    QrCodeModule,
   ],
   providers: [
     {provide: PROTECTED_FALLBACK_PAGE_URI, useValue: '/secured'},
@@ -99,4 +103,5 @@ import {PanelModule} from "primeng/panel";
   ],
   bootstrap: [AppComponent]
 })
-export class AppModule { }
+export class AppModule {
+}

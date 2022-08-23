@@ -81,14 +81,14 @@ public class DbInitializer
         }
         else logger.LogInformation("Could not add max, user may already exist");
 
-        var addSusi = await userManager.Create(new ApplicationUser()
+        var addSusi = await userManager.Create(new ApplicationUser
         {
             UserName = "susi",
             FirstName = "Susi",
             LastName = "Kaufgern",
             Email = "susi@example.com",
             EmailConfirmed = true,
-            Subject = physik
+            Subject = mathematik
         }, password);
         if (!addSusi.Succeeded) logger.LogInformation("Could not add susi, user may already exist");
 

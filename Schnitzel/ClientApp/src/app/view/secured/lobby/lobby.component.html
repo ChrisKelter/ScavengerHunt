@@ -1,0 +1,27 @@
+<p-messages></p-messages>
+<p-card *ngIf="team" [header]="'Team: ' + team.name">
+  <div style="text-align: center">
+    <qr-code [margin]="0" [size]="256" [value]="team.accessCode"></qr-code>
+    <h2 style="letter-spacing: .2em">{{team.accessCode}}</h2>
+  </div>
+
+  <p-table [value]="team.members">
+    <ng-template pTemplate="header">
+      <tr>
+        <th><strong>Spieler</strong></th>
+      </tr>
+    </ng-template>
+    <ng-template let-player pTemplate="body">
+      <tr>
+        <td>{{player}}</td>
+      </tr>
+    </ng-template>
+  </p-table>
+
+  <ng-template pTemplate="footer">
+    <p-button (click)="doLeave()" icon="pi pi-minus-circle" label="Team verlassen" pRipple style="margin-right: .5em"
+              styleClass="p-button-danger" type="button"></p-button>
+    <p-button (click)="doStart()" icon="pi pi-play" label="Starten" pRipple styleClass="p-button-info"
+              type="button"></p-button>
+  </ng-template>
+</p-card>
