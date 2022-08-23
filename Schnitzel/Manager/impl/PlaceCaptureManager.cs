@@ -47,6 +47,7 @@ public class PlaceCaptureManager : IPlaceCaptureManager
             if (!res.Succeeded) return res;
         }
         
+        await _contextManager.DbContext.Entry(place).Reference(p=>p.PlacePoints).LoadAsync();
         if (place.PlacePoints is null) return ManagerResult.Failed("PlacePoints does not exist for this place!");
 
         var placeCapture = new PlaceCapture
@@ -68,5 +69,11 @@ public class PlaceCaptureManager : IPlaceCaptureManager
     {
         return await _contextManager.DbContext.PlaceCapture.
             AnyAsync(e => e.Place.Id == place.Id && e.Team.Id == team.Id);
+    }
+
+    public async Task<List<PlaceCapture>> Load(Team team)
+    {
+        return await _contextManager.DbContext.PlaceCapture.
+            Where(p => p.Team == team).ToListAsync();
     }
 }

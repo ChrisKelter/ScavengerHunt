@@ -10,4 +10,5 @@ public interface ITeamHub
 {
     Task MembershipChanged();
     Task LocationFound();
+    Task StatusChanged();
 }

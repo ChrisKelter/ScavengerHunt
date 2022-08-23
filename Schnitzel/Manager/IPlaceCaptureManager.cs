@@ -24,4 +24,6 @@ public interface IPlaceCaptureManager
     /// <param name="team">to check</param>
     /// <returns>true if a team has captured the <param name="place"></param></returns>
     public Task<bool> Exists(Place place, Team team);
+
+    Task<List<PlaceCapture>> Load(Team team);
 }

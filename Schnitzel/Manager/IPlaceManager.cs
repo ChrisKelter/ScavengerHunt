@@ -12,6 +12,8 @@ public interface IPlaceManager
     /// <param name="id">of the place</param>
     /// <returns>the place with the given <param name="id"></param></returns>
     public Task<Place?> Load(string id);
+    
+    public Task<List<Place>> Load(Subject subject);
     /// <summary>
     /// Creates a new place object if no other place with the same Id exists.
     /// </summary>

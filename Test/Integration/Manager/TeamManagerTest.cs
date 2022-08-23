@@ -3,7 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using NUnit.Framework;
 using Schnitzel.Data.Model;
 using Schnitzel.Manager;
-using Schnitzel.Manager.impl;
+using static Schnitzel.Manager.impl.TeamManager;
 
 namespace Test.Integration.Manager;
 
