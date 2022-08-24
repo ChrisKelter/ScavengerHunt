@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.SignalR;
 using Schnitzel.Controllers.Dto;
 using Schnitzel.Data.Model;
 using Schnitzel.Hubs;
+using static Schnitzel.Manager.ResultExtensions;
 
 namespace Schnitzel.Manager.impl;
 
@@ -56,7 +57,7 @@ public class GameManager : IGameManager
         }
 
         await _teamHub.Clients.Group(team.Id).StatusChanged();
-        return new SuccessResult();
+        return Success();
     }
 
     public async Task<Result> Submit(string code, ApplicationUser user)
@@ -87,7 +88,7 @@ public class GameManager : IGameManager
         await _teamHub.Clients.Group(team.Id).LocationFound();
         await _scoreboardHub.Clients.All.Updated(team.Subject.Id);
 
-        return new SuccessResult();
+        return Success();
     }
 
     public async Task<Result<GameStatus>> Load(ApplicationUser user)
@@ -103,6 +104,6 @@ public class GameManager : IGameManager
         var found = await _placeCaptureManager.Load(team);
         var notFound = places.Where(p => found.All(pc => pc.Place != p)).ToList();
 
-        return new SuccessResult<GameStatus>(new GameStatus(found, notFound));
+        return Success(new GameStatus(found, notFound));
     }
 }
