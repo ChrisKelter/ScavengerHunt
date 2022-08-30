@@ -48,6 +48,7 @@ import { PlaceManagementComponent } from './view/admin/place-management/place-ma
 import {CheckboxModule} from "primeng/checkbox";
 import {InputTextareaModule} from "primeng/inputtextarea";
 import {ToolbarModule} from "primeng/toolbar";
+import {InputNumberModule} from "primeng/inputnumber";
 
 @NgModule({
   declarations: [
@@ -101,6 +102,7 @@ import {ToolbarModule} from "primeng/toolbar";
     CheckboxModule,
     InputTextareaModule,
     ToolbarModule,
+    InputNumberModule,
   ],
   providers: [
     {provide: PROTECTED_FALLBACK_PAGE_URI, useValue: '/secured'},

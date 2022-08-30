@@ -7,6 +7,8 @@ import {PlaceService} from "../../../service/place.service";
 import {SubjectService} from "../../../service/subject.service";
 import { createHeader } from 'src/app/util/pdfUtil';
 import {jsPDF} from "jspdf";
+import {Coordinate} from "../../../model/coordinate";
+import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 
 @Component({
   selector: 'app-place-management',
@@ -16,33 +18,52 @@ import {jsPDF} from "jspdf";
 })
 export class PlaceManagementComponent implements OnInit {
   @ViewChild(Table) placeTable?: Table;
-  loading: boolean = false;
+  loading: boolean = true;
   subjects: Subject[] = [];
+  placeDialogForm: FormGroup;
+  displayPlaceDialog: boolean = false
+  places: Place[] = []
+  dialogPlace: Place = new Place();
 
   constructor(private placeService: PlaceService,
               private subjectService: SubjectService,
               private confirmationService: ConfirmationService,
-              private messageService: MessageService) {
+              private messageService: MessageService,
+              formBuilder: FormBuilder) {
+    this.placeDialogForm = formBuilder.group({
+      name: [undefined, Validators.required],
+      description: [undefined, Validators.required],
+      subject: [undefined],
+      lo: [undefined],
+      la: [undefined],
+      uniquePoints: [0, Validators.required]
+    })
   }
 
-  places: Place[] = []
-  private clonedPlaces: { [id: string]: Place; } = {};
-
-  shownQr: string | null = null;
-  showQrDialog = false;
-
   ngOnInit(): void {
-    this.loading = true
+    this.loadPlaces()
+    this.loadSubjects()
+  }
+
+  loadSubjects(): void {
+    this.subjectService.loadAll().subscribe(
+      result => {
+        this.subjects = result
+      },
+      _ => {
+        this.messageService.add({severity: 'error', summary: 'Studienrichtungen konnten nicht geladen werden'})
+      }
+    )
+  }
+
+  loadPlaces(): void {
     this.placeService.loadAll().subscribe(
       result => {
         this.places = result;
         this.loading = false
       },
-      error => console.error(error)
-    )
-    this.subjectService.loadAll().subscribe(
-      result => {
-        this.subjects = result
+      _ => {
+        this.messageService.add({severity: 'error', summary: 'Orte konnten nicht geladenw erden'})
       }
     )
   }
@@ -52,56 +73,87 @@ export class PlaceManagementComponent implements OnInit {
     this.placeTable?.filterGlobal((event.target as HTMLInputElement).value, 'contains')
   }
 
-  onRowEditSave(place: Place, ri: number) {
-    this.placeService.create(place).subscribe(success => {
-      if (place.id.startsWith('_')) {
-        this.removePlace(place)
-        delete this.clonedPlaces[place.id]
-        this.places.push(success)
-      } else {
-        this.places[ri] = success;
-      }
 
-      this.messageService.add({severity: 'success', summary: 'Erfolgreich gespeichert.'})
-    }, () => {
-      delete this.clonedPlaces[place.id]
-      if (place.id.startsWith('_')) this.removePlace(place)
-      else this.places[ri] = place
 
-      this.messageService.add({severity: 'error', summary: 'Speichern fehlgeschlagen.'})
-    })
+  onOpenDialog(place?: Place) {
+    this.placeDialogForm.reset();
+    if (place) {
+      this.dialogPlace = place;
+      this.placeDialogForm.patchValue(this.dialogPlace)
+      this.placeDialogForm.get('subject')?.setValue(this.dialogPlace.subject?.id)
+      this.placeDialogForm.get('la')?.setValue(this.dialogPlace.coordinates?.latitude)
+      this.placeDialogForm.get('lo')?.setValue(this.dialogPlace.coordinates?.longitude)
+    } else {
+      this.dialogPlace = new Place()
+      this.placeDialogForm.patchValue(this.dialogPlace)
+    }
+
+    this.displayPlaceDialog = true
   }
 
-  onRowEditInit(place: Place) {
-    this.clonedPlaces[place.id] = place
+  doSave(): void {
+    const place = this.getPlaceFromForm();
+    if (this.dialogPlace.id.startsWith('_')) {
+      this.placeService.create(place).subscribe(
+        newPlace => {
+          this.places.push(newPlace)
+          this.messageService.add({severity: 'success', summary: 'Ort wurde erfolgreich erstellt'})
+          this.displayPlaceDialog = false
+        },
+        _ => {
+          this.messageService.add({severity: 'error', summary: 'Ort konnte nicht gespeichert werden'})
+        }
+      )
+    } else {
+      this.placeService.update(place).subscribe(
+        p => {
+          this.updatePlaceInList(p)
+          this.messageService.add({severity: 'success', summary: 'Ort wurde erfolgreich gepseichert'})
+          this.displayPlaceDialog = false
+        },
+        _ => {
+          this.messageService.add({severity: 'error', summary: 'Änderungen konnten nicht gespeichert werden'})
+        }
+      )
+    }
   }
 
-  onRowEditCancel(place: Place, ri: number) {
-    if (place.id.startsWith('_')) this.removePlace(place)
-    else this.places[ri] = this.clonedPlaces[place.id]
-  }
+  private getPlaceFromForm(): Place {
+    const name = this.placeDialogForm.get('name')?.value
+    const description = this.placeDialogForm.get('description')?.value
+    const subjectId = this.placeDialogForm.get('subject')?.value
+    const subject = this.subjects.find(s => s.id = subjectId)
+    const la = this.placeDialogForm.get('la')?.value
+    const lo = this.placeDialogForm.get('lo')?.value
+    const uniquePoints = this.placeDialogForm.get('uniquePoints')?.value
+    let coordinates = undefined
+    if (la && lo) {
+      coordinates = new Coordinate(
+        la,
+        lo
+      )
+    }
 
-  addRow() {
-    let place = new Place();
-    this.placeTable?.value.unshift(place)
-    this.placeTable?.initRowEdit(place)
-    this.onRowEditInit(place)
-  }
-
-  onDelete(place: Place) {
-    this.placeService.delete(place.id).subscribe(
-      () => {
-        this.messageService.add({severity: 'success', summary: 'Ort gelöscht'})
-        this.removePlace(place)
-      }, () => {
-        this.messageService.add({severity: 'error', summary: 'Löschen fehlgeschlagen'})
-      }
+    return new Place(
+      this.dialogPlace.id,
+      name,
+      description,
+      uniquePoints,
+      new Date(),
+      new Date(),
+      subject,
+      coordinates
     )
   }
 
-  private removePlace(place: Place) {
-    this.places = this.places.filter(p => p !== place)
+  private updatePlaceInList(place: Place): void {
+    const idx = this.places.findIndex(p => p.id === place.id);
+    if (idx >= 0) {
+      this.places[idx] = place;
+    }
   }
+
+
 
   confirmRemove(event: Event, place: Place) {
     this.confirmationService.confirm({
@@ -112,12 +164,27 @@ export class PlaceManagementComponent implements OnInit {
       rejectLabel: 'Nein',
       accept: () => {
         //confirm action
-        this.onDelete(place)
+        this.doRemove(place)
       },
       reject: () => {
         //reject action
       }
     });
+  }
+
+  doRemove(place: Place) {
+    this.placeService.delete(place.id).subscribe(
+      () => {
+        this.messageService.add({severity: 'success', summary: 'Ort gelöscht'})
+        this.removePlaceFromList(place)
+      }, () => {
+        this.messageService.add({severity: 'error', summary: 'Löschen fehlgeschlagen'})
+      }
+    )
+  }
+
+  private removePlaceFromList(place: Place) {
+    this.places = this.places.filter(p => p !== place)
   }
 
   async exportPdf() {

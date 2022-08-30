@@ -1,4 +1,5 @@
-﻿using Schnitzel.Data.Model;
+﻿using Schnitzel.Controllers;
+using Schnitzel.Data.Model;
 using Schnitzel.Manager.impl;
 
 namespace Schnitzel.Manager;
@@ -37,4 +38,10 @@ public interface ISubjectManager
     /// <param name="subject"></param>
     /// <returns>ManagerResult which gives information if the operation was successful or not</returns>
     public Task<ManagerResult> Remove(Subject subject);
+
+    /// <summary>
+    /// Loads all subjects from the database
+    /// </summary>
+    /// <returns>list of all subjects</returns>
+    public Task<List<Subject>> All();
 }

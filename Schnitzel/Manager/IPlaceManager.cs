@@ -33,4 +33,11 @@ public interface IPlaceManager
     /// <param name="place">to remove</param>
     /// <returns>ManagerResult which gives information if the operation was successful or not</returns>
     public Task<ManagerResult> Remove(Place place);
+    /// <summary>
+    /// Loads all stored places
+    /// </summary>
+    /// <returns>a list of all stored places</returns>
+    public Task<List<Place>> All();
+
+    public Task LoadSubject(Place place);
 }

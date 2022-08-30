@@ -17,6 +17,11 @@ public class SubjectManager : ISubjectManager
         return await _contextManager.DbContext.Subject.FirstOrDefaultAsync(e => e.Id == id);
     }
 
+    public async Task<List<Subject>> All()
+    {
+        return await _contextManager.DbContext.Subject.ToListAsync();
+    }
+
     public async Task<bool> Exists(string name)
     {
         return await _contextManager.DbContext.Subject.AnyAsync(e => e.Name == name);
