@@ -1,6 +1,6 @@
 <p-confirmPopup></p-confirmPopup>
 <p-toast></p-toast>
-<p-table #user_table styleClass="mt-5"  [showLoader]="false" [value]="users" dataKey="id" [rows]="10" [paginator]="true"
+<p-table #user_table styleClass="mt-2"  [showLoader]="false" [value]="users" dataKey="id" [rows]="10" [paginator]="true"
          responsiveLayout="scroll" [loading]="loading" [globalFilterFields]="['userName','firstName','lastName','roles']" >
   <ng-template pTemplate="caption">
     <div class="flex align-items-center justify-content-between">
@@ -35,8 +35,8 @@
       </td>
       <td>
         <button pButton pRipple icon="pi pi-info" class="p-button-rounded p-button mr-2" (click)="onOpenInfo(user)"></button>
-        <button pButton pRipple icon="pi pi-user-edit" class="p-button-rounded p-button-success mr-2" (click)="onOpenEdit(user)"></button>
-        <button pButton pRipple icon="pi pi-shield" class="p-button-rounded p-button-success mr-2" (click)="onOpenChangeRole(user)"></button>
+        <button pButton pRipple icon="pi pi-user-edit" class="p-button-rounded mr-2" (click)="onOpenEdit(user)"></button>
+        <button pButton pRipple icon="pi pi-shield" class="p-button-rounded mr-2" (click)="onOpenChangeRole(user)"></button>
         <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-warning" [disabled]="user.userName === currentUsername" (click)="onOpenRemove(user, $event)"></button>
       </td>
     </tr>

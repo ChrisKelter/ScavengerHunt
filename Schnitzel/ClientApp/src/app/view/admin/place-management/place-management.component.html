@@ -1,7 +1,7 @@
 <p-toast></p-toast>
 <p-confirmPopup></p-confirmPopup>
 
-<p-table #placeTable [value]="places" dataKey="id" [rows]="10" [paginator]="true"
+<p-table #placeTable styleClass="mt-2" [value]="places" dataKey="id" [rows]="10" [paginator]="true"
          [globalFilterFields]="['name', 'description', 'subject.name']"  [rowHover]="true"
          [loading]="loading" [showLoader]="false" [scrollable]="true" [rowsPerPageOptions]="[5,10,20]"
          currentPageReportTemplate="Zeige {first} bis {last} von {totalRecords} Einträgen" [showCurrentPageReport]="true">
@@ -9,8 +9,8 @@
     <div class="flex align-items-center justify-content-between">
       <h4 class="m-0">Orteverwaltung</h4>
       <div>
-        <button pButton pRipple label="Neuer Ort" icon="pi pi-plus" class="p-button-success mr-2" (click)="onOpenDialog()" ></button>
-        <button pButton pRipple label="Export" icon="pi pi-file-pdf" class="p-button-help mr-2" (click)="exportPdf()"></button>
+        <button pButton pRipple label="Neuer Ort" icon="pi pi-plus" class="p-button mr-2" (click)="onOpenDialog()" ></button>
+        <button pButton pRipple label="Export" icon="pi pi-file-pdf" class="p-button mr-2" (click)="exportPdf()"></button>
         <span class="p-input-icon-left">
               <i class="pi pi-search"></i>
               <input pInputText type="text" (input)="onFilter($event)" placeholder="Suche..." />
@@ -56,10 +56,10 @@
       </td>
       <td>
         <button  pButton type="button" icon="pi pi-pencil"
-                (click)="onOpenDialog(place)" class="p-button-rounded p-button-text mr-2"></button>
+                (click)="onOpenDialog(place)" class="p-button-rounded p-button mr-2"></button>
         <button pButton type="button" icon="pi pi-trash"
                 (click)="confirmRemove($event, place)"
-                class="p-button-rounded p-button-text p-button-danger"></button>
+                class="p-button-rounded p-button p-button-warning"></button>
       </td>
     </tr>
   </ng-template>
