@@ -49,8 +49,8 @@ export class SearchingComponent implements OnInit {
 
   onScanSuccess(qr: string) {
     this.gameService.submit(qr).subscribe(
-      _ => this.messageService.add({severity: 'success', summary: 'Ort erfolgreich gescannt.', life:1000 }),
-      _ => this.messageService.add({severity: 'error', summary: 'Ort bereits gescannt', life:1000 })
+      _ => this.messageService.add({severity: 'success', summary: 'Ort erfolgreich gescannt.', life: 3000 }),
+      _ => this.messageService.add({severity: 'error', summary: 'Ort bereits gescannt', life: 3000 })
     )
   }
 

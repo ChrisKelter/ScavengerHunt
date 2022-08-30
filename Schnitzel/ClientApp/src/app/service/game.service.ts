@@ -20,6 +20,6 @@ export class GameService extends AbstractApiService {
   }
 
   public submit(code: string): Observable<any> {
-    return this.apiService.post(this.endpoint('/submit'), code);
+    return this.apiService.post(this.endpoint(`/submit/${code}`), {});
   }
 }
