@@ -7,7 +7,7 @@ using static Schnitzel.Data.Model.UserRoles;
 namespace Schnitzel.Controllers;
 
 [ApiController]
-[Route("[controller]")]
+[Route("api/[controller]")]
 [Authorize]
 public class ScoreboardController : ControllerBase
 {
