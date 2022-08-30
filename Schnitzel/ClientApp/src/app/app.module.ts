@@ -49,6 +49,7 @@ import {CheckboxModule} from "primeng/checkbox";
 import {InputTextareaModule} from "primeng/inputtextarea";
 import {ToolbarModule} from "primeng/toolbar";
 import {InputNumberModule} from "primeng/inputnumber";
+import { SubjectManagementComponent } from './view/admin/subject-management/subject-management.component';
 
 @NgModule({
   declarations: [
@@ -66,7 +67,8 @@ import {InputNumberModule} from "primeng/inputnumber";
     ScannerComponent,
     WelcomeComponent,
     LobbyComponent,
-    PlaceManagementComponent
+    PlaceManagementComponent,
+    SubjectManagementComponent
   ],
   imports: [
     BrowserAnimationsModule,

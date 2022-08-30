@@ -15,6 +15,7 @@ import {UserManagementComponent} from "./view/admin/user-management/user-managem
 import {WelcomeComponent} from "./view/secured/welcome/welcome.component";
 import {LobbyComponent} from "./view/secured/lobby/lobby.component";
 import {PlaceManagementComponent} from "./view/admin/place-management/place-management.component";
+import {SubjectManagementComponent} from "./view/admin/subject-management/subject-management.component";
 
 
 const adminRoles: UserRole[] = [
@@ -47,6 +48,7 @@ const routes: Routes = [
     children: [
       {path: '', component: PlaceManagementComponent, data: {roles: adminRoles}},
       {path: 'place', component: PlaceManagementComponent, data: {roles: adminRoles}},
+      {path: 'subject', component: SubjectManagementComponent, data: {roles: adminRoles}},
       {path: 'user', component: UserManagementComponent, data: {roles: adminRoles}},
     ]
   },
