@@ -56,5 +56,6 @@ public class ScoreboardManager : IScoreboardManager
     private IQueryable<IGrouping<string, PlaceCapture>> ScoreboardQuery(Subject subject) =>
         _contextManager.DbContext.PlaceCapture
             .Where(capture => capture.Team.Subject == subject && capture.Team.Status != TeamStatus.Lobby)
-            .GroupBy(capture => capture.Team.Id);
+            .GroupBy(capture => capture.Team.Id)
+            .OrderByDescending(g => g.Sum(c => c.Points));
 }
