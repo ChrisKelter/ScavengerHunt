@@ -45,9 +45,9 @@ const routes: Routes = [
     canActivateChild: [ProtectedRoleGuard],
     data: {roles: adminRoles},
     children: [
-      {path: '', component: UserManagementComponent},
+      {path: '', component: PlaceManagementComponent, data: {roles: adminRoles}},
+      {path: 'place', component: PlaceManagementComponent, data: {roles: adminRoles}},
       {path: 'user', component: UserManagementComponent, data: {roles: adminRoles}},
-      {path: 'place', component: PlaceManagementComponent, data: {roles: adminRoles}}
     ]
   },
   {path: 'login', component: LoginComponent, canActivate: [PublicGuard]},
