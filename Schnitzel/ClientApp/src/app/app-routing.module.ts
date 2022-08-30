@@ -13,7 +13,10 @@ import {ConfirmEmailComponent} from "./view/public/confirm-email/confirm-email.c
 import {PasswordResetComponent} from "./view/public/password-reset/password-reset.component";
 import {UserManagementComponent} from "./view/admin/user-management/user-management.component";
 import {WelcomeComponent} from "./view/secured/welcome/welcome.component";
-import {LobbyComponent} from "./view/secured/lobby/lobby.component";
+import {GameComponent} from "./view/game/game.component";
+import {SearchingComponent} from "./view/game/searching/searching.component";
+import {FinishedComponent} from "./view/game/finished/finished.component";
+import {LobbyComponent} from "./view/game/lobby/lobby.component";
 
 
 const adminRoles: UserRole[] = [
@@ -34,7 +37,17 @@ const routes: Routes = [
     children: [
       {path: '', component: WelcomeComponent},
       {path: 'welcome', component: WelcomeComponent},
-      {path: 'challenge/lobby', component: LobbyComponent},
+    ],
+  },
+  {
+    path: 'game',
+    component: GameComponent,
+    canActivate: [ProtectedGuard],
+    canActivateChild: [ProtectedGuard],
+    children: [
+      {path: 'lobby', component: LobbyComponent},
+      {path: 'searching', component: SearchingComponent},
+      {path: 'finished', component: FinishedComponent}
     ]
   },
   {

@@ -1,0 +1,25 @@
+.game-container {
+  position: absolute;
+  top: 80px;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  overflow-y: auto;
+}
+
+:host ::ng-deep .game-tabView {
+  height: 100%;
+  width: 100%;
+}
+
+:host ::ng-deep .game-tabView .p-tabview-panels {
+  height: calc(100% - 50px);
+  overflow-y: auto;
+}
+
+.scan-button-container{
+  position: absolute;
+  bottom: 2rem;
+  left: 0;
+  right: 0;
+}

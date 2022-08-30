@@ -42,8 +42,17 @@ import {ScannerComponent} from "./component/scanner/scanner.component";
 import {ZXingScannerModule} from "@zxing/ngx-scanner";
 import {WelcomeComponent} from "./view/secured/welcome/welcome.component";
 import {PanelModule} from "primeng/panel";
-import {LobbyComponent} from "./view/secured/lobby/lobby.component";
 import {QrCodeModule} from "ng-qrcode";
+import { GameComponent } from './view/game/game.component';
+import {LeafletModule} from "@asymmetrik/ngx-leaflet";
+import {ConfirmDialogModule} from "primeng/confirmdialog";
+import {ProgressBarModule} from "primeng/progressbar";
+import {SidebarModule} from "primeng/sidebar";
+import { SearchingComponent } from './view/game/searching/searching.component';
+import { FinishedComponent } from './view/game/finished/finished.component';
+import { LobbyComponent } from './view/game/lobby/lobby.component';
+import {TabViewModule} from "primeng/tabview";
+import { PlaceCardComponent } from './component/place-card/place-card.component';
 
 @NgModule({
   declarations: [
@@ -60,7 +69,11 @@ import {QrCodeModule} from "ng-qrcode";
     MenuComponent,
     ScannerComponent,
     WelcomeComponent,
-    LobbyComponent
+    GameComponent,
+    SearchingComponent,
+    FinishedComponent,
+    LobbyComponent,
+    PlaceCardComponent
   ],
   imports: [
     BrowserAnimationsModule,
@@ -93,6 +106,11 @@ import {QrCodeModule} from "ng-qrcode";
     ZXingScannerModule,
     PanelModule,
     QrCodeModule,
+    LeafletModule,
+    ConfirmDialogModule,
+    ProgressBarModule,
+    SidebarModule,
+    TabViewModule
   ],
   providers: [
     {provide: PROTECTED_FALLBACK_PAGE_URI, useValue: '/secured'},

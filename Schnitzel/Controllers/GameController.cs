@@ -21,11 +21,11 @@ public class GameController : ControllerBase
 
 
     /// <summary>
-    ///     Submit a code of a found place
+    /// Submit a code of a found place
     /// </summary>
     /// <param name="code">The content of the scanned QR code</param>
-    [HttpPost("submit/{code}")]
-    public async Task<ActionResult> Submit(string code)
+    [HttpPost("submit")]
+    public async Task<ActionResult> Submit([FromBody] string code)
     {
         var user = await _userManager.RequireCurrentUser(User);
         var result = await _gameManager.Submit(code, user);

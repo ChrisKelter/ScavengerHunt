@@ -2,7 +2,7 @@ using Schnitzel.Data.Model;
 
 namespace Schnitzel.Controllers.Dto;
 
-public record TeamResponseDto(string Name, string Id, string AccessCode, List<string> Members)
+public record TeamResponseDto(string Name, string Id, string AccessCode, List<string> Members, TeamStatus status)
 {
     public TeamResponseDto(Team team) : this(
         team.Name,
@@ -11,7 +11,8 @@ public record TeamResponseDto(string Name, string Id, string AccessCode, List<st
         team.Members
             .Select(m => m.UserName)
             .OrderBy(m => m)
-            .ToList()
+            .ToList(),
+        team.Status
     )
     {
     }
