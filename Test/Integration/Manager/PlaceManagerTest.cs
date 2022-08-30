@@ -216,4 +216,25 @@ public class PlaceManagerTest : TestBase
         Assert.IsFalse(res.Succeeded);
     }
 
+    [Test]
+    public async Task TestLoadSubject()
+    {
+        var place = await _placeManager.Load("place-01");
+        Assert.NotNull(place);
+        Assert.Null(place.Subject);
+        await _placeManager.LoadSubject(place);
+        Assert.Null(place.Subject);
+    }
+
+    [Test]
+    public async Task TestLoadSubjectExists()
+    {
+        var place = await _placeManager.Load("place-03");
+        Assert.NotNull(place);
+        await _placeManager.LoadSubject(place);
+        Assert.NotNull(place.Subject);
+        Assert.AreEqual("mathematik", place.Subject.Id);
+        Assert.AreEqual("Mathematik", place.Subject.Name);
+    }
+
 }
