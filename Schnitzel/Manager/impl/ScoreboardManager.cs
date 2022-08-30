@@ -27,6 +27,7 @@ public class ScoreboardManager : IScoreboardManager
         await _contextManager.DbContext.Entry(user).Reference(u => u.Team).LoadAsync();
         if (user.Team == null) return new NotInTeamError();
         if (user.Team.Status == TeamStatus.Lobby) return new InvalidStatusError();
+        await _contextManager.DbContext.Entry(user.Team).Reference(t => t.Subject).LoadAsync();
 
         var scoreboard = await ScoreboardQuery(user.Team.Subject)
             .Select(g => new ScoreBoardEntry(
