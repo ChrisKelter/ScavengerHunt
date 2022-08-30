@@ -1,5 +1,6 @@
 namespace Schnitzel.Controllers.Dto;
 
+public record ScoreBoardEntry(string Name, int Score, int Rank);
 
-public record ScoreBoardEntry(string Name, int Score);
-public record DetailedScoreboardEntry(string Name, int Score, IEnumerable<string> Members);
+public record DetailedScoreboardEntry(string Name, int Score, int Rank, IEnumerable<string> Members) :
+    ScoreBoardEntry(Name, Score, Rank);

@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Schnitzel.Controllers.Dto;
 using Schnitzel.Data.Model;
+using static Schnitzel.Manager.ResultExtensions;
 
 namespace Schnitzel.Manager.impl;
 
@@ -29,13 +30,19 @@ public class ScoreboardManager : IScoreboardManager
         if (user.Team.Status == TeamStatus.Lobby) return new InvalidStatusError();
         await _contextManager.DbContext.Entry(user.Team).Reference(t => t.Subject).LoadAsync();
 
-        var scoreboard = await ScoreboardQuery(user.Team.Subject)
-            .Select(g => new ScoreBoardEntry(
+        var scores = await ScoreboardQuery(user.Team.Subject)
+            .Select(g => new
+            {
                 g.First().Team.Name,
-                g.Sum(c => c.Points)
-            )).ToListAsync();
+                Score = g.Sum(c => c.Points)
+            }).ToListAsync();
 
-        return ResultExtensions.Success(scoreboard);
+        var ranks = CalculateRanks(scores.Select(s => s.Score));
+        var scoreboard = scores
+            .Zip(ranks, (s, r) => new ScoreBoardEntry(s.Name, s.Score, r))
+            .ToList();
+
+        return Success(scoreboard);
     }
 
     public async Task<Result<List<DetailedScoreboardEntry>>> LoadWithDetails(string subjectId)
@@ -43,14 +50,38 @@ public class ScoreboardManager : IScoreboardManager
         var subject = await _subjectManager.Load(subjectId);
         if (subject is null) return new InvalidSubjectError();
 
-        var scoreboard = await ScoreboardQuery(subject)
-            .Select(g => new DetailedScoreboardEntry(
+        var scores = await ScoreboardQuery(subject)
+            .Select(g => new
+            {
                 g.First().Team.Name,
-                g.Sum(c => c.Points),
-                g.First().Team.Members.Select(u => u.UserName)
-            )).ToListAsync();
+                Score = g.Sum(c => c.Points),
+                Members = g.First().Team.Members.Select(u => u.UserName)
+            }).ToListAsync();
 
-        return ResultExtensions.Success(scoreboard);
+        var ranks = CalculateRanks(scores.Select(s => s.Score));
+        var scoreboard = scores
+            .Zip(ranks, (s, r) => new DetailedScoreboardEntry(s.Name, s.Score, r, s.Members))
+            .ToList();
+
+
+        return Success(scoreboard);
+    }
+
+    private static IEnumerable<int> CalculateRanks(IEnumerable<int> scores)
+    {
+        var rank = 0;
+        int? previousPoints = null;
+
+        foreach (var points in scores)
+        {
+            if (points != previousPoints)
+            {
+                rank++;
+                previousPoints = points;
+            }
+
+            yield return rank;
+        }
     }
 
     private IQueryable<IGrouping<string, PlaceCapture>> ScoreboardQuery(Subject subject) =>

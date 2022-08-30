@@ -21,7 +21,7 @@
 
     <ng-template pTemplate="body" let-entry let-index="rowIndex">
       <tr [class.highlight]="scoreboard && entry.name === team.name">
-        <td><strong>{{index+1}}.</strong></td>
+        <td><strong>{{entry.rank}}.</strong></td>
         <td>{{entry.name}}</td>
         <td>{{entry.score}}</td>
       </tr>
