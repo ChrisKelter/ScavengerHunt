@@ -111,7 +111,7 @@
 
 <p-dialog [header]="shownQr??''" [(visible)]="showQrDialog" (onHide)="shownQr=null" position="bottom"
           [draggable]="false" [modal]="true" [dismissableMask]="true" [style]="{width:'100vw',textAlign:'center'}">
-  <qr-code *ngIf="shownQr!=null" [value]="shownQr" [size]="256"></qr-code>
+  <qr-code *ngIf="shownQr!==null" [value]="shownQr" [size]="256"></qr-code>
 </p-dialog>
 
 <!-- QR-Codes for export -->
