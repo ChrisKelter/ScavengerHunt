@@ -1,0 +1,30 @@
+<h1>Punktestand</h1>
+
+<ng-container *ngIf="scoreboard.length<1">
+  <p>Es wurden noch keine Punkte verdient</p>
+</ng-container>
+
+<ng-container *ngIf="scoreboard.length>0">
+  <p-table [value]="scoreboard" responsiveLayout="scroll">
+
+    <ng-template pTemplate="header">
+      <tr>
+        <th></th>
+        <th pSortableColumn="name">Team
+          <p-sortIcon field="name"></p-sortIcon>
+        </th>
+        <th pSortableColumn="score">Punkte
+          <p-sortIcon field="score"></p-sortIcon>
+        </th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-entry let-index="rowIndex">
+      <tr [class.highlight]="scoreboard && entry.name === team.name">
+        <td><strong>{{index+1}}.</strong></td>
+        <td>{{entry.name}}</td>
+        <td>{{entry.score}}</td>
+      </tr>
+    </ng-template>
+  </p-table>
+</ng-container>

@@ -53,6 +53,7 @@ import { FinishedComponent } from './view/game/finished/finished.component';
 import { LobbyComponent } from './view/game/lobby/lobby.component';
 import {TabViewModule} from "primeng/tabview";
 import { PlaceCardComponent } from './component/place-card/place-card.component';
+import { ScoreboardComponent } from './component/scoreboard/scoreboard.component';
 
 @NgModule({
   declarations: [
@@ -73,7 +74,8 @@ import { PlaceCardComponent } from './component/place-card/place-card.component'
     SearchingComponent,
     FinishedComponent,
     LobbyComponent,
-    PlaceCardComponent
+    PlaceCardComponent,
+    ScoreboardComponent
   ],
   imports: [
     BrowserAnimationsModule,

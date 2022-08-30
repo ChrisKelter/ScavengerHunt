@@ -1,0 +1,4 @@
+.highlight {
+  background-color: var(--primary-500) !important;
+  color: var(--primary-color-text)  !important;
+}
