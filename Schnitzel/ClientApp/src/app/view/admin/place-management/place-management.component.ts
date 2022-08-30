@@ -24,6 +24,8 @@ export class PlaceManagementComponent implements OnInit {
   displayPlaceDialog: boolean = false
   places: Place[] = []
   dialogPlace: Place = new Place();
+  shownQr: string | null = null;
+  showQrDialog = false;
 
   constructor(private placeService: PlaceService,
               private subjectService: SubjectService,

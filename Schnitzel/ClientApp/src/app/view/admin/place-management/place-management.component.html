@@ -52,7 +52,7 @@
         {{place.uniquePoints}}
       </td>
       <td>
-        <qr-code [margin]="0" [size]="40" *ngIf="place.id" [value]="place.id"></qr-code>
+        <qr-code (click)="shownQr=place.id;showQrDialog=true" [margin]="0" [size]="40" *ngIf="place.id" [value]="place.id"></qr-code>
       </td>
       <td>
         <button  pButton type="button" icon="pi pi-pencil"
@@ -107,6 +107,11 @@
   </form>
 
   <button pButton icon="pi pi-check" iconPos="left" label="Speichern" type="submit" class="w-full" (click)="doSave()" [disabled]="placeDialogForm.invalid"></button>
+</p-dialog>
+
+<p-dialog [header]="shownQr??''" [(visible)]="showQrDialog" (onHide)="shownQr=null" position="bottom"
+          [draggable]="false" [modal]="true" [dismissableMask]="true" [style]="{width:'100vw',textAlign:'center'}">
+  <qr-code *ngIf="shownQr!=null" [value]="shownQr" [size]="256"></qr-code>
 </p-dialog>
 
 <!-- QR-Codes for export -->
