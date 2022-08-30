@@ -14,6 +14,7 @@ import {PasswordResetComponent} from "./view/public/password-reset/password-rese
 import {UserManagementComponent} from "./view/admin/user-management/user-management.component";
 import {WelcomeComponent} from "./view/secured/welcome/welcome.component";
 import {LobbyComponent} from "./view/secured/lobby/lobby.component";
+import {PlaceManagementComponent} from "./view/admin/place-management/place-management.component";
 
 
 const adminRoles: UserRole[] = [
@@ -46,7 +47,7 @@ const routes: Routes = [
     children: [
       {path: '', component: UserManagementComponent},
       {path: 'user', component: UserManagementComponent, data: {roles: adminRoles}},
-
+      {path: 'place', component: PlaceManagementComponent, data: {roles: adminRoles}}
     ]
   },
   {path: 'login', component: LoginComponent, canActivate: [PublicGuard]},

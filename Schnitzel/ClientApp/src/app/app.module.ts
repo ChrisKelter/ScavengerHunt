@@ -44,6 +44,10 @@ import {WelcomeComponent} from "./view/secured/welcome/welcome.component";
 import {PanelModule} from "primeng/panel";
 import {LobbyComponent} from "./view/secured/lobby/lobby.component";
 import {QrCodeModule} from "ng-qrcode";
+import { PlaceManagementComponent } from './view/admin/place-management/place-management.component';
+import {CheckboxModule} from "primeng/checkbox";
+import {InputTextareaModule} from "primeng/inputtextarea";
+import {ToolbarModule} from "primeng/toolbar";
 
 @NgModule({
   declarations: [
@@ -60,7 +64,8 @@ import {QrCodeModule} from "ng-qrcode";
     MenuComponent,
     ScannerComponent,
     WelcomeComponent,
-    LobbyComponent
+    LobbyComponent,
+    PlaceManagementComponent
   ],
   imports: [
     BrowserAnimationsModule,
@@ -93,6 +98,9 @@ import {QrCodeModule} from "ng-qrcode";
     ZXingScannerModule,
     PanelModule,
     QrCodeModule,
+    CheckboxModule,
+    InputTextareaModule,
+    ToolbarModule,
   ],
   providers: [
     {provide: PROTECTED_FALLBACK_PAGE_URI, useValue: '/secured'},

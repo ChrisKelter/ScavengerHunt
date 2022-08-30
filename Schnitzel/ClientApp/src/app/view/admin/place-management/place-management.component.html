@@ -1,0 +1,147 @@
+<p-toast></p-toast>
+<p-confirmPopup></p-confirmPopup>
+<p-card>
+  <p-toolbar styleClass="mb-2">
+    <ng-template pTemplate="left">
+      <button pButton pRipple label="Neuer Ort" icon="pi pi-plus" class="p-button-success mr-2" (click)="addRow()"></button>
+      <!--<button pButton pRipple icon="pi pi-trash" class="p-button-danger" (click)="onRemoveSelectedUsers($event)" [disabled]="!selectedUsers || !selectedUsers.length"></button> -->
+    </ng-template>
+
+    <ng-template pTemplate="right">
+      <button pButton pRipple label="Export" icon="pi pi-file-pdf" class="p-button-help" (click)="exportPdf()"></button>
+    </ng-template>
+  </p-toolbar>
+
+  <p-table #placeTable [value]="places" dataKey="id" editMode="row" [rows]="10" [paginator]="true"
+           [globalFilterFields]="['name', 'description', 'subject.name']"  [rowHover]="true"
+           [loading]="loading" [showLoader]="false" [scrollable]="true" [rowsPerPageOptions]="[5,10,20]"
+           currentPageReportTemplate="Zeige {first} bis {last} von {totalRecords} Einträgen" [showCurrentPageReport]="true">
+    <ng-template pTemplate="caption">
+      <div class="flex align-items-center justify-content-between">
+        <h3 class="m-0">Orteverwaltung</h3>
+        <span class="p-input-icon-left">
+                    <i class="pi pi-search"></i>
+                    <input pInputText type="text" (input)="onFilter($event)" placeholder="Suche..." />
+                </span>
+      </div>
+    </ng-template>
+
+    <ng-template pTemplate="header">
+      <tr>
+        <th pSortableColumn="name">Name<p-sortIcon field="name"></p-sortIcon></th>
+        <th pSortableColumn="description">Beschreibung<p-sortIcon field="description"></p-sortIcon></th>
+        <th pSortableColumn="subject.name">Studienrichtung<p-sortIcon field="subject.name"></p-sortIcon></th>
+        <th pSortableColumn="isLast">Letzter<p-sortIcon field="isLast"></p-sortIcon></th>
+        <th pSortableColumn="isLast">Schnatz<p-sortIcon field="isBonus"></p-sortIcon></th>
+        <th pSortableColumn="id">QR<p-sortIcon field="id"></p-sortIcon></th>
+        <th></th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="loadingbody">
+      <tr *ngFor="let number of [0,1,2,3,4]">
+        <td><p-skeleton></p-skeleton></td>
+        <td><p-skeleton></p-skeleton></td>
+        <td><p-skeleton></p-skeleton></td>
+        <td><p-skeleton></p-skeleton></td>
+        <td><p-skeleton></p-skeleton></td>
+        <td></td>
+      </tr>
+    </ng-template>
+
+
+    <ng-template pTemplate="body" let-place let-editing="editing" let-ri="rowIndex">
+      <tr [pEditableRow]="place">
+        <td>
+          <p-cellEditor>
+            <ng-template pTemplate="input">
+              <input pInputText type="text" [(ngModel)]="place.name" required>
+            </ng-template>
+            <ng-template pTemplate="output">
+              {{place.name}}
+            </ng-template>
+          </p-cellEditor>
+        </td>
+        <td>
+          <p-cellEditor>
+            <ng-template pTemplate="input">
+              <textarea pInputTextarea type="text" cols="30" [autoResize]="true" [(ngModel)]="place.description"
+                        required></textarea>
+            </ng-template>
+            <ng-template pTemplate="output">
+              {{place.description}}
+            </ng-template>
+          </p-cellEditor>
+        </td>
+        <td>
+          <p-cellEditor>
+            <ng-template pTemplate="input">
+              <p-dropdown id="subject" name="subject" [options]="subjects" [(ngModel)]="place.subject"
+                          placeholder="Studienrichtung" optionLabel="name"></p-dropdown>
+            </ng-template>
+            <ng-template pTemplate="output">
+              {{place.subject?.name??'Alle'}}
+            </ng-template>
+          </p-cellEditor>
+        </td>
+        <td>
+          <p-cellEditor>
+            <ng-template pTemplate="input">
+              <p-checkbox [binary]="true" [(ngModel)]="place.isLast"></p-checkbox>
+            </ng-template>
+            <ng-template pTemplate="output">
+              <p-avatar icon="pi pi-check" *ngIf="place.isLast"></p-avatar>
+            </ng-template>
+          </p-cellEditor>
+        </td>
+        <td>
+          <p-cellEditor>
+            <ng-template pTemplate="input">
+              <p-checkbox [binary]="true" [(ngModel)]="place.uniquePoints"></p-checkbox>
+            </ng-template>
+            <ng-template pTemplate="output">
+              <p-avatar icon="pi pi-check" *ngIf="place.uniquePoints"></p-avatar>
+            </ng-template>
+          </p-cellEditor>
+        </td>
+        <td>
+          <p-cellEditor>
+            <ng-template pTemplate="input">
+              <qr-code [margin]="0" [size]="10" [value]="place.id"></qr-code>
+            </ng-template>
+            <ng-template pTemplate="output">
+              <qr-code [margin]="0" [size]="10" *ngIf="place.id" [value]="place.id"></qr-code>
+            </ng-template>
+          </p-cellEditor>
+        </td>
+        <td>
+          <button *ngIf="!editing" pButton type="button" pInitEditableRow icon="pi pi-pencil"
+                  (click)="onRowEditInit(place)" class="p-button-rounded p-button-text mr-2"></button>
+          <button *ngIf="editing" pButton type="button" pSaveEditableRow icon="pi pi-check"
+                  (click)="onRowEditSave(place, ri)"
+                  class="p-button-rounded p-button-text p-button-success mr-2"></button>
+          <button *ngIf="editing" pButton type="button" pCancelEditableRow icon="pi pi-times"
+                  (click)="onRowEditCancel(place, ri)" class="p-button-rounded p-button-text p-button-danger mr-2"></button>
+          <button *ngIf="!editing" pButton type="button" pCancelEditableRow icon="pi pi-trash"
+                  (click)="confirmRemove($event, place)"
+                  class="p-button-rounded p-button-text p-button-danger"></button>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="summary">
+      <div class="flex align-items-center justify-content-between">
+        Insgesamt gibt es {{places ? places.length : 0}} Orte
+      </div>
+    </ng-template>
+  </p-table>
+</p-card>
+
+
+<p-dialog [header]="shownQr??''" [(visible)]="showQrDialog" (onHide)="shownQr=null" position="bottom"
+          [draggable]="false" [modal]="true" [dismissableMask]="true" [style]="{width:'100vw',textAlign:'center'}">
+  <qr-code [margin]="0" [size]="256" [value]="shownQr" *ngIf="shownQr"></qr-code>
+</p-dialog>
+
+<div *ngFor="let place of places" hidden>
+  <qr-code [margin]="0" [size]="32" [value]="place.id"></qr-code>
+</div>
