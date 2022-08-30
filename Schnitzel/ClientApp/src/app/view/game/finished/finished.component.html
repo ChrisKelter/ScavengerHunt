@@ -1,1 +1,14 @@
-<p>finished works!</p>
+<p-card *ngIf="isTeamFinished" style="text-align: center"><strong>🎉 Gratuliere ihr habt alle Orte gefunden! 🎉</strong></p-card>
+
+<p-table *ngIf="team" [value]="team.members">
+  <ng-template pTemplate="header">
+    <tr>
+      <th><strong>Spieler</strong></th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-player>
+    <tr>
+      <td>{{player}}</td>
+    </tr>
+  </ng-template>
+</p-table>
