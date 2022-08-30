@@ -53,7 +53,7 @@
       <td>
         <qr-code (click)="shownQr=place.id;showQrDialog=true" [margin]="0" [size]="40" *ngIf="place.id" [value]="place.id"></qr-code>
       </td>
-      <td class="text-right">
+      <td class="justify-content-end">
         <button  pButton type="button" icon="pi pi-pencil"
                 (click)="onOpenDialog(place)" class="p-button-rounded p-button mr-2"></button>
         <button pButton type="button" icon="pi pi-trash"
