@@ -6,13 +6,10 @@ import {PlaceCaptureDto, PlaceDto} from "../../dto/gameStatus";
   templateUrl: './place-card.component.html',
   styleUrls: ['./place-card.component.css']
 })
-export class PlaceCardComponent implements OnInit {
+export class PlaceCardComponent {
   @Input() places?: PlaceDto[] | PlaceCaptureDto[]
   @Input() icon: string = "pi pi-map"
 
   constructor() { }
-
-  ngOnInit(): void {
-  }
 
 }
