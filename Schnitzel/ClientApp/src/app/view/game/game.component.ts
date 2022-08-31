@@ -39,6 +39,7 @@ export class GameComponent implements OnInit {
               private teamService: TeamService,
               private authService: AuthenticationService,
               @Inject(PUBLIC_FALLBACK_PAGE_URI) private publicFallbackPageUri: string) {
+    this.authService.isAdmin().subscribe(a =>  this.isAdmin = a);
     this.gameMenuItems = [
       {
         label:'Campuskarte',
@@ -85,7 +86,6 @@ export class GameComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.authService.isAdmin().subscribe(a =>  this.isAdmin = a);
     this.loadCurrentTeam()
     this.loadCurrentUser()
   }
