@@ -31,7 +31,6 @@ export class WelcomeComponent implements OnInit {
 
   ngOnInit(): void {
     this.navigateIfInTeam();
-    console.log(this.router)
   }
 
   doJoin(): void {
@@ -40,7 +39,7 @@ export class WelcomeComponent implements OnInit {
 
     this.joinAction = true;
     this.teamService.join(id).subscribe(
-      () => this.navigateToLobby(),
+      () => this.navigateToGame(),
       (e) => {
         this.setMessage(e.error)
         this.joinAction = false;
@@ -54,7 +53,7 @@ export class WelcomeComponent implements OnInit {
 
     this.createAction = true;
     this.teamService.create(name).subscribe(
-      () => this.navigateToLobby(),
+      () => this.navigateToGame(),
       (e) => {
         this.setMessage(e.error)
         this.createAction = false
@@ -70,16 +69,15 @@ export class WelcomeComponent implements OnInit {
   private navigateIfInTeam() {
     this.teamService.current().subscribe((team) => {
         if (!!team) {
-          this.navigateToLobby()
+          this.navigateToGame()
         }
       },
       (e) => this.setMessage(e.error)
     )
   }
 
-  private navigateToLobby() {
-    console.info("Navigating to lobby", this.router);
-    this.router.navigate(['/secured/challenge/lobby'], {replaceUrl: true}).catch(console.error);
+  private navigateToGame() {
+    this.router.navigate(['/game'], {replaceUrl: true}).catch(console.error);
   }
 
   private setMessage(summary: string, severity: string = 'error') {

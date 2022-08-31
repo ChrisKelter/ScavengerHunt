@@ -19,10 +19,11 @@ export class TeamSignalrService extends SignalrService implements ITeamSignalrSe
 
   private readonly membershipChanged: Subject<void> = new Subject<void>();
   private readonly locationFound: Subject<void> = new Subject<void>();
+  private readonly statusChanged = new Subject<void>()
 
   public readonly membershipChanged$ = this.membershipChanged.asObservable();
   public readonly locationFound$ = this.locationFound.asObservable();
-
+  public readonly statusChanged$ = this.statusChanged.asObservable();
   protected clientMethods: ClientMethod[] = [
     {
       name: 'MembershipChanged',
@@ -31,6 +32,10 @@ export class TeamSignalrService extends SignalrService implements ITeamSignalrSe
     {
       name: 'LocationFound',
       method: () => this.locationFound.next(),
+    },
+    {
+      name: 'StatusChanged',
+      method: () => this.statusChanged.next()
     }
   ];
 }

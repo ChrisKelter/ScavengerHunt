@@ -43,7 +43,7 @@ public class TeamController : ControllerBase
     }
 
     /// <summary>
-    ///     Join the hub of users team with the SignalR connection
+    /// Join the hub of users team with the SignalR connection
     /// </summary>
     /// <param name="connectionId">ID of the SignalR connection</param>
     [HttpPost("hub/{connectionId}")]

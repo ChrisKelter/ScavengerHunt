@@ -15,17 +15,16 @@ export class SecuredComponent implements OnInit {
   user?: User;
   userItems: MenuItem[] = [];
   userDisplayName?: string
+  isAdmin = false
 
 
   constructor(private userService: UserService, private authService: AuthenticationService, private router: Router, @Inject(PUBLIC_FALLBACK_PAGE_URI) private publicFallbackPageUri: string) {
-    let isAdmin = false
-    this.authService.isAdmin().subscribe(a =>  isAdmin = a);
     this.userItems = [
       {
         label: 'Verwaltung',
         icon: 'pi pi-cog',
         routerLink: '/admin',
-        visible: isAdmin
+        visible: this.isAdmin
       },
       {
         label: 'Abmelden',
@@ -39,6 +38,7 @@ export class SecuredComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.authService.isAdmin().subscribe(a =>  this.isAdmin = a);
     this.loadCurrentUser()
   }
 

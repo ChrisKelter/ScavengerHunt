@@ -42,13 +42,22 @@ import {ScannerComponent} from "./component/scanner/scanner.component";
 import {ZXingScannerModule} from "@zxing/ngx-scanner";
 import {WelcomeComponent} from "./view/secured/welcome/welcome.component";
 import {PanelModule} from "primeng/panel";
-import {LobbyComponent} from "./view/secured/lobby/lobby.component";
 import {QrCodeModule} from "ng-qrcode";
 import { PlaceManagementComponent } from './view/admin/place-management/place-management.component';
 import {CheckboxModule} from "primeng/checkbox";
 import {InputTextareaModule} from "primeng/inputtextarea";
 import {ToolbarModule} from "primeng/toolbar";
 import {InputNumberModule} from "primeng/inputnumber";
+import { GameComponent } from './view/game/game.component';
+import {LeafletModule} from "@asymmetrik/ngx-leaflet";
+import {ConfirmDialogModule} from "primeng/confirmdialog";
+import {ProgressBarModule} from "primeng/progressbar";
+import {SidebarModule} from "primeng/sidebar";
+import { SearchingComponent } from './view/game/searching/searching.component';
+import { FinishedComponent } from './view/game/finished/finished.component';
+import { LobbyComponent } from './view/game/lobby/lobby.component';
+import {TabViewModule} from "primeng/tabview";
+import { PlaceCardComponent } from './component/place-card/place-card.component';
 
 @NgModule({
   declarations: [
@@ -66,7 +75,11 @@ import {InputNumberModule} from "primeng/inputnumber";
     ScannerComponent,
     WelcomeComponent,
     LobbyComponent,
-    PlaceManagementComponent
+    PlaceManagementComponent,
+    GameComponent,
+    SearchingComponent,
+    FinishedComponent,
+    PlaceCardComponent
   ],
   imports: [
     BrowserAnimationsModule,
@@ -103,6 +116,11 @@ import {InputNumberModule} from "primeng/inputnumber";
     InputTextareaModule,
     ToolbarModule,
     InputNumberModule,
+    LeafletModule,
+    ConfirmDialogModule,
+    ProgressBarModule,
+    SidebarModule,
+    TabViewModule
   ],
   providers: [
     {provide: PROTECTED_FALLBACK_PAGE_URI, useValue: '/secured'},

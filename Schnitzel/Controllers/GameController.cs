@@ -21,7 +21,7 @@ public class GameController : ControllerBase
 
 
     /// <summary>
-    ///     Submit a code of a found place
+    /// Submit a code of a found place
     /// </summary>
     /// <param name="code">The content of the scanned QR code</param>
     [HttpPost("submit/{code}")]
