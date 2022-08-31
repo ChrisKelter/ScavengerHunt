@@ -26,6 +26,7 @@ export class PlaceManagementComponent implements OnInit {
   dialogPlace: Place = new Place();
   shownQr: string | null = null;
   showQrDialog = false;
+  isUniquePoints = true
 
   constructor(private placeService: PlaceService,
               private subjectService: SubjectService,
@@ -38,7 +39,8 @@ export class PlaceManagementComponent implements OnInit {
       subject: [undefined],
       lo: [undefined],
       la: [undefined],
-      uniquePoints: [0, Validators.required]
+      uniquePoints: [0, Validators.required],
+      isUniquePoints: [this.isUniquePoints]
     })
   }
 
@@ -85,12 +87,19 @@ export class PlaceManagementComponent implements OnInit {
       this.placeDialogForm.get('subject')?.setValue(this.dialogPlace.subject?.id)
       this.placeDialogForm.get('la')?.setValue(this.dialogPlace.coordinates?.latitude)
       this.placeDialogForm.get('lo')?.setValue(this.dialogPlace.coordinates?.longitude)
+      this.setUniquePoints(this.dialogPlace.uniquePoints > 0);  // enable if unique points > 0
     } else {
       this.dialogPlace = new Place()
       this.placeDialogForm.patchValue(this.dialogPlace)
+      this.setUniquePoints(false);  // disable defalt for new place
     }
 
     this.displayPlaceDialog = true
+  }
+
+  private setUniquePoints(value: boolean) {
+    this.isUniquePoints = value;
+    this.placeDialogForm.get('isUniquePoints')?.setValue(this.isUniquePoints);
   }
 
   doSave(): void {
@@ -127,7 +136,7 @@ export class PlaceManagementComponent implements OnInit {
     const subject = this.subjects.find(s => s.id = subjectId)
     const la = this.placeDialogForm.get('la')?.value
     const lo = this.placeDialogForm.get('lo')?.value
-    const uniquePoints = this.placeDialogForm.get('uniquePoints')?.value
+    const uniquePoints = this.isUniquePoints ? this.placeDialogForm.get('uniquePoints')?.value : 0;
     let coordinates = undefined
     if (la && lo) {
       coordinates = new Coordinate(
@@ -153,6 +162,10 @@ export class PlaceManagementComponent implements OnInit {
     if (idx >= 0) {
       this.places[idx] = place;
     }
+  }
+
+  handleUniquePointsChange(e:any) {
+    this.isUniquePoints = e.checked
   }
 
 

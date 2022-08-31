@@ -90,8 +90,11 @@
     </div>
 
     <div class="field w-full">
-      <label for="uniquePoints">Eindeutige Punkte</label>
-      <p-inputNumber id="uniquePoints" class="w-full" styleClass="w-full" formControlName="uniquePoints"></p-inputNumber>
+      <div class="flex align-items-center">
+        <p-inputSwitch (onChange)="handleUniquePointsChange($event)" formControlName="isUniquePoints"></p-inputSwitch>
+        <div class="ml-2">Eindeutige Punkte</div>
+      </div>
+      <p-inputNumber *ngIf="isUniquePoints" class="w-full" styleClass="w-full" formControlName="uniquePoints"></p-inputNumber>
     </div>
 
     <div class="formgrid grid">
