@@ -19,6 +19,7 @@ export class SecuredComponent implements OnInit {
 
 
   constructor(private userService: UserService, private authService: AuthenticationService, private router: Router, @Inject(PUBLIC_FALLBACK_PAGE_URI) private publicFallbackPageUri: string) {
+    this.authService.isAdmin().subscribe(a =>  this.isAdmin = a);
     this.userItems = [
       {
         label: 'Verwaltung',
@@ -38,7 +39,6 @@ export class SecuredComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.authService.isAdmin().subscribe(a =>  this.isAdmin = a);
     this.loadCurrentUser()
   }
 
