@@ -87,6 +87,14 @@ public class GameManager : IGameManager
         await _teamHub.Clients.Group(team.Id).LocationFound();
         await _scoreboardHub.Clients.All.Updated(team.Subject.Id);
 
+        var (_, notFound) = await TeamPlaces(team);
+        if (notFound.Count == 0)
+        {
+            team.Status = TeamStatus.Finished;
+            await _contextManager.Update(team);
+            await _teamHub.Clients.Group(team.Id).StatusChanged();
+        }
+
         return new SuccessResult();
     }
 
@@ -95,14 +103,17 @@ public class GameManager : IGameManager
         var team = await _teamManager.Load(user);
         if (team == null) return new NotInTeamError();
         if (team.Status == TeamStatus.Lobby) return new InvalidStatusError();
+        var (found, notFound) = await TeamPlaces(team);
 
+        return new SuccessResult<GameStatus>(new GameStatus(found, notFound));
+    }
 
+    private async Task<(List<PlaceCapture> found, List<Place> notFound)> TeamPlaces(Team team)
+    {
         await _contextManager.DbContext.Entry(team).Reference(t => t.Subject).LoadAsync();
-
         var places = await _placeManager.Load(team.Subject);
         var found = await _placeCaptureManager.Load(team);
         var notFound = places.Where(p => found.All(pc => pc.Place != p)).ToList();
-
-        return new SuccessResult<GameStatus>(new GameStatus(found, notFound));
+        return (found, notFound);
     }
 }

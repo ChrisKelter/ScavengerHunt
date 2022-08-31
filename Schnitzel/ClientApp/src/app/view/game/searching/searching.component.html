@@ -1,0 +1,19 @@
+<p-toast></p-toast>
+<div class="game-container">
+  <div class="flex w-full h-full">
+    <p-tabView styleClass="game-tabView" class="game-tabView" [scrollable]="true">
+      <p-tabPanel header="Offene Standorte">
+        <app-place-card [places]="gameStatus?.notFound" icon="pi pi-map"></app-place-card>
+      </p-tabPanel>
+      <p-tabPanel header="Abgeschlossene Standorte">
+        <app-place-card [places]="gameStatus?.found" icon="pi pi-check"></app-place-card>
+      </p-tabPanel>
+    </p-tabView>
+  </div>
+</div>
+
+<div class="flex flex justify-content-center scan-button-container">
+    <button pButton id="scan-button" label="Scannen" icon="pi pi-camera" (click)="scanner.start()"></button>
+</div>
+
+<app-scanner #scanner (scanSuccess)="onScanSuccess($event)" header="QR Code des Ortes Scannen"></app-scanner>

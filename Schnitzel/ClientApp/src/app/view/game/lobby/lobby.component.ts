@@ -1,14 +1,15 @@
-import {Component, OnInit} from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import {MessageService} from "primeng/api";
+import {Team} from "../../../model/team";
 import {Router} from "@angular/router";
 import {TeamService} from "../../../service/team.service";
-import {Team} from "../../../model/team";
 import {TeamSignalrService} from "../../../service/signalr/team-signalr.service";
-import {MessageService} from "primeng/api";
+import {GameService} from "../../../service/game.service";
 
 @Component({
   selector: 'app-lobby',
   templateUrl: './lobby.component.html',
-  styleUrls: ['./lobby.component.scss'],
+  styleUrls: ['./lobby.component.css'],
   providers: [MessageService]
 })
 export class LobbyComponent implements OnInit {
@@ -17,11 +18,11 @@ export class LobbyComponent implements OnInit {
   constructor(private router: Router,
               private teamService: TeamService,
               private teamSignalrService: TeamSignalrService,
-              private messageService: MessageService) {
+              private messageService: MessageService,
+              private gameService: GameService) {
   }
 
   ngOnInit(): void {
-    console.log("LobbyComponent: ngOnInit");
     this.loadTeam();
 
     this.teamService.joinHub().subscribe(() => {
@@ -29,13 +30,20 @@ export class LobbyComponent implements OnInit {
         this.teamSignalrService.membershipChanged$.subscribe(() => {
           this.loadTeam();
         });
+
+        this.teamSignalrService.statusChanged$.subscribe(() => {
+          this.router.navigate(['/game/searching']).then()
+        })
       },
       (e) => this.setMessage(e.error)
     );
   }
 
   doStart(): void {
-    // TODO: start the game
+    this.gameService.start().subscribe(
+      _ =>  {},
+      _ => this.messageService.add({severity: 'error', summary: 'Spiel konnte nicht gestartet werden...'})
+    )
   }
 
   doLeave(): void {

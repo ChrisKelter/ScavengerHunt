@@ -1,0 +1,49 @@
+::ng-deep .ngxImageZoomContainer, ::ng-deep .ngxImageZoomThumbnail {
+  width: 100%!important;
+  height: auto!important;
+}
+
+.teamcode-box {
+  text-align: center;
+}
+
+.teamcode {
+  letter-spacing: 0.2em;
+}
+
+.map-header {
+  height: 40px;
+}
+
+.map {
+  height: calc(100% - 50px);
+  width: 100%;
+}
+
+::ng-deep .p-sidebar-content{
+  height: 100%!important;
+}
+
+:host ::ng-deep {
+.content-panel:first-child {
+  height: calc(100% - 80px);
+  display: flex;
+  flex-direction: column;
+}
+.p-panel .p-panel-header, .p-panel .p-panel-content {
+  border: none;
+  border-radius: 0;
+}
+.p-datatable-wrapper {
+  border: 1px solid #304562;
+  margin-top: 20px;
+th {
+  background: #304562 !important;
+}
+}
+p-sidebar {
+@media (min-width: 568px) {
+  text-align: center;
+}
+}
+}

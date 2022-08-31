@@ -1,0 +1,9 @@
+<p-card *ngFor="let nf of places" styleClass="mb-2">
+  <ng-template pTemplate="header">
+    <div class="flex justify-content-start align-items-center">
+      <p-avatar [icon]="icon" styleClass="mr-2 ml-2" shape="circle" size="large" ></p-avatar>
+      <h3>{{nf.name}}</h3>
+    </div>
+  </ng-template>
+  {{nf.description}}
+</p-card>
