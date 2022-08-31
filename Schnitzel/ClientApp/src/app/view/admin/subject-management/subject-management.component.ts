@@ -86,11 +86,19 @@ export class SubjectManagementComponent implements OnInit {
   doCreate(subject: Subject): void {
     this.subjectService.create(subject).subscribe(
       success => {
+        this.replaceNewSubject(subject, success)
         this.messageService.add({severity: 'success', summary: 'Neue Studienrichtung hinzugefügt'})
         this.subjectDialog = false;
       },
       error => this.messageService.add({severity: 'error', summary: 'Studienrichtung konnte nicht hinzugefügt werden'})
     );
+  }
+
+  private replaceNewSubject(subjectOld: Subject, subjectNew: Subject): void {
+    const idx = this.subjects.findIndex(s => s.id === subjectOld.id);
+    if (idx >= 0) {
+      this.subjects[idx] = subjectNew;
+    }
   }
 
   doUpdate(subject: Subject, index: number): void {
