@@ -42,6 +42,11 @@ export class AdminComponent implements OnInit {
         routerLink: 'place'
       },
       {
+        label: 'Studienrichtungen',
+        icon: 'fa-solid fa-graduation-cap',
+        routerLink: 'subject'
+      },
+      {
         label: 'Benutzer',
         icon: 'pi pi-user',
         routerLink: 'user',

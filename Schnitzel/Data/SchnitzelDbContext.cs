@@ -65,7 +65,8 @@ public sealed class SchnitzelDbContext : IdentityDbContext<ApplicationUser>
 
         modelBuilder.Entity<Place>()
             .HasOne(p => p.Subject)
-            .WithMany(s => s.Places);
+            .WithMany(s => s.Places)
+            .OnDelete(DeleteBehavior.SetNull);
 
         base.OnModelCreating(modelBuilder);
     }

@@ -33,7 +33,7 @@
         <p-tag styleClass="mr-2" severity="info" *ngFor="let role of user.roles" [value]="role"></p-tag>
         <p-tag *ngIf="user.roles.length <= 0" severity="info" value="-"></p-tag>
       </td>
-      <td>
+      <td class="text-right">
         <button pButton pRipple icon="pi pi-info" class="p-button-rounded p-button mr-2" (click)="onOpenInfo(user)"></button>
         <button pButton pRipple icon="pi pi-user-edit" class="p-button-rounded mr-2" (click)="onOpenEdit(user)"></button>
         <button pButton pRipple icon="pi pi-shield" class="p-button-rounded mr-2" (click)="onOpenChangeRole(user)"></button>
