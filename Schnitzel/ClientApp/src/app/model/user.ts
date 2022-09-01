@@ -8,8 +8,9 @@ export class User {
     public lastName: string,
     public roles: UserRole[],
     public email: string,
+    public subjectId: string,
     public password?: string,
-    public emailConfirmed?: boolean
+    public emailConfirmed?: boolean,
   ) {
   }
 }

@@ -14,9 +14,12 @@ namespace Schnitzel.Manager.impl;
 public class ApplicationUserManager : IApplicationUserManager
 {
     private readonly UserManager<ApplicationUser> _userManager;
-    public ApplicationUserManager(UserManager<ApplicationUser> userManager)
+    private readonly ISubjectManager _subjectManager;
+
+    public ApplicationUserManager(UserManager<ApplicationUser> userManager, ISubjectManager subjectManager)
     {
         _userManager = userManager;
+        _subjectManager = subjectManager;
     }
 
     public async Task<ApplicationUser?> LoadById(string id)
@@ -26,7 +29,7 @@ public class ApplicationUserManager : IApplicationUserManager
 
     public async Task<ApplicationUser?> Load(string? userName)
     {
-        return userName is null ? null :  await _userManager.FindByNameAsync(userName);
+        return userName is null ? null : await _userManager.FindByNameAsync(userName);
     }
 
     public async Task<bool> Exists(string userName) => await _userManager.Users.AnyAsync(u => u.UserName == userName);
@@ -53,7 +56,7 @@ public class ApplicationUserManager : IApplicationUserManager
     {
         var rmResult = await _userManager.RemovePasswordAsync(user);
         if (!rmResult.Succeeded) return ManagerResult.FromIdentityResult(rmResult);
-        
+
         var result = await _userManager.AddPasswordAsync(user, password);
         return ManagerResult.FromIdentityResult(result);
     }
@@ -128,7 +131,7 @@ public class ApplicationUserManager : IApplicationUserManager
         var result = await _userManager.AddToRolesAsync(user, roles);
         return ManagerResult.FromIdentityResult(result);
     }
-    
+
     /*public async Task<ManagerResult> RemoveFromRole(ApplicationUser user, string role)
     {
         var result = await _userManager.RemoveFromRoleAsync(user, role);
@@ -140,7 +143,7 @@ public class ApplicationUserManager : IApplicationUserManager
         var result = await _userManager.RemoveFromRolesAsync(user, roles);
         return ManagerResult.FromIdentityResult(result);
     }
-    
+
     /// <summary>
     /// Loads the user identified <paramref name="user"/> which contains an id, if the
     /// authenticated user.
@@ -152,7 +155,7 @@ public class ApplicationUserManager : IApplicationUserManager
         var username = user.Identity?.Name;
         if (username is null)
             return null;
-        
+
         return await Load(username);
     }
 
@@ -168,6 +171,9 @@ public class ApplicationUserManager : IApplicationUserManager
 
     public async Task<ApplicationUser> RegisterUser(UserDto newUser, ApplicationUser? current = null)
     {
+        var subject = await _subjectManager.Load(newUser.SubjectId);
+        if (subject is null) throw new UserManagerException.CreateUserFailed("invalid subject id");
+        
         var user = new ApplicationUser()
         {
             UserName = newUser.UserName,
@@ -175,7 +181,8 @@ public class ApplicationUserManager : IApplicationUserManager
             LastName = newUser.LastName,
             Email = newUser.Email,
             CreateObjectUser = current,
-            UpdateObjectUser = current
+            UpdateObjectUser = current,
+            Subject = subject
         };
 
         var res = await Create(user, newUser.Password);
@@ -200,14 +207,13 @@ public class ApplicationUserManager : IApplicationUserManager
         {
             return null;
         }
-        
     }
 
     public async Task<ManagerResult> ConfirmEmail(ApplicationUser user, string token)
     {
         return ManagerResult.FromIdentityResult(await _userManager.ConfirmEmailAsync(user, token));
     }
-    
+
     public async Task<string?> GeneratePasswordResetToken(ApplicationUser user)
     {
         try
