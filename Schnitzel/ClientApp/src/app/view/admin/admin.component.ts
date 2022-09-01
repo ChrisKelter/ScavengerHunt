@@ -4,7 +4,6 @@ import {AuthenticationService} from "../../authentication/authentication.service
 import {Router} from "@angular/router";
 import {PUBLIC_FALLBACK_PAGE_URI} from "ngx-auth";
 import {MenuItem} from "primeng/api";
-import {Menu} from "primeng/menu";
 import {User} from "../../model/user";
 
 @Component({
@@ -28,10 +27,7 @@ export class AdminComponent implements OnInit {
       {
         label: 'Abmelden',
         icon: 'pi pi-fw pi-sign-out',
-        command: () => {
-          this.authService.logout();
-          this.router.navigate([publicFallbackPageUri]).then();
-        }
+        command: () => this.authService.logout()
       }
     ];
 

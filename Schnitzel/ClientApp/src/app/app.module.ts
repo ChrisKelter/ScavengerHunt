@@ -60,6 +60,7 @@ import {LobbyComponent} from './view/game/lobby/lobby.component';
 import {TabViewModule} from "primeng/tabview";
 import {PlaceCardComponent} from './component/place-card/place-card.component';
 import {InputSwitchModule} from "primeng/inputswitch";
+import { ScoreboardComponent } from './component/scoreboard/scoreboard.component';
 
 @NgModule({
   declarations: [
@@ -82,7 +83,8 @@ import {InputSwitchModule} from "primeng/inputswitch";
     GameComponent,
     SearchingComponent,
     FinishedComponent,
-    PlaceCardComponent
+    PlaceCardComponent,
+    ScoreboardComponent
   ],
   imports: [
     BrowserAnimationsModule,

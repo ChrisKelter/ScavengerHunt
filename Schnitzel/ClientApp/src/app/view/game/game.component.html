@@ -32,5 +32,5 @@
 </p-sidebar>
 
 <p-sidebar [(visible)]="sidebars.score" [fullScreen]="true" [baseZIndex]="10000">
-  <!-- TODO -->
+  <app-scoreboard *ngIf="sidebars.score && team" [team]="team"></app-scoreboard>
 </p-sidebar>

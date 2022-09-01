@@ -21,7 +21,7 @@ export class ScoreboardSignalrService extends SignalrService implements IScorebo
 
   protected clientMethods: ClientMethod[] = [
     {
-      name: 'Update',
+      name: 'Updated',
       method: (subjectId: string) => this.updated.next(subjectId),
     }
   ];

@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.SignalR;
 using Schnitzel.Controllers.Dto;
 using Schnitzel.Data.Model;
 using Schnitzel.Hubs;
+using static Schnitzel.Manager.ResultExtensions;
 
 namespace Schnitzel.Manager.impl;
 
@@ -56,7 +57,7 @@ public class GameManager : IGameManager
         }
 
         await _teamHub.Clients.Group(team.Id).StatusChanged();
-        return new SuccessResult();
+        return Success();
     }
 
     public async Task<Result> Submit(string code, ApplicationUser user)
@@ -95,7 +96,7 @@ public class GameManager : IGameManager
             await _teamHub.Clients.Group(team.Id).StatusChanged();
         }
 
-        return new SuccessResult();
+        return Success();
     }
 
     public async Task<Result<GameStatus>> Load(ApplicationUser user)
@@ -105,7 +106,7 @@ public class GameManager : IGameManager
         if (team.Status == TeamStatus.Lobby) return new InvalidStatusError();
         var (found, notFound) = await TeamPlaces(team);
 
-        return new SuccessResult<GameStatus>(new GameStatus(found, notFound));
+        return Success(new GameStatus(found, notFound));
     }
 
     private async Task<(List<PlaceCapture> found, List<Place> notFound)> TeamPlaces(Team team)

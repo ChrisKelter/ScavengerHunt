@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
 using Schnitzel.Data.Model;
 using Schnitzel.Hubs;
+using static Schnitzel.Manager.ResultExtensions;
 
 namespace Schnitzel.Manager.impl;
 
@@ -68,7 +69,7 @@ public class TeamManager : ITeamManager
             return new DatabaseError();
         }
 
-        return new SuccessResult<Team>(team);
+        return Success(team);
     }
 
     public async Task<Result<Team>> Join(string accessCode, ApplicationUser user)
@@ -89,7 +90,7 @@ public class TeamManager : ITeamManager
         if (team == currentTeam)
         {
             _logger.LogInformation("User tried to join team they are already in");
-            return new SuccessResult<Team>(team);
+            return Success(team);
         }
 
         if (currentTeam != null)
@@ -107,7 +108,7 @@ public class TeamManager : ITeamManager
         }
 
         await _hub.Clients.Group(team.Id).MembershipChanged();
-        return new SuccessResult<Team>(team);
+        return Success(team);
     }
 
     public async Task<Result> Leave(ApplicationUser user)
@@ -130,7 +131,7 @@ public class TeamManager : ITeamManager
         }
 
         await _hub.Clients.Group(team.Id).MembershipChanged();
-        return new SuccessResult();
+        return Success();
     }
 
     public async Task<Team?> Load(ApplicationUser user)

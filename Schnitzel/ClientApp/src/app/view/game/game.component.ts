@@ -1,4 +1,4 @@
-import {Component, Inject, OnInit} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {TeamService} from "../../service/team.service";
 import {ConfirmationService, MenuItem} from "primeng/api";
 import {Router} from "@angular/router";
@@ -8,8 +8,6 @@ import {Team} from "../../model/team";
 import {User} from "../../model/user";
 import {UserService} from "../../service/user.service";
 import {AuthenticationService} from "../../authentication/authentication.service";
-import {PUBLIC_FALLBACK_PAGE_URI} from "ngx-auth";
-import {TeamSignalrService} from "../../service/signalr/team-signalr.service";
 
 @Component({
   selector: 'app-game',
@@ -37,9 +35,8 @@ export class GameComponent implements OnInit {
               private confirmationService: ConfirmationService,
               private userService: UserService,
               private teamService: TeamService,
-              private authService: AuthenticationService,
-              @Inject(PUBLIC_FALLBACK_PAGE_URI) private publicFallbackPageUri: string) {
-    this.authService.isAdmin().subscribe(a =>  this.isAdmin = a);
+              private authService: AuthenticationService) {
+    this.authService.isAdmin().subscribe(a => this.isAdmin = a);
     this.gameMenuItems = [
       {
         label:'Campuskarte',
@@ -79,7 +76,6 @@ export class GameComponent implements OnInit {
         icon: 'pi pi-fw pi-sign-out',
         command: () => {
           this.authService.logout();
-          this.router.navigate([publicFallbackPageUri]).then();
         }
       }
     ];

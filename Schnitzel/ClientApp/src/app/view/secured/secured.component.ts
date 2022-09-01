@@ -1,10 +1,8 @@
-import {Component, Inject, OnInit} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {UserService} from "../../service/user.service";
 import {User} from "../../model/user";
-import { MenuItem } from 'primeng/api';
-import {PUBLIC_FALLBACK_PAGE_URI} from "ngx-auth";
+import {MenuItem} from 'primeng/api';
 import {AuthenticationService} from "../../authentication/authentication.service";
-import {Router} from "@angular/router";
 
 @Component({
   selector: 'app-secured',
@@ -18,8 +16,8 @@ export class SecuredComponent implements OnInit {
   isAdmin = false
 
 
-  constructor(private userService: UserService, private authService: AuthenticationService, private router: Router, @Inject(PUBLIC_FALLBACK_PAGE_URI) private publicFallbackPageUri: string) {
-    this.authService.isAdmin().subscribe(a =>  this.isAdmin = a);
+  constructor(private userService: UserService, private authService: AuthenticationService) {
+    this.authService.isAdmin().subscribe(a => this.isAdmin = a);
     this.userItems = [
       {
         label: 'Verwaltung',
@@ -32,7 +30,6 @@ export class SecuredComponent implements OnInit {
         icon: 'pi pi-fw pi-sign-out',
         command: () => {
           this.authService.logout();
-          this.router.navigate([publicFallbackPageUri]).then();
         }
       }
     ];

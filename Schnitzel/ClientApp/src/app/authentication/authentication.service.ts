@@ -1,5 +1,5 @@
 import {Inject, Injectable} from '@angular/core';
-import {AuthService} from "ngx-auth";
+import {AuthService, PUBLIC_FALLBACK_PAGE_URI} from "ngx-auth";
 import {HttpClient, HttpErrorResponse, HttpRequest} from "@angular/common/http";
 import {Observable, of, throwError} from "rxjs";
 import {AuthResponse} from "../dto/authResponse";
@@ -7,6 +7,7 @@ import {AuthRequest} from "../dto/authRequest";
 import {UserRole} from "../model/userRole";
 import {JwtHelperService} from "@auth0/angular-jwt";
 import {catchError, map} from "rxjs/operators";
+import {Router} from "@angular/router";
 
 @Injectable({
   providedIn: 'root'
@@ -14,7 +15,10 @@ import {catchError, map} from "rxjs/operators";
 export class AuthenticationService implements AuthService {
   private readonly authEndpoint = 'api/authentication';
 
-  constructor(private http: HttpClient, @Inject('BASE_URL') private baseUrl: string) {
+  constructor(private http: HttpClient,
+              @Inject('BASE_URL') private baseUrl: string,
+              private router: Router,
+              @Inject(PUBLIC_FALLBACK_PAGE_URI) private publicFallbackPageUri: string) {
   }
 
   public isAuthorized(): Observable<boolean> {
@@ -69,6 +73,7 @@ export class AuthenticationService implements AuthService {
   public logout() {
     sessionStorage.removeItem('accessToken');
     sessionStorage.removeItem('refreshToken');
+    this.router.navigate([this.publicFallbackPageUri]).catch(err => console.error(err));
   }
 
   public hasRoles(roles: UserRole[]): Observable<boolean> {
