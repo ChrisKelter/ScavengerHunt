@@ -5,7 +5,7 @@ import {ConfirmationService, MessageService} from "primeng/api";
 import {Place} from "../../../model/place";
 import {PlaceService} from "../../../service/place.service";
 import {SubjectService} from "../../../service/subject.service";
-import { createHeader } from 'src/app/util/pdfUtil';
+import {createHeader} from 'src/app/util/pdfUtil';
 import {jsPDF} from "jspdf";
 import {Coordinate} from "../../../model/coordinate";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
@@ -26,6 +26,7 @@ export class PlaceManagementComponent implements OnInit {
   dialogPlace: Place = new Place();
   shownQr: string | null = null;
   showQrDialog = false;
+  isUniquePoints = false
 
   constructor(private placeService: PlaceService,
               private subjectService: SubjectService,
@@ -38,7 +39,8 @@ export class PlaceManagementComponent implements OnInit {
       subject: [undefined],
       lo: [undefined],
       la: [undefined],
-      uniquePoints: [0, Validators.required]
+      uniquePoints: [null],
+      isUniquePoints: [this.isUniquePoints]
     })
   }
 
@@ -76,7 +78,6 @@ export class PlaceManagementComponent implements OnInit {
   }
 
 
-
   onOpenDialog(place?: Place) {
     this.placeDialogForm.reset();
     if (place) {
@@ -85,16 +86,26 @@ export class PlaceManagementComponent implements OnInit {
       this.placeDialogForm.get('subject')?.setValue(this.dialogPlace.subject?.id)
       this.placeDialogForm.get('la')?.setValue(this.dialogPlace.coordinates?.latitude)
       this.placeDialogForm.get('lo')?.setValue(this.dialogPlace.coordinates?.longitude)
+      this.setUniquePoints(this.dialogPlace.uniquePoints != null);  // enable if unique points are set
     } else {
       this.dialogPlace = new Place()
       this.placeDialogForm.patchValue(this.dialogPlace)
+      this.setUniquePoints(false);  // disable defalt for new place
     }
 
     this.displayPlaceDialog = true
   }
 
+  private setUniquePoints(value: boolean) {
+    this.isUniquePoints = value;
+    this.placeDialogForm.get('isUniquePoints')?.setValue(this.isUniquePoints);
+  }
+
   doSave(): void {
     const place = this.getPlaceFromForm();
+    if (!this.isUniquePoints) {
+      place.uniquePoints = null;
+    }
     if (this.dialogPlace.id.startsWith('_')) {
       this.placeService.create(place).subscribe(
         newPlace => {
@@ -127,7 +138,7 @@ export class PlaceManagementComponent implements OnInit {
     const subject = this.subjects.find(s => s.id = subjectId)
     const la = this.placeDialogForm.get('la')?.value
     const lo = this.placeDialogForm.get('lo')?.value
-    const uniquePoints = this.placeDialogForm.get('uniquePoints')?.value
+    const uniquePoints = this.isUniquePoints ? this.placeDialogForm.get('uniquePoints')?.value : 0;
     let coordinates = undefined
     if (la && lo) {
       coordinates = new Coordinate(
@@ -155,6 +166,12 @@ export class PlaceManagementComponent implements OnInit {
     }
   }
 
+  handleUniquePointsChange(e: any) {
+    this.isUniquePoints = e.checked
+    let uniquePointsControl = this.placeDialogForm.controls.uniquePoints;
+    uniquePointsControl.setValidators(this.isUniquePoints ? Validators.required : null);
+    uniquePointsControl.updateValueAndValidity();
+  }
 
 
   confirmRemove(event: Event, place: Place) {

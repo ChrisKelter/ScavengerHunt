@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using System.Diagnostics.Contracts;
+using Microsoft.EntityFrameworkCore;
 using Schnitzel.Data.Model;
 
 namespace Schnitzel.Manager.impl;
@@ -20,7 +21,7 @@ public class PlaceCaptureManager : IPlaceCaptureManager
     {
         if (await Exists(place, team)) return ManagerResult.Failed("result exists already for this team");
 
-        if (place.UniquePoints > 0)
+        if (place.UniquePoints != null)
         {
             return await CreateWithUniquePoints(place, team);
         }
@@ -34,7 +35,7 @@ public class PlaceCaptureManager : IPlaceCaptureManager
         {
             Place = place,
             Team = team,
-            Points = place.UniquePoints
+            Points = place.UniquePoints.GetValueOrDefault()
         };
         return await _contextManager.Create(placeCaptureUniquePoints);
     }

@@ -7,7 +7,7 @@ using SQLitePCL;
 
 namespace Schnitzel.Controllers;
 
-[Authorize]
+[Authorize(Roles = UserRoles.Admin)]
 [Route("api/[controller]")]  
 [ApiController]  
 public class PlaceController : ControllerBase
@@ -62,6 +62,16 @@ public class PlaceController : ControllerBase
         
         var res = await _placeManager.Update(place);
         if (res.Succeeded) return Ok(place);
+        return new BadRequestResult();
+    }
+
+    [HttpDelete]
+    public async Task<ActionResult> Remove(string id)
+    {
+        var place = await _placeManager.Load(id);
+        if (place is null) return new NotFoundResult();
+        var res = await _placeManager.Remove(place);
+        if (res.Succeeded) return Ok();
         return new BadRequestResult();
     }
 }
