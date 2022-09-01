@@ -49,7 +49,7 @@
         {{place.subject?.name??'Alle'}}
       </td>
       <td>
-        {{place.uniquePoints}}
+        {{place.uniquePoints ?? 'Auto'}}
       </td>
       <td>
         <qr-code (click)="shownQr=place.id;showQrDialog=true" [margin]="0" [size]="40" *ngIf="place.id" [value]="place.id"></qr-code>
