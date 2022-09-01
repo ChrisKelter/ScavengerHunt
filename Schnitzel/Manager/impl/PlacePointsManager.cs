@@ -34,7 +34,7 @@ public class PlacePointsManager : IPlacePointsManager
 
     public async Task<ManagerResult> Create(Place place)
     {
-        if (place.UniquePoints > 0) return ManagerResult.Failed("Place with unique points is not allowed to have place points");
+        if (place.UniquePoints != null) return ManagerResult.Failed("Place with unique points is not allowed to have place points");
         
         if (await Exists(place)) return ManagerResult.Failed("Entry does already exist for this place");
 

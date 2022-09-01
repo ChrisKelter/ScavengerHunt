@@ -62,11 +62,12 @@ public sealed class SchnitzelDbContext : IdentityDbContext<ApplicationUser>
                 .WithOne(p => p.Place)
                 .HasForeignKey<PlacePoints>(b => b.PlaceId);
         });
-/*
+
         modelBuilder.Entity<Place>()
             .HasOne(p => p.Subject)
-            .WithMany(s => s.Places);
-*/
+            .WithMany(s => s.Places)
+            .OnDelete(DeleteBehavior.SetNull);
+
         base.OnModelCreating(modelBuilder);
     }
     

@@ -1,0 +1,122 @@
+<p-toast></p-toast>
+<p-confirmPopup></p-confirmPopup>
+
+<p-table #placeTable styleClass="mt-2" [value]="places" dataKey="id" [rows]="10" [paginator]="true"
+         [globalFilterFields]="['name', 'description', 'subject.name']"  [rowHover]="true"
+         [loading]="loading" [showLoader]="false" [scrollable]="true" [rowsPerPageOptions]="[5,10,20]"
+         currentPageReportTemplate="Zeige {first} bis {last} von {totalRecords} Einträgen" [showCurrentPageReport]="true">
+  <ng-template pTemplate="caption">
+    <div class="flex align-items-center justify-content-between">
+      <h4 class="m-0">Orteverwaltung</h4>
+      <div>
+        <button pButton pRipple label="Neuer Ort" icon="pi pi-plus" class="p-button mr-2" (click)="onOpenDialog()" ></button>
+        <button pButton pRipple label="Export" icon="pi pi-file-pdf" class="p-button mr-2" (click)="exportPdf()"></button>
+        <span class="p-input-icon-left">
+              <i class="pi pi-search"></i>
+              <input pInputText type="text" (input)="onFilter($event)" placeholder="Orte..." />
+          </span>
+      </div>
+    </div>
+  </ng-template>
+
+  <ng-template pTemplate="header">
+    <tr>
+      <th pSortableColumn="name">Name<p-sortIcon field="name"></p-sortIcon></th>
+      <th pSortableColumn="subject.name">Studienrichtung<p-sortIcon field="subject.name"></p-sortIcon></th>
+      <th pSortableColumn="uniquePoints">Punkte<p-sortIcon field="uniquePoints"></p-sortIcon></th>
+      <th>QR</th>
+      <th></th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="loadingbody">
+    <tr *ngFor="let number of [0,1,2,3,4]">
+      <td><p-skeleton></p-skeleton></td>
+      <td><p-skeleton></p-skeleton></td>
+      <td><p-skeleton></p-skeleton></td>
+      <td><p-skeleton></p-skeleton></td>
+      <td></td>
+    </tr>
+  </ng-template>
+
+
+  <ng-template pTemplate="body" let-place let-ri="rowIndex">
+    <tr>
+      <td>
+        {{place.name}}
+      </td>
+      <td>
+        {{place.subject?.name??'Alle'}}
+      </td>
+      <td>
+        {{place.uniquePoints ?? 'Auto'}}
+      </td>
+      <td>
+        <qr-code (click)="shownQr=place.id;showQrDialog=true" [margin]="0" [size]="40" *ngIf="place.id" [value]="place.id"></qr-code>
+      </td>
+      <td class="justify-content-end">
+        <button  pButton type="button" icon="pi pi-pencil"
+                (click)="onOpenDialog(place)" class="p-button-rounded p-button mr-2"></button>
+        <button pButton type="button" icon="pi pi-trash"
+                (click)="confirmRemove($event, place)"
+                class="p-button-rounded p-button p-button-warning"></button>
+      </td>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="summary">
+    <div class="flex align-items-center justify-content-between">
+      Insgesamt gibt es {{places ? places.length : 0}} Orte
+    </div>
+  </ng-template>
+</p-table>
+
+<p-dialog header="Ort" [(visible)]="displayPlaceDialog" [style]="{width: '450px'}">
+  <form [formGroup]="placeDialogForm">
+    <div class="field">
+      <label for="name">Name</label>
+      <input id="name" type="text" pInputText class="w-full" formControlName="name">
+    </div>
+
+    <div class="field w-full">
+      <label for="description">Beschreibung</label>
+      <textarea pInputTextarea id="description" class="w-full" [rows]="3" formControlName="description"></textarea>
+    </div>
+
+    <div class="field w-full">
+      <label for="subject">Studienrichtung</label>
+      <p-dropdown id="subject" name="subject" [options]="subjects" [showClear]="true"
+                  placeholder="Studienrichtung" optionLabel="name" optionValue="id" styleClass="w-full" appendTo="body" formControlName="subject"></p-dropdown>
+    </div>
+
+    <div class="field w-full">
+      <div class="flex align-items-center">
+        <p-inputSwitch (onChange)="handleUniquePointsChange($event)" formControlName="isUniquePoints"></p-inputSwitch>
+        <div class="ml-2">Eindeutige Punkte</div>
+      </div>
+      <p-inputNumber *ngIf="isUniquePoints" class="w-full" styleClass="w-full" formControlName="uniquePoints"></p-inputNumber>
+    </div>
+
+    <div class="formgrid grid">
+      <div class="field col-12 md:col-6">
+        <label for="longitude">Longitude</label>
+        <p-inputNumber id="longitude" locale="de-AT" [minFractionDigits]="6" formControlName="lo"></p-inputNumber>
+      </div>
+      <div class="field col-12 md:col-6">
+        <label for="latidue">Latitude</label>
+        <p-inputNumber id="latidue" locale="de-AT" [minFractionDigits]="6" formControlName="la"></p-inputNumber>
+      </div>
+    </div>
+  </form>
+
+  <button pButton icon="pi pi-check" iconPos="left" label="Speichern" type="submit" class="w-full" (click)="doSave()" [disabled]="placeDialogForm.invalid"></button>
+</p-dialog>
+
+<p-dialog [header]="shownQr??''" [(visible)]="showQrDialog" (onHide)="shownQr=null" position="bottom"
+          [draggable]="false" [modal]="true" [dismissableMask]="true" [style]="{width:'100vw',textAlign:'center'}">
+  <qr-code *ngIf="shownQr!==null" [value]="shownQr" [size]="256"></qr-code>
+</p-dialog>
+
+<!-- QR-Codes for export -->
+<div *ngFor="let place of places" hidden>
+  <qr-code [margin]="0" [size]="32" [value]="place.id" [id]="'qr-'+place.id"></qr-code>
+</div>

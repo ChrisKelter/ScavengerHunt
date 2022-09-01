@@ -33,6 +33,16 @@ export class AdminComponent implements OnInit {
 
     this.menuItems = [
       {
+        label: 'Orte',
+        icon: 'pi pi-map',
+        routerLink: 'place'
+      },
+      {
+        label: 'Studienrichtungen',
+        icon: 'fa-solid fa-graduation-cap',
+        routerLink: 'subject'
+      },
+      {
         label: 'Benutzer',
         icon: 'pi pi-user',
         routerLink: 'user',

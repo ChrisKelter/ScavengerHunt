@@ -1,0 +1,60 @@
+<p-toast></p-toast>
+<p-confirmPopup></p-confirmPopup>
+
+<p-table #subjectTable editMode="row" styleClass="mt-2" [value]="subjects" [rows]="10" [paginator]="true"
+         [globalFilterFields]="['name']" [rowHover]="true" dataKey="id"
+         [loading]="loadingSubjects" [showLoader]="false" [scrollable]="true"
+         currentPageReportTemplate="Zeige {first} bis {last} von {totalRecords} Einträgen"
+         [showCurrentPageReport]="true">
+  <ng-template pTemplate="caption">
+    <div class="flex align-items-center justify-content-between">
+      <h3 class="m-0">Studienrichtungen</h3>
+      <div>
+        <button pButton pRipple label="Neue Studienrichtung" icon="pi pi-plus" class="p-button mr-2" (click)="onCreateNew()"></button>
+        <span class="p-input-icon-left">
+            <i class="pi pi-search"></i>
+            <input pInputText type="text" (input)="onFilter($event)" placeholder="Suche..." />
+        </span>
+      </div>
+    </div>
+  </ng-template>
+  <ng-template pTemplate="header">
+    <tr>
+      <th pSortableColumn="name">Name<p-sortIcon field="name"></p-sortIcon></th>
+      <th></th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="loadingbody">
+    <tr *ngFor="let number of [0,1,2,3,4]">
+      <td><p-skeleton></p-skeleton></td>
+      <td></td>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-subject let-editing="editing" let-ri="rowIndex">
+    <tr [pEditableRow]="subject">
+      <td>
+        <p-cellEditor>
+          <ng-template pTemplate="input">
+            <input pInputText type="text" [(ngModel)]="subject.name">
+          </ng-template>
+          <ng-template pTemplate="output">
+            {{subject.name}}
+          </ng-template>
+        </p-cellEditor>
+      </td>
+      <td class="justify-content-end">
+        <button *ngIf="!editing" pButton pRipple type="button" pInitEditableRow icon="pi pi-pencil" (click)="onRowEditInit(subject)" class="p-button-rounded mr-2"></button>
+        <button *ngIf="editing" pButton pRipple type="button" pSaveEditableRow icon="pi pi-check" (click)="onRowEditSave(subject, ri)" class="p-button-rounded mr-2"></button>
+        <button *ngIf="editing" pButton pRipple type="button" pCancelEditableRow icon="pi pi-times" (click)="onRowEditCancel(subject, ri)" class="p-button-rounded p-button-warning"></button>
+        <button *ngIf="!editing" pButton type="button" pCancelEditableRow icon="pi pi-trash"
+                (click)="onRemoveSubject($event, subject)"
+                class="p-button-rounded p-button-warning"></button>
+      </td>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="summary">
+    <div class="flex align-items-center justify-content-between">
+      Insgesamt gibt es {{subjects ? subjects.length : 0}} Studienrichtungen
+    </div>
+  </ng-template>
+</p-table>

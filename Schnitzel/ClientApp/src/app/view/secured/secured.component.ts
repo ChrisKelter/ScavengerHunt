@@ -17,6 +17,7 @@ export class SecuredComponent implements OnInit {
 
 
   constructor(private userService: UserService, private authService: AuthenticationService) {
+    this.authService.isAdmin().subscribe(a => this.isAdmin = a);
     this.userItems = [
       {
         label: 'Verwaltung',
@@ -35,7 +36,6 @@ export class SecuredComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.authService.isAdmin().subscribe(a =>  this.isAdmin = a);
     this.loadCurrentUser()
   }
 

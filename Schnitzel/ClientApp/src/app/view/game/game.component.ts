@@ -36,6 +36,7 @@ export class GameComponent implements OnInit {
               private userService: UserService,
               private teamService: TeamService,
               private authService: AuthenticationService) {
+    this.authService.isAdmin().subscribe(a => this.isAdmin = a);
     this.gameMenuItems = [
       {
         label:'Campuskarte',
@@ -81,7 +82,6 @@ export class GameComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.authService.isAdmin().subscribe(a =>  this.isAdmin = a);
     this.loadCurrentTeam()
     this.loadCurrentUser()
   }
