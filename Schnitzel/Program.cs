@@ -92,6 +92,9 @@ builder.Services.Configure<IdentityOptions>(options =>
 
     // configure SignIn options
     options.SignIn.RequireConfirmedEmail = true;
+
+    options.Password.RequireNonAlphanumeric = false;
+    options.Password.RequiredLength = 8;
 });
 
 // Adding Authentication  

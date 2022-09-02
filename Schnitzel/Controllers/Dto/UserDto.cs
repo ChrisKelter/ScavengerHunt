@@ -17,7 +17,8 @@ public class UserDto
             Email = user.Email,
             UpdateObjectDateTime = user.UpdateObjectDateTime,
             CreateObjectDateTime = user.CreateObjectDateTime,
-            EmailConfirmed = user.EmailConfirmed
+            EmailConfirmed = user.EmailConfirmed,
+            SubjectId = user.Subject.Id,
         };
     }
 
@@ -39,4 +40,6 @@ public class UserDto
     public IList<string>? Roles { get; set; }
     
     public bool? EmailConfirmed { get; set; }
+
+    public string SubjectId { get; set; } = null!;
 }

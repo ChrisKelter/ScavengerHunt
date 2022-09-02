@@ -5,20 +5,23 @@ import {UserService} from "../../../service/user.service";
 import {Message} from "primeng/api";
 import {CustomValidators} from "../../../util/CustomValidators";
 import {Router} from "@angular/router";
+import {SubjectService} from "../../../service/subject.service";
+import {Subject} from "../../../model/subject";
 
 @Component({
   selector: 'app-register',
   templateUrl: './register.component.html',
   styleUrls: ['./register.component.css']
 })
-export class RegisterComponent {
+export class RegisterComponent implements OnInit{
   errorMessages: Message[] = [];
   registerForm: FormGroup
   registerLoading: boolean = false
   // Strong password strength regarding primeng doc
   private passwordStrength = new RegExp("^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.{8,})");
+  public subjects: Subject[] = [];
 
-  constructor(formBuilder: FormBuilder, private userService: UserService, private router: Router) {
+  constructor(formBuilder: FormBuilder, private userService: UserService, private router: Router, private subjectService: SubjectService) {
     const controlOptions: AbstractControlOptions = {
       validators: CustomValidators.passwordConfirming()
     }
@@ -28,10 +31,17 @@ export class RegisterComponent {
       firstName: [undefined, Validators.required],
       lastName: [undefined, Validators.required],
       email: [undefined, [Validators.required, Validators.email]],
+      subjectId: [undefined, Validators.required],
       password: [undefined, [Validators.required, Validators.pattern(this.passwordStrength)]],
       passwordConfirm: [undefined, Validators.required]
     }, controlOptions)
   }
+
+  ngOnInit(): void {
+    this.subjectService.loadAll().subscribe(subjects => this.subjects = subjects, error => console.log(error))
+    this.setPasswordAutocomplete()
+  }
+
 
   doRegister(): void {
     this.errorMessages = [];
@@ -39,7 +49,7 @@ export class RegisterComponent {
     this.registerForm.disable()
     const user: User = this.registerForm.getRawValue()
     user.id = 'new-id'
-
+console.log(user)
     this.userService.registration(user).subscribe(
       () => {
         this.errorMessages = [{severity:'success', summary: 'Registierung erfolgreich!', detail: 'Sie sollten eine Email mit einem Bestätigungslink erhalten haben, um Ihr Konto zu aktivieren.'}]
@@ -54,4 +64,7 @@ export class RegisterComponent {
     )
   }
 
+  private setPasswordAutocomplete() {
+    document.querySelector('#password')?.setAttribute('autocomplete', 'new-password')
+  }
 }

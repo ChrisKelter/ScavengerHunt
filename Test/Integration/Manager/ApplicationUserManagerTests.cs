@@ -96,7 +96,8 @@ public class ApplicationUserManagerTests : TestBase
                 UserName = "withpassword", NormalizedUserName = "WITHPASSWORD", FirstName = "with",
                 LastName = "password",
                 Email = "dscp.test-receiver@kelter.at", NormalizedEmail = "DSCP.TEST-RECEIVER@KELTER.AT",
-                EmailConfirmed = false
+                EmailConfirmed = false,
+                Subject = new Subject { Id = "mathematik" }
             }, null);
             yield return new TestCaseData(new ApplicationUser()
             {
@@ -104,7 +105,8 @@ public class ApplicationUserManagerTests : TestBase
                 UserName = "withoutpassword", NormalizedUserName = "WITHOUTPASSWORD", FirstName = "with",
                 LastName = "password",
                 Email = "dscp.test-a@kelter.at", NormalizedEmail = "DSCP.TEST-A@KELTER.AT",
-                EmailConfirmed = false
+                EmailConfirmed = false,
+                Subject = new Subject { Id = "mathematik" }
             }, "Passwd2!");
         }
     }
@@ -119,7 +121,8 @@ public class ApplicationUserManagerTests : TestBase
                 UserName = "admin", NormalizedUserName = "ADMIN", FirstName = "Not",
                 LastName = "stored",
                 Email = "dscp.test-receiver@kelter.at", NormalizedEmail = "DSCP.TEST-RECEIVER@KELTER.AT",
-                EmailConfirmed = false
+                EmailConfirmed = false,
+                Subject = new Subject { Id = "mathematik" }
             });
             yield return new TestCaseData(new ApplicationUser()
             {
@@ -127,7 +130,8 @@ public class ApplicationUserManagerTests : TestBase
                 UserName = "", NormalizedUserName = "", FirstName = "Not",
                 LastName = "stored",
                 Email = "dscp.test-receiver@kelter.at", NormalizedEmail = "DSCP.TEST-RECEIVER@KELTER.AT",
-                EmailConfirmed = false
+                EmailConfirmed = false,
+                Subject = new Subject { Id = "mathematik" }
             });
         }
     }
