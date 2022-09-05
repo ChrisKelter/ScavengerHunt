@@ -1,6 +1,6 @@
 <div class="flex justify-content-center flex-wrap card-container yellow-container mt-8">
   <form [formGroup]="loginForm" class="flex align-items-center justify-content-center">
-    <p-card header="Erstsemestrigentutorium" subheader="Anmelden" [style]="{width: '500px'}">
+    <p-card header="Erst&#173;semestrigen&#173;tutorium" subheader="Anmelden" [style.width]="'500px'" [style.max-width]="'100vw'">
       <ng-template pTemplate="header">
         <img alt="Card" src="assets/natwi-technik-logo.svg" class="p-3">
       </ng-template>
@@ -22,7 +22,7 @@
       <ng-template pTemplate="footer">
         <div class="grid">
           <div class="col"><button pButton type="submit" icon="pi pi-sign-in" label="Anmelden" class="w-full" [disabled]="loginForm.invalid" [loading]="loginLoading" (click)="doLogin()" id="login"></button></div>
-          <div class="col"><button pButton label="Zur Registrierung" icon="pi pi-user-plus" routerLink="/register" class="w-full" id="register"></button></div>
+          <div class="col"><button pButton label="Zur&nbsp;Registrierung" icon="pi pi-user-plus" routerLink="/register" class="w-full" id="register"></button></div>
         </div>
         <button pButton label="Kennwort vergessen?" class="p-button-text mt-1 w-full" routerLink="/reset-password"></button>
       </ng-template>
