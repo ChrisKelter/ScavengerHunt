@@ -28,7 +28,7 @@ export class GameComponent implements OnInit {
     score: false,
   }
   team: Team | undefined
-  osMap: any;
+
   isAdmin = false
 
   constructor(private router: Router,
@@ -143,21 +143,6 @@ export class GameComponent implements OnInit {
     );
   }
 
-  renderMap(): void {
-    if (!this.osMap) {
-      this.osMap = Leaflet.map("map").setView([47.2640784, 11.3443807], 16.4);
-      Leaflet.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-      }).addTo(this.osMap);
-    } else {
-      this.resetMap();
-    }
-  }
-
-  resetMap(): void {
-    this.osMap.setView([47.2640784, 11.3443807], 16);
-  }
 
   navigate(path: string[]): Promise<boolean> {
     return this.router.navigate(path, {replaceUrl: true})

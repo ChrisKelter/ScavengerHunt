@@ -7,12 +7,8 @@
   <router-outlet></router-outlet>
 </main>
 
-<p-sidebar [(visible)]="sidebars.map" [fullScreen]="true" [baseZIndex]="10000" #mapSidebar (onShow)="renderMap()">
-  <div class="map-header mb-2 flex justify-content-between align-content-center align-items-center">
-    <strong>Campus Technik</strong>
-    <p-button icon="pi pi-map" label="Zurücksetzen" (click)="resetMap()"></p-button>
-  </div>
-  <div id="map" class="map" #osmDiv ></div>
+<p-sidebar [(visible)]="sidebars.map" [fullScreen]="true" [baseZIndex]="10000" #mapSidebar (onShow)="map.renderMap()">
+  <app-map #map></app-map>
 </p-sidebar>
 
 <p-sidebar [(visible)]="sidebars.manual" [fullScreen]="true" [baseZIndex]="10000">
