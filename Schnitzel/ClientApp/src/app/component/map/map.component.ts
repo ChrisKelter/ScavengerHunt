@@ -26,16 +26,12 @@ Leaflet.Marker.prototype.options.icon = iconDefault;
   templateUrl: './map.component.html',
   styleUrls: ['./map.component.css']
 })
-export class MapComponent implements OnInit {
+export class MapComponent {
 
   osMap?: Leaflet.Map;
   foundPlaces: PlaceCaptureDto[] = [];
 
   constructor(private gameService: GameService) {
-  }
-
-  ngOnInit(): void {
-
   }
 
   private loadFoundPlaces() {
@@ -83,7 +79,7 @@ export class MapComponent implements OnInit {
 
     if (this.foundPlaces.length < 2) return
     let points = this.foundPlaces.map(p => toLatLng(p.coordinates));
-    let polyline = Leaflet.polyline(points, {color,opacity:.5});
+    let polyline = Leaflet.polyline(points, {color, opacity: .5});
     polyline.addTo(this.osMap)
   }
 }
