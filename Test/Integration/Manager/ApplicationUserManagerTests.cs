@@ -166,8 +166,8 @@ public class ApplicationUserManagerTests : TestBase
     {
         get
         {
-            yield return new TestCaseData(new UserDto(){Id="max-id", UserName = "max", FirstName = "max-neu", LastName = "max-last", Email = "max-last-neu@example.com"}, "admin");
-            yield return new TestCaseData(new UserDto(){Id="max-id", UserName = "max", FirstName = "max-neu", LastName = "max-last", Email = "max-last-neu@example.com"}, "max");
+            yield return new TestCaseData(new UserDto(){Id="max-id", UserName = "max", FirstName = "max-neu", LastName = "max-last", Email = "max-last-neu@example.com", SubjectId = "physik"}, "admin");
+            yield return new TestCaseData(new UserDto(){Id="max-id", UserName = "max", FirstName = "max-neu", LastName = "max-last", Email = "max-last-neu@example.com", SubjectId = "physik"}, "max");
         }
     }
 
@@ -661,6 +661,7 @@ public class ApplicationUserManagerTests : TestBase
         StringAssert.AreEqualIgnoringCase(userToCheck.LastName, user.LastName);
         StringAssert.AreEqualIgnoringCase(userToCheck.Email, user.Email);
         StringAssert.AreEqualIgnoringCase(userToCheck.Email.Normalize(), user.NormalizedEmail);
+        Assert.AreEqual(userToCheck.SubjectId, user.Subject.Id);
         Assert.NotNull(user.UpdateObjectUser);
         if (updateUser is null) Assert.AreEqual(user.UpdateObjectUser, user);
         else Assert.AreEqual(user.UpdateObjectUser, updateUser);
