@@ -1,7 +1,7 @@
 <p-messages></p-messages>
 <p-card *ngIf="team" [header]="'Team: ' + team.name">
   <div style="text-align: center">
-    <qr-code [margin]="0" [size]="256" [value]="team.accessCode"></qr-code>
+    <qr-code [margin]="2" [size]="256" [value]="team.accessCode"></qr-code>
     <h2 style="letter-spacing: .2em">{{team.accessCode}}</h2>
   </div>
 

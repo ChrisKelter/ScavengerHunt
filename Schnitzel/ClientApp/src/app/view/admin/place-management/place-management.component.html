@@ -51,7 +51,7 @@
         {{place.uniquePoints ?? 'Auto'}}
       </td>
       <td>
-        <qr-code (click)="shownQr=place.id;showQrDialog=true" [margin]="0" [size]="40" *ngIf="place.id" [value]="place.id"></qr-code>
+        <qr-code (click)="shownQr=place.id;showQrDialog=true" [margin]="1" [size]="40" *ngIf="place.id" [value]="place.id"></qr-code>
       </td>
       <td class="justify-content-end">
         <button  pButton type="button" icon="pi pi-pencil"
@@ -118,5 +118,5 @@
 
 <!-- QR-Codes for export -->
 <div *ngFor="let place of places" hidden>
-  <qr-code [margin]="0" [size]="32" [value]="place.id" [id]="'qr-'+place.id"></qr-code>
+  <qr-code [margin]="4" [size]="32" [value]="place.id" [id]="'qr-'+place.id"></qr-code>
 </div>
