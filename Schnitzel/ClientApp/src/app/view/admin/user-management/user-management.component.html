@@ -77,6 +77,12 @@
       <input id="lastname" type="text" pInputText class="w-full" formControlName="lastName">
     </div>
 
+    <div class="field">
+      <label for="subject">Studienrichtung</label>
+      <p-dropdown id="subject" name="subject" [options]="(subjects$|async) ?? []" [showClear]="false"
+                  placeholder="Studienrichtung" optionLabel="name" optionValue="id" styleClass="w-full"
+                  appendTo="body" formControlName="subjectId"></p-dropdown>
+    </div>
 
     <div class="field">
       <label for="email">Email</label>
@@ -141,6 +147,13 @@
         <input readonly id="info-lastName" [(ngModel)]="editUser!!.lastName" pInputText>
         <label for="info-lastName">Nachname</label>
       </span>
+    </div>
+
+    <div class="field w-full">
+      <label for="subject">Studienrichtung</label>
+      <p-dropdown [readonly]="true" id="info-subject" name="subject" [options]="(subjects$|async) ?? []" [showClear]="false" [ngModel]="editUser.subjectId"
+                  optionLabel="name" optionValue="id" styleClass="w-full"
+                  appendTo="body"></p-dropdown>
     </div>
 
 
