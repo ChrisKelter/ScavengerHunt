@@ -5,7 +5,7 @@ using Schnitzel.Manager;
 
 namespace Schnitzel.Controllers;
 
-[Authorize(Roles = UserRoles.Admin)]
+[Authorize]
 [Route("api/[controller]")]  
 [ApiController]  
 public class ConfigurationController : ControllerBase
@@ -16,7 +16,7 @@ public class ConfigurationController : ControllerBase
     {
         _configurationManager = configurationManager;
     }
-
+    
     [HttpGet]
     public async Task<ActionResult> Get()
     {
@@ -25,6 +25,7 @@ public class ConfigurationController : ControllerBase
         return Ok(config);
     }
 
+    [Authorize(Roles = UserRoles.Admin)]
     [HttpPost]
     public async Task<ActionResult> Update([FromBody] Configuration rawConfig)
     {
