@@ -1,4 +1,32 @@
-<p-card header="Configuration" styleClass="mt-2">
+<p-card header="Configuration" subheader="Zuletzt geändert: " styleClass="mt-2">
+  <div class="field">
+    <label for="challenge-status">Challenge Status</label>
+    <p-toggleButton inputId="challenge-status" onLabel="Challange aktiv" offLabel="Challange inaktiv" onIcon="pi pi-check" offIcon="pi pi-times" [style]="{'width': '100%'}"></p-toggleButton>
+  </div>
+
+
+  <div class="field">
+    <label for="min-points">Min. Punkte</label>
+    <p-inputNumber mode="decimal" [showButtons]="true" inputId="min-points" [min]="0" styleClass="w-full" class="w-full" >
+    </p-inputNumber>
+  </div>
+
+  <div class="field">
+    <label for="max-points">Min. Punkte</label>
+    <p-inputNumber mode="decimal" [showButtons]="true" inputId="max-points" [min]="0" styleClass="w-full" class="w-full" >
+    </p-inputNumber>
+  </div>
+
+  <div class="field">
+    <label for="diff-points">Unterschied Punkte</label>
+    <p-inputNumber mode="decimal" [showButtons]="true" inputId="diff-points" [min]="0" styleClass="w-full" class="w-full" >
+    </p-inputNumber>
+  </div>
+
   <p-editor [style]="{'height':'320px'}"  [(ngModel)]="text"></p-editor>
+
+  <ng-template pTemplate="footer">
+    <p-button label="Speichern" icon="pi pi-check"></p-button>
+  </ng-template>
 </p-card>
 
