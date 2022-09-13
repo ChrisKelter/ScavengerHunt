@@ -26,12 +26,17 @@ public sealed class SchnitzelDbContext : IdentityDbContext<ApplicationUser>
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         // Modify models for ex. relationships between models
-        modelBuilder.Entity<ApplicationUser>()
-            .HasOne(u => u.CreateObjectUser)
-            .WithMany()
-            .HasForeignKey(u => u.CreateObjectUserForeignKey)
-            .OnDelete(DeleteBehavior.NoAction);
-
+        modelBuilder.Entity<ApplicationUser>(builder =>
+        {
+            builder.HasOne(u => u.CreateObjectUser)
+                .WithMany()
+                .HasForeignKey(u => u.CreateObjectUserForeignKey)
+                .OnDelete(DeleteBehavior.NoAction);
+            builder
+                .Navigation(u => u.Subject)
+                .AutoInclude();
+        });
+        
         modelBuilder.Entity<ApplicationUser>()
             .HasOne(u => u.UpdateObjectUser)
             .WithMany()

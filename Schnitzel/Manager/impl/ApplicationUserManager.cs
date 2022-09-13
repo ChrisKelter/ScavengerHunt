@@ -69,10 +69,15 @@ public class ApplicationUserManager : IApplicationUserManager
 
     public async Task<ManagerResult> UpdateByDto(ApplicationUser user, UserDto userDto, ApplicationUser currentUser)
     {
+        var subject = await _subjectManager.Load(userDto.SubjectId);
+        if (subject is null) return ManagerResult.Failed("Subject not found");
+        
         user.FirstName = userDto.FirstName;
         user.LastName = userDto.LastName;
         user.Email = userDto.Email;
         user.UpdateObjectUser = currentUser;
+        user.Subject = subject;
+        
         return await Update(user);
     }
 

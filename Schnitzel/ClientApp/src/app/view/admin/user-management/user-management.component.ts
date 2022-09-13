@@ -13,6 +13,9 @@ import {UserRole} from "../../../model/userRole";
 import {UserService} from "../../../service/user.service";
 import {ConfirmationService, MessageService} from "primeng/api";
 import {CustomValidators} from "../../../util/CustomValidators";
+import {Subject} from "../../../model/subject";
+import {SubjectService} from "../../../service/subject.service";
+import {Observable} from "rxjs";
 
 @Component({
   selector: 'app-user-management',
@@ -32,11 +35,13 @@ export class UserManagementComponent implements OnInit {
   userForm: FormGroup;
   editUser: User | undefined;
   selectedRoles: UserRole[] = [];
+  subjects$?: Observable<Subject[]> = this.subjectService.loadAll();
 
 
   constructor(private userService: UserService,
               private confirmationService: ConfirmationService,
               private messageService: MessageService,
+              private subjectService: SubjectService,
               formBuilder: FormBuilder) {
     const controlOptions: AbstractControlOptions = {
       validators: CustomValidators.passwordConfirming()
@@ -52,6 +57,7 @@ export class UserManagementComponent implements OnInit {
       password: [undefined, [Validators.pattern(passwordStrength)]],
       passwordConfirm: [undefined],
       email: [undefined, [Validators.required, Validators.email]],
+      subjectId: [undefined, Validators.required]
     }, controlOptions)
   }
 
