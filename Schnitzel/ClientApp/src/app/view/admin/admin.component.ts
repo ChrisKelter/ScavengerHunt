@@ -46,6 +46,11 @@ export class AdminComponent implements OnInit {
         label: 'Benutzer',
         icon: 'pi pi-user',
         routerLink: 'user',
+      },
+      {
+        label: 'Configuration',
+        icon: 'pi pi-cog',
+        routerLink: 'configuration'
       }
     ]
   }
