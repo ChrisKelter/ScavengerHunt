@@ -25,7 +25,7 @@
 <p-sidebar [(visible)]="sidebars.code" [fullScreen]="true" [baseZIndex]="10000">
   <div class="teamcode-box" *ngIf="team">
     <h1>Teamzugangscode</h1>
-    <qr-code [margin]="0" [size]="256" [value]="team.accessCode"></qr-code>
+    <qr-code [margin]="2" [size]="256" [value]="team.accessCode"></qr-code>
     <h2 class="teamcode">{{team.accessCode}}</h2>
   </div>
 
