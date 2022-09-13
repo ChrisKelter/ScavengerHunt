@@ -6,6 +6,7 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./configuration-management.component.css']
 })
 export class ConfigurationManagementComponent implements OnInit {
+  text = 'test'
 
   constructor() { }
 

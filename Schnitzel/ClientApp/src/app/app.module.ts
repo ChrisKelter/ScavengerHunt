@@ -62,6 +62,7 @@ import {PlaceCardComponent} from './component/place-card/place-card.component';
 import {InputSwitchModule} from "primeng/inputswitch";
 import {ScoreboardComponent} from './component/scoreboard/scoreboard.component';
 import { ConfigurationManagementComponent } from './view/admin/configuration-management/configuration-management.component';
+import {EditorModule} from "primeng/editor";
 
 @NgModule({
   declarations: [
@@ -128,7 +129,8 @@ import { ConfigurationManagementComponent } from './view/admin/configuration-man
     ProgressBarModule,
     SidebarModule,
     TabViewModule,
-    InputSwitchModule
+    InputSwitchModule,
+    EditorModule
   ],
   providers: [
     {provide: PROTECTED_FALLBACK_PAGE_URI, useValue: '/secured'},
