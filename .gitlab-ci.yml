@@ -69,7 +69,7 @@ node-build:
   before_script:
     - 'cd $CLIENT_PATH'
   script:
-    - 'npm audit --production'
+   # - 'npm audit --production'
     - 'npm ci'
     - 'npm run lint'
     - 'npm run build'
