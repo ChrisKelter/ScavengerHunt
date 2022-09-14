@@ -4,7 +4,7 @@
   <label for="subject">Studienrichtung</label>
   <p-dropdown id="subject" name="subject" [options]="(subjects$|async)??[]" [showClear]="false"
               placeholder="Studienrichtung" optionLabel="name" optionValue="id" styleClass="w-full"
-              appendTo="body" (onChange)="loadScoreboard($event.value)" [(ngModel)]="subject"></p-dropdown>
+              appendTo="body" (onChange)="subjectId = $event.value;loadScoreboard()"></p-dropdown>
 </div>
 
 

@@ -14,7 +14,7 @@ import {Observable} from "rxjs";
 export class ScoreboardAdminComponent implements OnInit {
 
   scoreboard: DetailedScoreboardEntry[] = [];
-  subject?: Subject
+  subjectId?: string
   teamInfo?: DetailedScoreboardEntry;
   subjects$: Observable<Subject[]> = this.subjectService.loadAll();
   teamInfoDialog = false;
@@ -24,12 +24,14 @@ export class ScoreboardAdminComponent implements OnInit {
 
   ngOnInit(): void {
     this.hub.updated$.subscribe((subjectId: string) => {
-      console.log("updated: " + subjectId);
+      if(this.subjectId === subjectId)
+        this.loadScoreboard();
     })
   }
 
-  loadScoreboard(subjectId:string) {
-    this.service.getDetailedScoreboard(subjectId).subscribe((scoreboard: DetailedScoreboardEntry[]) => {
+  loadScoreboard() {
+    if(!this.subjectId) return
+    this.service.getDetailedScoreboard(this.subjectId).subscribe((scoreboard: DetailedScoreboardEntry[]) => {
       this.scoreboard = scoreboard;
     });
   }
