@@ -11,15 +11,6 @@
   letter-spacing: 0.2em;
 }
 
-.map-header {
-  height: 40px;
-}
-
-.map {
-  height: calc(100% - 50px);
-  width: 100%;
-}
-
 ::ng-deep .p-sidebar-content{
   height: 100%!important;
 }
