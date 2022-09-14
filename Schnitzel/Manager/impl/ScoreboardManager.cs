@@ -55,12 +55,12 @@ public class ScoreboardManager : IScoreboardManager
             {
                 g.First().Team.Name,
                 Score = g.Sum(c => c.Points),
-                Members = g.First().Team.Members.Select(u => u.UserName)
+                Team = g.First().Team
             }).ToListAsync();
 
         var ranks = CalculateRanks(scores.Select(s => s.Score));
         var scoreboard = scores
-            .Zip(ranks, (s, r) => new DetailedScoreboardEntry(s.Name, s.Score, r, s.Members))
+            .Zip(ranks, (s, r) => new DetailedScoreboardEntry(s.Name, s.Score, r, s.Team.Members.Select(m=>m.UserName)))
             .ToList();
 
 
@@ -87,6 +87,7 @@ public class ScoreboardManager : IScoreboardManager
     private IQueryable<IGrouping<string, PlaceCapture>> ScoreboardQuery(Subject subject) =>
         _contextManager.DbContext.PlaceCapture
             .Where(capture => capture.Team.Subject == subject && capture.Team.Status != TeamStatus.Lobby)
+            .Include(capture => capture.Team.Members)
             .GroupBy(capture => capture.Team.Id)
             .OrderByDescending(g => g.Sum(c => c.Points));
 }

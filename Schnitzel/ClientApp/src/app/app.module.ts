@@ -61,6 +61,7 @@ import {TabViewModule} from "primeng/tabview";
 import {PlaceCardComponent} from './component/place-card/place-card.component';
 import {InputSwitchModule} from "primeng/inputswitch";
 import {ScoreboardComponent} from './component/scoreboard/scoreboard.component';
+import { ScoreboardAdminComponent } from './component/scoreboard-admin/scoreboard-admin.component';
 
 @NgModule({
   declarations: [
@@ -84,7 +85,8 @@ import {ScoreboardComponent} from './component/scoreboard/scoreboard.component';
     SearchingComponent,
     FinishedComponent,
     PlaceCardComponent,
-    ScoreboardComponent
+    ScoreboardComponent,
+    ScoreboardAdminComponent
   ],
   imports: [
     BrowserAnimationsModule,
