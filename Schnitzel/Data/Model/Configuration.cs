@@ -9,6 +9,7 @@ public class Configuration : ITrackingEntity
     public int MinPoints { get; set; }
     public int MaxPoints { get; set; }
     public int DifferencePoints { get; set; }
+    public int MaxPlayers { get; set; }
     public string InactiveChallengeText { get; set; } = "";
     public DateTime CreateObjectDateTime { get; set; } = DateTime.Now;
     public DateTime UpdateObjectDateTime { get; set; } = DateTime.Now; 

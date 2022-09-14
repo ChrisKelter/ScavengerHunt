@@ -3,6 +3,9 @@ import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {Router} from "@angular/router";
 import {TeamService} from "../../../service/team.service";
 import {MessageService} from "primeng/api";
+import {ConfigurationService} from "../../../service/configuration.service";
+import {Configuration} from "../../../model/configuration";
+import {DomSanitizer} from "@angular/platform-browser";
 
 @Component({
   selector: 'app-welcome',
@@ -15,11 +18,14 @@ export class WelcomeComponent implements OnInit {
   createAction: boolean = false;
   joinForm: FormGroup;
   createForm: FormGroup;
+  config?: Configuration;
 
   constructor(private teamService: TeamService,
               private formBuilder: FormBuilder,
               private router: Router,
-              private messageService: MessageService) {
+              private messageService: MessageService,
+              private configService: ConfigurationService,
+              private sanitizer: DomSanitizer) {
     this.joinForm = this.formBuilder.group({
       id: ["", Validators.required]
     });
@@ -31,6 +37,13 @@ export class WelcomeComponent implements OnInit {
 
   ngOnInit(): void {
     this.navigateIfInTeam();
+    this.configService.load().subscribe(c => this.config = c);
+  }
+
+  public get inactiveText() {
+    if (!this.config?.inactiveChallengeText)
+      return this.sanitizer.bypassSecurityTrustHtml("");
+    return this.sanitizer.bypassSecurityTrustHtml(this.config?.inactiveChallengeText);
   }
 
   doJoin(): void {

@@ -2,12 +2,13 @@
   constructor(
     public id: string,
     public active: boolean,
-    minPoints: number,
-    maxPoints: number,
-    differencePoints: number,
-    inactiveChallengeText: string,
-    createObjectDateTime: Date,
-    updateObjectDateTime: Date
+    public minPoints: number,
+    public maxPoints: number,
+    public differencePoints: number,
+    public maxPlayers: number,
+    public inactiveChallengeText: string,
+    public createObjectDateTime: Date,
+    public updateObjectDateTime: Date
   ) {
   }
 }

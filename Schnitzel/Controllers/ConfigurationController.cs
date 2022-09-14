@@ -26,7 +26,7 @@ public class ConfigurationController : ControllerBase
     }
 
     [Authorize(Roles = UserRoles.Admin)]
-    [HttpPost]
+    [HttpPut]
     public async Task<ActionResult> Update([FromBody] Configuration rawConfig)
     {
         var config = await _configurationManager.Load();
