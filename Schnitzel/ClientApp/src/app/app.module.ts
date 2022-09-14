@@ -64,6 +64,7 @@ import {ScoreboardComponent} from './component/scoreboard/scoreboard.component';
 import { ConfigurationManagementComponent } from './view/admin/configuration-management/configuration-management.component';
 import {EditorModule} from "primeng/editor";
 import {ToggleButtonModule} from "primeng/togglebutton";
+import { MapComponent } from './component/map/map.component';
 
 @NgModule({
   declarations: [
@@ -88,7 +89,8 @@ import {ToggleButtonModule} from "primeng/togglebutton";
     FinishedComponent,
     PlaceCardComponent,
     ScoreboardComponent,
-    ConfigurationManagementComponent
+    ConfigurationManagementComponent,
+    MapComponent
   ],
     imports: [
         BrowserAnimationsModule,
