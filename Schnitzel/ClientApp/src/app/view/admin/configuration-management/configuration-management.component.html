@@ -1,0 +1,42 @@
+<p-toast></p-toast>
+<p-card header="Configuration" subheader="Zuletzt geändert: " styleClass="mt-2">
+  <form [formGroup]="configForm" (ngSubmit)="doSaveConfig()">
+    <div class="field">
+      <label for="challenge-status">Challenge Status</label>
+      <p-toggleButton formControlName="active" inputId="challenge-status" onLabel="Challange aktiv" offLabel="Challange inaktiv" onIcon="pi pi-check" offIcon="pi pi-times" [style]="{'width': '100%'}"></p-toggleButton>
+    </div>
+
+
+    <div class="field">
+      <label for="min-points">Min. Punkte</label>
+      <p-inputNumber formControlName="minPoints" mode="decimal" [showButtons]="true" inputId="min-points" [min]="0" styleClass="w-full" class="w-full" >
+      </p-inputNumber>
+    </div>
+
+    <div class="field">
+      <label for="max-points">Min. Punkte</label>
+      <p-inputNumber formControlName="maxPoints" mode="decimal" [showButtons]="true" inputId="max-points" [min]="0" styleClass="w-full" class="w-full" >
+      </p-inputNumber>
+    </div>
+
+    <div class="field">
+      <label for="diff-points">Unterschied Punkte</label>
+      <p-inputNumber formControlName="differencePoints" mode="decimal" [showButtons]="true" inputId="diff-points" [min]="0" styleClass="w-full" class="w-full" >
+      </p-inputNumber>
+    </div>
+
+    <div class="field">
+      <label for="max-players">Max. Spieler pro Team</label>
+      <p-inputNumber formControlName="maxPlayers" mode="decimal" [showButtons]="true" inputId="max-players" [min]="0" styleClass="w-full" class="w-full" >
+      </p-inputNumber>
+    </div>
+
+    <p-editor formControlName="inactiveChallengeText" [style]="{'height':'320px'}"  ></p-editor>
+  </form>
+
+  <ng-template pTemplate="footer">
+    <p-button label="Speichern" icon="pi pi-check" (click)="doSaveConfig()"></p-button>
+  </ng-template>
+
+</p-card>
+

@@ -19,6 +19,9 @@ import {FinishedComponent} from "./view/game/finished/finished.component";
 import {LobbyComponent} from "./view/game/lobby/lobby.component";
 import {PlaceManagementComponent} from "./view/admin/place-management/place-management.component";
 import {SubjectManagementComponent} from "./view/admin/subject-management/subject-management.component";
+import {
+  ConfigurationManagementComponent
+} from "./view/admin/configuration-management/configuration-management.component";
 
 
 const adminRoles: UserRole[] = [
@@ -63,6 +66,7 @@ const routes: Routes = [
       {path: 'place', component: PlaceManagementComponent, data: {roles: adminRoles}},
       {path: 'subject', component: SubjectManagementComponent, data: {roles: adminRoles}},
       {path: 'user', component: UserManagementComponent, data: {roles: adminRoles}},
+      {path: 'configuration', component: ConfigurationManagementComponent, data: {roles: adminRoles}},
     ]
   },
   {path: 'login', component: LoginComponent, canActivate: [PublicGuard]},

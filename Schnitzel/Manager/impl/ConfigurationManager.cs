@@ -21,7 +21,8 @@ public class ConfigurationManager : IConfigurationManager
             Active = false,
             MinPoints = 5,
             MaxPoints = 10,
-            DifferencePoints = 2
+            DifferencePoints = 2,
+            MaxPlayers = 3
         };
         var success =  await Create(configuration);
         if (success.Succeeded) return configuration;
