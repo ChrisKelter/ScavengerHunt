@@ -7,8 +7,10 @@
               appendTo="body" (onChange)="subjectId = $event.value;loadScoreboard()"></p-dropdown>
 </div>
 
-
-<ng-container *ngIf="scoreboard.length<1">
+<ng-container *ngIf="!subjectId">
+  <p>Studienrichtung Auswählen</p>
+</ng-container>
+<ng-container *ngIf="!!subjectId && scoreboard.length<1">
   <p>Es wurden noch keine Punkte verdient</p>
 </ng-container>
 
