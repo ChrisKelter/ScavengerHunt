@@ -1,5 +1,3 @@
-<p-messages></p-messages>
-
 <p-panel class="content-panel" header="Willkommen zum Erstsemestrigentutorium" styleClass="pt-1">
   <ng-container *ngIf="!config?.active">
     <div [innerHTML]="inactiveText"></div>
@@ -9,6 +7,8 @@
     <p>Bei dieser Schnitzeljagd lernst du den Campus Technik besser kennen. </p>
     <p>Bilde mit deinen Kolleg*innen ein Team. Einer von euch muss hier das Team erstellen und die anderen Teilnehmer*innen können dann mit dem automatisch generierten Zugangscode dem Team beitreten.</p>
     <p>Nachdem ihr das Spiel gestartet habt müsst ihr alle Orte der finden. An jedem Ort befindet sich ein QR-Code. Wenn dieser eingescannt wird bekommt ihr Punkte je nachdem wie schnell ihr seid.</p>
+
+    <p-messages></p-messages>
 
     <form [formGroup]="createForm" (ngSubmit)="doCreate()">
       <h2>Team erstellen</h2>
