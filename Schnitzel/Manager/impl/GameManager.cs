@@ -28,11 +28,12 @@ public class GameManager : IGameManager
     private readonly IPlaceCaptureManager _placeCaptureManager;
     private readonly IHubContext<TeamHub, ITeamHub> _teamHub;
     private readonly IHubContext<ScoreboardHub, IScoreboardHub> _scoreboardHub;
+    private readonly IConfigurationManager _configurationManager;
 
 
     public GameManager(ITeamManager teamManager, IContextManager contextManager, ILogger<GameManager> logger,
         IPlaceManager placeManager, IPlaceCaptureManager placeCaptureManager, IHubContext<TeamHub, ITeamHub> teamHub,
-        IHubContext<ScoreboardHub, IScoreboardHub> scoreboardHub)
+        IHubContext<ScoreboardHub, IScoreboardHub> scoreboardHub, IConfigurationManager configurationManager)
     {
         _teamManager = teamManager;
         _contextManager = contextManager;
@@ -41,6 +42,7 @@ public class GameManager : IGameManager
         _placeCaptureManager = placeCaptureManager;
         _teamHub = teamHub;
         _scoreboardHub = scoreboardHub;
+        _configurationManager = configurationManager;
     }
 
 
@@ -49,6 +51,7 @@ public class GameManager : IGameManager
         var team = await _teamManager.Load(user);
         if (team == null) return new NotInTeamError();
         if (team.Status != TeamStatus.Lobby) return new InvalidStatusError();
+        if (await IsInactive()) return new InvalidStatusError();
         team.Status = TeamStatus.Searching;
         var dbResult = await _contextManager.Update(team);
         if (!dbResult.Succeeded)
@@ -65,6 +68,7 @@ public class GameManager : IGameManager
         var team = await _teamManager.Load(user);
         if (team == null) return new NotInTeamError();
         if (team.Status != TeamStatus.Searching) return new InvalidStatusError();
+        if (await IsInactive()) return new InvalidStatusError();
 
         var place = await _placeManager.Load(code);
         if (place == null) return new InvalidCodeError();
@@ -117,4 +121,6 @@ public class GameManager : IGameManager
         var notFound = places.Where(p => found.All(pc => pc.Place != p)).ToList();
         return (found, notFound);
     }
+
+    private async Task<bool> IsInactive() => await _configurationManager.Load() is not { Active: true };
 }
