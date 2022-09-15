@@ -19,17 +19,21 @@ public class TeamManager : ITeamManager
 
     public record NotInTeamError() : ErrorResult<Team>("Your are not in a team");
 
+    public record TeamFullError() : ErrorResult<Team>("Dieses Team ist bereits voll");
+    
     public record DatabaseError() : ErrorResult<Team>("Database error");
 
     private readonly IContextManager _contextManager;
     private readonly IHubContext<TeamHub, ITeamHub> _hub;
     private readonly ILogger<TeamManager> _logger;
+    private readonly IConfigurationManager _configurationManager;
 
-    public TeamManager(IContextManager contextManager, ILogger<TeamManager> logger, IHubContext<TeamHub, ITeamHub> hub)
+    public TeamManager(IContextManager contextManager, ILogger<TeamManager> logger, IHubContext<TeamHub, ITeamHub> hub, IConfigurationManager configurationManager)
     {
         _contextManager = contextManager;
         _logger = logger;
         _hub = hub;
+        _configurationManager = configurationManager;
     }
 
     public async Task<Result<Team>> Create(string teamName, ApplicationUser creator)
@@ -77,6 +81,9 @@ public class TeamManager : ITeamManager
         var team = await _contextManager.DbContext.Team.FirstOrDefaultAsync(t => t.AccessCode == accessCode);
         if (team is null) return new InvalidAccessCodeError();
 
+        var configuration = (await _configurationManager.Load())!;
+        if(team.Members.Count >= configuration.MaxPlayers) return new TeamFullError();
+        
         await LoadSubject(user);
 
         if (team.Subject != user.Subject)
