@@ -118,9 +118,18 @@ public class ScoreboardManagerTest : TestBase
 
     private async Task<ApplicationUser> StartGame(string userName)
     {
+        await SetGameStatus(true);
         var user = (await _userManager.Load(userName))!;
         await _teamManager.Create($"Team of {userName}", user);
         await _gameManager.Start(user);
         return user;
+    }
+    
+    private async Task SetGameStatus(bool active)
+    {
+        var configManager = Scope.ServiceProvider.GetRequiredService<IConfigurationManager>();
+        var configuration = (await configManager.Load())!;
+        configuration.Active = active;
+        await configManager.Update(configuration);
     }
 }

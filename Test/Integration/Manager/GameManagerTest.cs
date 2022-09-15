@@ -30,11 +30,12 @@ public class GameManagerTest : TestBase
 
 
     [SetUp]
-    public void SetupManagerTest()
+    public async Task SetupManagerTest()
     {
         _userManager = Scope.ServiceProvider.GetRequiredService<IApplicationUserManager>();
         _gameManager = Scope.ServiceProvider.GetRequiredService<IGameManager>();
         _teamManager = Scope.ServiceProvider.GetRequiredService<ITeamManager>();
+        await SetGameStatus(true);
     }
 
     [Test]
@@ -48,6 +49,7 @@ public class GameManagerTest : TestBase
         Assert.IsTrue(result.IsSuccess);
         Assert.AreEqual(TeamStatus.Searching, user.Team?.Status);
     }
+    
     
     [Test]
     public async Task StartGameNoTeam()
@@ -86,6 +88,19 @@ public class GameManagerTest : TestBase
     }
 
     [Test]
+    public async Task StartInactiveGame()
+    {
+        await SetGameStatus(false);
+        var user = (await _userManager.Load(MatheUser))!;
+        await _teamManager.Create("team", user);
+
+        var result = await _gameManager.Load(user);
+
+        Assert.IsFalse(result.IsSuccess);
+        Assert.IsInstanceOf<InvalidStatusError>(result);
+    }
+
+    [Test]
     public async Task LoadBeginGameStatus()
     {
         var user1 = (await _userManager.Load(MatheUser))!;
@@ -111,6 +126,20 @@ public class GameManagerTest : TestBase
 
         Assert.IsFalse(result.IsSuccess);
         Assert.IsInstanceOf<InvalidCodeError>(result);
+    }
+    
+  [Test]
+    public async Task SubmitCodeInactiveGame()
+    {
+        var user = (await _userManager.Load(MatheUser))!;
+        await _teamManager.Create("team", user);
+        await _gameManager.Start(user);
+        await SetGameStatus(false);
+
+        var result = await _gameManager.Submit(CommonPlace, user);
+
+        Assert.IsFalse(result.IsSuccess);
+        Assert.IsInstanceOf<InvalidStatusError>(result);
     }
 
     [TestCase(MatheUser, MathePlace)]
@@ -217,6 +246,14 @@ public class GameManagerTest : TestBase
         Assert.IsTrue(pointsA > 0);
         Assert.IsTrue(pointsB > 0);
         Assert.IsTrue(pointsA > pointsB);
+    }
+    
+    private async Task SetGameStatus(bool active)
+    {
+        var configManager = Scope.ServiceProvider.GetRequiredService<IConfigurationManager>();
+        var configuration = (await configManager.Load())!;
+        configuration.Active = active;
+        await configManager.Update(configuration);
     }
     
 }
