@@ -60,6 +60,7 @@ public class ConfigurationManagerTest : TestBase
         config.DifferencePoints = 3;
         config.MaxPoints = 20;
         config.MinPoints = 10;
+        config.MaxPlayers = 4;
         var updateDate = config.UpdateObjectDateTime;
         var createDate = config.CreateObjectDateTime;
         var res = await _configurationManager.Update(config);
@@ -68,6 +69,7 @@ public class ConfigurationManagerTest : TestBase
         Assert.AreEqual(10, config.MinPoints);
         Assert.AreEqual(20, config.MaxPoints);
         Assert.AreEqual(3, config.DifferencePoints);
+        Assert.AreEqual(4, config.MaxPlayers);
         Assert.AreEqual(createDate, config.CreateObjectDateTime);
         Assert.IsTrue(updateDate < config.UpdateObjectDateTime);
         
@@ -78,6 +80,7 @@ public class ConfigurationManagerTest : TestBase
         Assert.AreEqual(config.MaxPoints, loadedConfig.MaxPoints);
         Assert.AreEqual(config.CreateObjectDateTime, loadedConfig.CreateObjectDateTime);
         Assert.AreEqual(config.UpdateObjectDateTime, loadedConfig.UpdateObjectDateTime);
+        Assert.AreEqual(config.MaxPlayers, loadedConfig.MaxPlayers);
     }
 
     [Test]

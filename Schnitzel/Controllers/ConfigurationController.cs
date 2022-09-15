@@ -37,6 +37,7 @@ public class ConfigurationController : ControllerBase
         config.MaxPoints = rawConfig.MaxPoints;
         config.MinPoints = rawConfig.MinPoints;
         config.InactiveChallengeText = rawConfig.InactiveChallengeText;
+        config.MaxPlayers = rawConfig.MaxPlayers;
 
         var res = await _configurationManager.Update(config);
         if (res.Succeeded) return Ok(config);
