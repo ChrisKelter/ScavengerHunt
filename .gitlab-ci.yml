@@ -69,7 +69,7 @@ node-build:
   before_script:
     - 'cd $CLIENT_PATH'
   script:
-    - 'npm audit --production'
+    - 'npx --yes audit-ci --skip-dev -l true --allowlist GHSA-4943-9vgg-gr5r'
     - 'npm ci'
     - 'npm run lint'
     - 'npm run build'

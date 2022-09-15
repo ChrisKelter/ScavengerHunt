@@ -1,22 +1,11 @@
 <p-messages></p-messages>
 
 <p-panel class="content-panel" header="Willkommen zum Erstsemestrigentutorium" styleClass="pt-1">
-  <ng-container>
-    <!--TODO: use description from backend-->
-    <h4>
-      Zeitplan:
-    </h4>
-    <ul>
-      <li> 8 bis ca. 9:30 Uhr: Allgemeine Vorstellung und Begrüßung</li>
-      <li> 10 bis 12 Uhr: Campus-Tour und Kennenlernen in den Kleingruppen, Vorstellung des Studiums durch die Studienvertretungen</li>
-      <li> 12 bis 13 Uhr: Mittagspause</li>
-      <li> 13 bis 14 Uhr: Vorstellung Studienbeauftragte & praktischer Vortrag</li>
-      <li> 14 bis 15 Uhr: Schnitzeljagd</li>
-      <li> Ab 15 Uhr: Gemeinsames Get-Together</li>
-    </ul>
+  <ng-container *ngIf="!config?.active">
+    <div [innerHTML]="inactiveText"></div>
   </ng-container>
 
-  <ng-container>
+  <ng-container *ngIf="config?.active">
     <p>Bei dieser Schnitzeljagd lernst du den Campus Technik besser kennen. </p>
     <p>Bilde mit deinen Kolleg*innen ein Team. Einer von euch muss hier das Team erstellen und die anderen Teilnehmer*innen können dann mit dem automatisch generierten Zugangscode dem Team beitreten.</p>
     <p>Nachdem ihr das Spiel gestartet habt müsst ihr alle Orte der finden. An jedem Ort befindet sich ein QR-Code. Wenn dieser eingescannt wird bekommt ihr Punkte je nachdem wie schnell ihr seid.</p>
