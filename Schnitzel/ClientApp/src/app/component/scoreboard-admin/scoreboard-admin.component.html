@@ -1,0 +1,47 @@
+<h1>Punktestand</h1>
+
+<div class="field w-full">
+  <label for="subject">Studienrichtung</label>
+  <p-dropdown id="subject" name="subject" [options]="(subjects$|async)??[]" [showClear]="false"
+              placeholder="Studienrichtung" optionLabel="name" optionValue="id" styleClass="w-full"
+              appendTo="body" (onChange)="subjectId = $event.value;loadScoreboard()"></p-dropdown>
+</div>
+
+
+<ng-container *ngIf="scoreboard.length<1">
+  <p>Es wurden noch keine Punkte verdient</p>
+</ng-container>
+
+<ng-container *ngIf="scoreboard.length>0">
+  <p-table [value]="scoreboard" responsiveLayout="scroll"  selectionMode="single"  dataKey="name" styleClass="p-datatable-striped">
+
+    <ng-template pTemplate="header">
+      <tr>
+        <th></th>
+        <th pSortableColumn="name">Team
+          <p-sortIcon field="name"></p-sortIcon>
+        </th>
+        <th pSortableColumn="score">Punkte
+          <p-sortIcon field="score"></p-sortIcon>
+        </th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-entry let-index="rowIndex">
+      <tr [pSelectableRow]="teamInfo" (click)="openDialog(entry)">
+        <td><strong>{{entry.rank}}.</strong></td>
+        <td>{{entry.name}}</td>
+        <td>{{entry.score}}</td>
+      </tr>
+    </ng-template>
+  </p-table>
+</ng-container>
+
+
+<p-dialog [(visible)]="teamInfoDialog" [style]="{width: '450px'}" header="Teaminfo" [modal]="true" #dialog
+          styleClass="p-fluid" (onHide)="teamInfo = undefined">
+  <h3>Members:</h3>
+  <ul>
+    <li *ngFor="let member of teamInfo?.members">{{member}}</li>
+  </ul>
+</p-dialog>
