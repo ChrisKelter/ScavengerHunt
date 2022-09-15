@@ -11,6 +11,7 @@ import {ConfigurationService} from "../../../service/configuration.service";
 })
 export class ConfigurationManagementComponent implements OnInit {
   configForm: FormGroup;
+  lastUpdated: any;
 
   constructor(formBuilder: FormBuilder,
               private configService: ConfigurationService,
@@ -28,6 +29,7 @@ export class ConfigurationManagementComponent implements OnInit {
   ngOnInit(): void {
     this.configService.load().subscribe(c => {
       this.configForm.patchValue(c);
+      this.lastUpdated = c.updateObjectDateTime;
     });
   }
 
@@ -36,6 +38,7 @@ export class ConfigurationManagementComponent implements OnInit {
     this.configService.update(newConfig).subscribe(
       c => {
         this.configForm.patchValue(c)
+        this.lastUpdated = c.updateObjectDateTime;
         this.messageService.add({severity:'success', summary: 'Config updated'})
       },
       _ => {

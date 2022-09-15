@@ -1,5 +1,5 @@
 <p-toast></p-toast>
-<p-card header="Configuration" subheader="Zuletzt geändert: " styleClass="mt-2">
+<p-card header="Configuration" subheader="Zuletzt geändert: {{lastUpdated}}" styleClass="mt-2">
   <form [formGroup]="configForm" (ngSubmit)="doSaveConfig()">
     <div class="field">
       <label for="challenge-status">Challenge Status</label>
