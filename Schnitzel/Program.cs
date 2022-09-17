@@ -140,13 +140,29 @@ if (app.Environment.IsDevelopment())
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
+    var logger = services.GetRequiredService<ILogger<Program>>();
     try
     {
-        DbInitializer.Initialize(services).Wait();
+        if (app.Environment.IsDevelopment())
+        {
+            logger.LogInformation("Started database initializer in development env");
+            DbInitializer.Initialize(services).Wait();
+        }
+        else if (app.Environment.IsProduction())
+        {
+            logger.LogInformation("Started database initializer in production env");
+            DbInitializer.InitializeProduction(services).Wait();
+        }
+
+        else
+        {
+            logger.LogError("Undefined environment, database not initialized");
+        }
+        
     }
     catch (Exception e)
     {
-        var logger = services.GetRequiredService<ILogger<Program>>();
+        
         logger.LogError(e, "An error occurred creating the DB");
     }
 

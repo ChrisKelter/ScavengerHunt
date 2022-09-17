@@ -126,5 +126,51 @@ public class DbInitializer
             }
         }
     }
+
+    public static async Task InitializeProduction(IServiceProvider services)
+    {
+        var context = services.GetRequiredService<SchnitzelDbContext>();
+        var logger = services.GetRequiredService<ILogger<DbInitializer>>();
+        var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
+        var subjectManager = services.GetRequiredService<ISubjectManager>();
+        var userManager = services.GetRequiredService<IApplicationUserManager>();
+        
+        // create database only if database does not exit
+        if (!await context.Database.CanConnectAsync())
+        {
+            await context.Database.EnsureCreatedAsync();
+            logger.LogInformation("Initializing database");
+
+            logger.LogInformation("Initializing User Roles");
+            await InitializeRoles(roleManager);
+            
+            logger.LogInformation("Initializing subjects");
+            var informatik = new Subject() { Name = "Informatik" };
+            await subjectManager.Create(informatik);
+
+            logger.LogInformation("Initializing User data");
+            const string password = "Passwd1!";
+            var admin = new ApplicationUser
+            {
+                UserName = "admin",
+                FirstName = "Admin",
+                LastName = "Istrator",
+                Email = "fstv-natwi-technik-oeh@uibk.ac.at",
+                EmailConfirmed = true,
+                Subject = informatik
+            };
+            
+            if ((await userManager.Create(admin, password)).Succeeded)
+            {
+                await userManager.AddToRole(admin, UserRoles.Admin);
+                await userManager.AddToRole(admin, UserRoles.User);
+            }
+            else logger.LogInformation("Could not add admin, user may already exist");
+        }
+        else
+        {
+            logger.LogInformation("Database already exists, no data will be modified or created");
+        }
+    } 
     
 }
