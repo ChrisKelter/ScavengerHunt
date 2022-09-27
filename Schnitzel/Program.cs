@@ -162,8 +162,8 @@ using (var scope = app.Services.CreateScope())
     }
     catch (Exception e)
     {
-        
         logger.LogError(e, "An error occurred creating the DB");
+        throw;
     }
 
     // Initialize storage 
