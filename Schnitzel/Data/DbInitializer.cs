@@ -1,4 +1,6 @@
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Storage;
 using Schnitzel.Data.Model;
 using Schnitzel.Manager;
 
@@ -136,7 +138,8 @@ public class DbInitializer
         var userManager = services.GetRequiredService<IApplicationUserManager>();
         
         // create database only if database does not exit
-        if (!await context.Database.CanConnectAsync())
+        var dbCreator = context.Database.GetService<IRelationalDatabaseCreator>();
+        if (!(await dbCreator.ExistsAsync() && await dbCreator.HasTablesAsync()))
         {
             await context.Database.EnsureCreatedAsync();
             logger.LogInformation("Initializing database");
