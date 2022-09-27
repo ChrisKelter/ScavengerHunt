@@ -62,16 +62,16 @@ public class MailManager : IMailManager
         var callbackUrl =  serverUri + "confirm-email/" + user.Id + "/" + UrlEncoder.Default.Encode(token);
 
         StringBuilder builder = new StringBuilder();
-        builder.Append("Dear " + displayName + "!");
+        builder.Append("Hallo " + displayName + "!");
         builder.Append("<br><br>");
-        builder.Append("Please confirm your account by clicking this link: ");
-        builder.Append("<a href=\"" + callbackUrl + "\">" + callbackUrl + "</a>");
+        builder.Append("Bitte bestätige deinen neuen Account durch klicken auf ");
+        builder.Append("<a href=\"" + callbackUrl + "\"> diesen Link. </a>");
         builder.Append("<br><br>");
-        builder.Append("Please do not answer to this email!");
+        builder.Append("Diese Email wurde automatisch erstellt, bitte nicht antworten!");
 
 
         EmailModel emailModel = new EmailModel(user.FirstName + " " + user.LastName, user.Email,
-            "Confirm your email address", builder.ToString());
+            "[Campus Technik Challange] Neuer Account", builder.ToString());
 
         await SendMail(emailModel);
     }
@@ -83,32 +83,16 @@ public class MailManager : IMailManager
         var callbackUrl = serverUri + "reset-password/" + user.Id + "/" + UrlEncoder.Default.Encode(token);
 
         StringBuilder builder = new StringBuilder();
-        builder.Append("Dear " + displayName + "!");
+        builder.Append("Hallo " + displayName + "!");
         builder.Append("<br><br>");
-        builder.Append("Please visit this link to reset your password ");
-        builder.Append("<a href=\"" + callbackUrl + "\">" + callbackUrl + "</a>");
+        builder.Append("<a href=\"" + callbackUrl + "\">Klicke hier</a> um dein Kennwort zu ändern.");
         builder.Append("<br><br>");
-        builder.Append("Ignore this email, if you do not intend to reset your password.");
+        builder.Append("Ignoriere diese Email, wenn du dein Kennwort nicht ändern willst.<br>");
+        builder.Append("Diese Email wurde automatisch erstellt, bitte nicht antworten!");
 
 
         EmailModel emailModel = new EmailModel(user.FirstName + " " + user.LastName, user.Email,
-            "Reset Password", builder.ToString());
-
-        await SendMail(emailModel);
-    }
-
-    public async Task SendFeedbackMail(string feedback, ApplicationUser? user)
-    {
-        var encodedFeedback = HttpUtility.HtmlEncode(feedback).Replace("\n", "<br/>");
-        var username = user == null ? "an anonymous user" : $"{user.FirstName} {user.LastName} ({user.UserName})";
-
-        var content = $@"
-<h1>New Feedback submitted by {username}</h1>
-<blockquote>
- <p>{encodedFeedback}</p>
-</blockquote>
-";
-        var emailModel = new EmailModel(_senderName, _senderEmail, "New Feedback Received", content);
+            "[Campus Technik Challange] Kennwort ändern", builder.ToString());
 
         await SendMail(emailModel);
     }
