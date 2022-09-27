@@ -65,13 +65,13 @@ public class MailManager : IMailManager
         builder.Append("Hallo " + displayName + "!");
         builder.Append("<br><br>");
         builder.Append("Bitte bestätige deinen neuen Account durch klicken auf ");
-        builder.Append("<a href=\"" + callbackUrl + "\"> diesen Link. </a>");
+        builder.Append("<a href=\"" + callbackUrl + "\"> diesen Link</a>.");
         builder.Append("<br><br>");
         builder.Append("Diese Email wurde automatisch erstellt, bitte nicht antworten!");
 
 
         EmailModel emailModel = new EmailModel(user.FirstName + " " + user.LastName, user.Email,
-            "[Campus Technik Challange] Neuer Account", builder.ToString());
+            "[Ersti-Tutorium] Neuer Account", builder.ToString());
 
         await SendMail(emailModel);
     }
@@ -92,7 +92,7 @@ public class MailManager : IMailManager
 
 
         EmailModel emailModel = new EmailModel(user.FirstName + " " + user.LastName, user.Email,
-            "[Campus Technik Challange] Kennwort ändern", builder.ToString());
+            "[Ersti-Tutorium] Kennwort ändern", builder.ToString());
 
         await SendMail(emailModel);
     }
