@@ -1,0 +1,9 @@
+<h3>Wir freuen uns über Feedback zum Tutorium im Allgemeinen und insbesondere auch zur Schnitzeljagd 😄</h3>
+<form (ngSubmit)="submitFeedback(feedback.value)">
+  <span class="p-float-label mt-4">
+    <textarea id="feedback-input" class="w-12" [autoResize]="true" pInputTextarea #feedback></textarea>
+    <label for="feedback-input">Dein Feedback an uns</label>
+</span>
+  <button pButton icon="pi pi-send" label="Senden" type="submit" class="w-12 mt-2" [disabled]="feedback.value.length<1"></button>
+</form>
+<p-messages></p-messages>
