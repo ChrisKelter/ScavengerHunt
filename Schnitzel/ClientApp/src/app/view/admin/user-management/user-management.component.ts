@@ -24,7 +24,7 @@ import {Observable} from "rxjs";
   providers: [ConfirmationService, MessageService]
 })
 export class UserManagementComponent implements OnInit {
-  @ViewChild('user_table') userTable?: Table;
+    @ViewChild('user_table') userTable?: Table;
   users: User[] = [];
   loading = true;
   user: User | undefined;

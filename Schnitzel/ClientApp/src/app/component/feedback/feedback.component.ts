@@ -1,6 +1,7 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ViewChild} from '@angular/core';
 import {FeedbackService} from "../../service/feedback.service";
 import {MessageService} from "primeng/api";
+import {Table} from "primeng/table";
 
 @Component({
   selector: 'app-feedback',
@@ -9,16 +10,18 @@ import {MessageService} from "primeng/api";
   providers: [MessageService]
 })
 export class FeedbackComponent {
-  private loading = false;
+  loading = false;
 
   constructor(private feedbackService: FeedbackService, private messageService: MessageService) {
   }
 
-  submitFeedback(value: string) {
-    if (value.length < 1) return;
+  submitFeedback(input: HTMLTextAreaElement) {
+    if (input.value.length < 3) return;
     this.loading = true;
-    this.feedbackService.submit(value).subscribe(() => {
+    this.feedbackService.submit(input.value).subscribe(() => {
       this.messageService.add({severity: 'success', summary: 'Gesendet', detail: 'Vielen Dank für dein Feedback!'});
+      console.log(input.value);
+      input.value = '';
       this.loading = false;
     }, err => {
       console.error(err)
