@@ -57,9 +57,9 @@ public class MailManager : IMailManager
     public async Task SendEmailConfirmationMail(ApplicationUser user, string token)
     {
         var serverUri = _httpContextAccessor.HttpContext?.Request.GetUri().ToString() ?? "unknown";
-        
+
         var displayName = user.FirstName + " " + user.LastName;
-        var callbackUrl =  serverUri + "confirm-email/" + user.Id + "/" + UrlEncoder.Default.Encode(token);
+        var callbackUrl = serverUri + "confirm-email/" + user.Id + "/" + UrlEncoder.Default.Encode(token);
 
         StringBuilder builder = new StringBuilder();
         builder.Append("Hallo " + displayName + "!");
@@ -94,6 +94,21 @@ public class MailManager : IMailManager
         EmailModel emailModel = new EmailModel(user.FirstName + " " + user.LastName, user.Email,
             "[Ersti-Tutorium] Kennwort ändern", builder.ToString());
 
+        await SendMail(emailModel);
+    }
+
+    public async Task SendFeedbackMail(string feedback, ApplicationUser? user)
+    {
+        var encodedFeedback = HttpUtility.HtmlEncode(feedback).Replace("\n", "<br/>");
+        var username = user == null ? "an anonymous user" : $"{user.FirstName} {user.LastName} ({user.UserName})";
+
+        var content = $@"
+<h1>New Feedback submitted by {username}</h1>
+<blockquote>
+ <p>{encodedFeedback}</p>
+</blockquote>
+";
+        var emailModel = new EmailModel(_senderName, _senderEmail, "New Feedback Received", content);
         await SendMail(emailModel);
     }
 }

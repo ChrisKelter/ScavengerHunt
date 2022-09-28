@@ -30,6 +30,7 @@ builder.Services.AddScoped<IPlacePointsManager, PlacePointsManager>();
 builder.Services.AddScoped<IPlaceCaptureManager, PlaceCaptureManager>();
 builder.Services.AddScoped<IGameManager, GameManager>();
 builder.Services.AddScoped<IScoreboardManager, ScoreboardManager>();
+builder.Services.AddScoped<IFeedbackManager, FeedbackManager>();
 
 
 builder.Services.AddControllersWithViews();
