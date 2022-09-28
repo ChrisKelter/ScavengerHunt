@@ -58,7 +58,7 @@ public class MailManager : IMailManager
     {
         var serverUri = _httpContextAccessor.HttpContext?.Request.GetUri().ToString() ?? "unknown";
 
-        var displayName = user.FirstName + " " + user.LastName;
+        var displayName = DisplayName(user);
         var callbackUrl = serverUri + "confirm-email/" + user.Id + "/" + UrlEncoder.Default.Encode(token);
 
         StringBuilder builder = new StringBuilder();
@@ -79,7 +79,7 @@ public class MailManager : IMailManager
     public async Task SendPasswordResetMail(ApplicationUser user, string token)
     {
         var serverUri = _httpContextAccessor.HttpContext?.Request.GetUri().ToString() ?? "unknown";
-        var displayName = user.FirstName + " " + user.LastName;
+        var displayName = DisplayName(user);
         var callbackUrl = serverUri + "reset-password/" + user.Id + "/" + UrlEncoder.Default.Encode(token);
 
         StringBuilder builder = new StringBuilder();
@@ -97,13 +97,13 @@ public class MailManager : IMailManager
         await SendMail(emailModel);
     }
 
-    public async Task SendFeedbackMail(string feedback, ApplicationUser? user)
+    public async Task SendFeedbackMail(string feedback, ApplicationUser user)
     {
         var encodedFeedback = HttpUtility.HtmlEncode(feedback).Replace("\n", "<br/>");
-        var username = user == null ? "an anonymous user" : $"{user.FirstName} {user.LastName} ({user.UserName})";
+        var displayName = DisplayName(user);
 
         var content = $@"
-<h1>New Feedback submitted by {username}</h1>
+<h1>New Feedback submitted by {displayName}</h1>
 <blockquote>
  <p>{encodedFeedback}</p>
 </blockquote>
@@ -111,4 +111,7 @@ public class MailManager : IMailManager
         var emailModel = new EmailModel(_senderName, _senderEmail, "New Feedback Received", content);
         await SendMail(emailModel);
     }
+    
+    private static string DisplayName(ApplicationUser user) =>
+        HttpUtility.HtmlEncode(user.FirstName + " " + user.LastName);
 }

@@ -44,7 +44,7 @@ const routes: Routes = [
     children: [
       {path: '', component: WelcomeComponent},
       {path: 'welcome', component: WelcomeComponent},
-      {path: 'feedback', component: FinishedComponent},
+      {path: 'feedback', component: FeedbackComponent},
     ],
   },
   {
