@@ -23,6 +23,7 @@ import {ScoreboardAdminComponent} from "./component/scoreboard-admin/scoreboard-
 import {
   ConfigurationManagementComponent
 } from "./view/admin/configuration-management/configuration-management.component";
+import {FeedbackComponent} from "./component/feedback/feedback.component";
 
 
 const adminRoles: UserRole[] = [
@@ -43,6 +44,7 @@ const routes: Routes = [
     children: [
       {path: '', component: WelcomeComponent},
       {path: 'welcome', component: WelcomeComponent},
+      {path: 'feedback', component: FeedbackComponent},
     ],
   },
   {

@@ -26,6 +26,11 @@ export class SecuredComponent implements OnInit {
         visible: this.isAdmin
       },
       {
+        label: 'Feedback',
+        icon: 'pi pi-fw pi-comment',
+        routerLink: '/secured/feedback',
+      },
+      {
         label: 'Abmelden',
         icon: 'pi pi-fw pi-sign-out',
         command: () => {
