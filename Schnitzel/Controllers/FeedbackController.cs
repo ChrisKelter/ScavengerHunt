@@ -18,9 +18,7 @@ public class FeedbackController : ControllerBase
         _userManager = userManager;
         _feedbackManager = feedbackManager;
     }
-
-
-    [Authorize(Roles = Admin)]
+    
     [HttpPost]
     public async Task Submit(FeedbackRequest request)
     {
