@@ -100,7 +100,7 @@ public class MailManager : IMailManager
     public async Task SendFeedbackMail(string feedback, ApplicationUser user)
     {
         var encodedFeedback = HttpUtility.HtmlEncode(feedback).Replace("\n", "<br/>");
-        var displayName = DisplayName(user);
+        var displayName = DisplayName(user) + " (" + user.Subject.Name + ")";
 
         var content = $@"
 <h1>New Feedback submitted by {displayName}</h1>
