@@ -36,7 +36,7 @@ public class MailManager : IMailManager
     {
         MimeMessage mimeMessage = new MimeMessage();
         mimeMessage.From.Add(new MailboxAddress(_senderName, _senderEmail));
-        mimeMessage.To.Add(new MailboxAddress(emailModel.RecipientName, emailModel.RecipientEmail));
+        mimeMessage.Bcc.AddRange(emailModel.Recipients.Select(x => new MailboxAddress(x.Name, x.Email)));
         mimeMessage.Subject = emailModel.Subject;
         mimeMessage.Body = new TextPart(TextFormat.Html)
         {
@@ -111,7 +111,7 @@ public class MailManager : IMailManager
         var emailModel = new EmailModel(_senderName, _senderEmail, "New Feedback Received", content);
         await SendMail(emailModel);
     }
-    
+
     private static string DisplayName(ApplicationUser user) =>
         HttpUtility.HtmlEncode(user.FirstName + " " + user.LastName);
 }

@@ -9,4 +9,5 @@ public interface ITeamManager
     Task<Result> Leave(ApplicationUser user);
     Task<Team?> Load(ApplicationUser user);
     Task JoinHub(ApplicationUser user, string connectionId);
+    Task<Result> MessageTeam(string teamId, string message, string subject);
 }

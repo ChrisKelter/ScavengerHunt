@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Schnitzel.Controllers.Dto;
+using Schnitzel.Data.Model;
 using Schnitzel.Manager;
 
 namespace Schnitzel.Controllers;
@@ -65,6 +66,18 @@ public class TeamController : ControllerBase
         var result = await _teamManager.Join(request.AccessCode, user);
         return result.IsSuccess ? new TeamResponseDto(result.Value) : BadRequest(result.Reason);
     }
+    
+    /// <summary>
+    /// Join a team. 
+    /// </summary>
+    /// <param name="request">Sends an email to all members of a team</param>
+    [HttpPost]
+    [Authorize(Roles = UserRoles.Admin)]
+    public async Task<ActionResult> MessageTeam(TeamMessageRequest request)
+    {
+        var result = await _teamManager.MessageTeam(request.TeamId, request.Message, request.Subject);
+        return result.IsSuccess ? Ok() : BadRequest(result.Reason);
+    }
 
     /// <summary>
     /// Leave the current team.
@@ -77,3 +90,5 @@ public class TeamController : ControllerBase
         return result.IsSuccess ? Ok() : BadRequest(result.Reason);
     }
 }
+
+public record TeamMessageRequest(string TeamId, string Message, string Subject);
