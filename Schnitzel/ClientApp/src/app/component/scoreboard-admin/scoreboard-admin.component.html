@@ -40,10 +40,11 @@
 </ng-container>
 
 
-<p-dialog [(visible)]="teamInfoDialog" [style]="{width: '450px'}" header="Teaminfo" [modal]="true" #dialog
+<p-dialog [(visible)]="teamInfoDialog" [style]="{width: '450px'}" [header]="'Team '+ teamInfo?.name" [modal]="true" #dialog
           styleClass="p-fluid" (onHide)="teamInfo = undefined">
   <h3>Members:</h3>
   <ul>
     <li *ngFor="let member of teamInfo?.members">{{member}}</li>
   </ul>
+  <app-team-mail [teamId]="teamInfo?.teamId"></app-team-mail>
 </p-dialog>

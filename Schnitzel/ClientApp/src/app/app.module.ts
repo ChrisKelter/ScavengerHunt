@@ -67,6 +67,7 @@ import {ToggleButtonModule} from "primeng/togglebutton";
 import { MapComponent } from './component/map/map.component';
 import { ScoreboardAdminComponent } from './component/scoreboard-admin/scoreboard-admin.component';
 import { FeedbackComponent } from './component/feedback/feedback.component';
+import { TeamMailComponent } from './component/team-mail/team-mail.component';
 
 @NgModule({
   declarations: [
@@ -94,7 +95,8 @@ import { FeedbackComponent } from './component/feedback/feedback.component';
     ScoreboardAdminComponent,
     ConfigurationManagementComponent,
     MapComponent,
-    FeedbackComponent
+    FeedbackComponent,
+    TeamMailComponent
   ],
     imports: [
         BrowserAnimationsModule,

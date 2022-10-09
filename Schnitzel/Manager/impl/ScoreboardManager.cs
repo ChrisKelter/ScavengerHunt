@@ -60,7 +60,8 @@ public class ScoreboardManager : IScoreboardManager
 
         var ranks = CalculateRanks(scores.Select(s => s.Score));
         var scoreboard = scores
-            .Zip(ranks, (s, r) => new DetailedScoreboardEntry(s.Name, s.Score, r, s.Team.Members.Select(m=>m.UserName)))
+            .Zip(ranks, (s, r) => new DetailedScoreboardEntry(s.Name, s.Score, r,
+                s.Team.Members.Select(m => $"{m.UserName} - {m.FirstName} {m.LastName} - {m.Email}"), s.Team.Id))
             .ToList();
 
 

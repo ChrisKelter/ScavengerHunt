@@ -71,7 +71,7 @@ public class TeamController : ControllerBase
     /// Join a team. 
     /// </summary>
     /// <param name="request">Sends an email to all members of a team</param>
-    [HttpPost]
+    [HttpPost("message")]
     [Authorize(Roles = UserRoles.Admin)]
     public async Task<ActionResult> MessageTeam(TeamMessageRequest request)
     {
