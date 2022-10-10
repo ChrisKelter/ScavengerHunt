@@ -113,7 +113,7 @@ public class ScoreboardManagerTest : TestBase
         Assert.AreEqual(1, scoreBoardEntries.Count);
         Assert.AreEqual(user.Team!.Name, scoreBoardEntries.Single().Name);
         Assert.IsTrue(scoreBoardEntries.Single().Score > 0);
-        Assert.IsTrue(scoreBoardEntries.Any(entry => entry.Members.Any(m => m == userName)));
+        Assert.IsTrue(scoreBoardEntries.Any(entry => entry.Members.Any(m => m.Contains(userName))));
     }
 
     private async Task<ApplicationUser> StartGame(string userName)
