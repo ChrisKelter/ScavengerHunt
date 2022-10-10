@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
 using Schnitzel.Data.Model;
 using Schnitzel.Hubs;
+using Schnitzel.Manager.Model;
 using static Schnitzel.Manager.ResultExtensions;
 
 namespace Schnitzel.Manager.impl;
@@ -20,20 +21,25 @@ public class TeamManager : ITeamManager
     public record NotInTeamError() : ErrorResult<Team>("Your are not in a team");
 
     public record TeamFullError() : ErrorResult<Team>("Dieses Team ist bereits voll");
-    
+
+    public record TeamNotFoundError() : ErrorResult<Team>("Dieses Team existiert nicht");
+
     public record DatabaseError() : ErrorResult<Team>("Database error");
 
     private readonly IContextManager _contextManager;
     private readonly IHubContext<TeamHub, ITeamHub> _hub;
     private readonly ILogger<TeamManager> _logger;
     private readonly IConfigurationManager _configurationManager;
+    private readonly IMailManager _mailManager;
 
-    public TeamManager(IContextManager contextManager, ILogger<TeamManager> logger, IHubContext<TeamHub, ITeamHub> hub, IConfigurationManager configurationManager)
+    public TeamManager(IContextManager contextManager, ILogger<TeamManager> logger, IHubContext<TeamHub, ITeamHub> hub,
+        IConfigurationManager configurationManager, IMailManager mailManager)
     {
         _contextManager = contextManager;
         _logger = logger;
         _hub = hub;
         _configurationManager = configurationManager;
+        _mailManager = mailManager;
     }
 
     public async Task<Result<Team>> Create(string teamName, ApplicationUser creator)
@@ -82,8 +88,8 @@ public class TeamManager : ITeamManager
         if (team is null) return new InvalidAccessCodeError();
 
         var configuration = (await _configurationManager.Load())!;
-        if(team.Members.Count >= configuration.MaxPlayers) return new TeamFullError();
-        
+        if (team.Members.Count >= configuration.MaxPlayers) return new TeamFullError();
+
         await LoadSubject(user);
 
         if (team.Subject != user.Subject)
@@ -158,6 +164,20 @@ public class TeamManager : ITeamManager
 
         await _hub.Groups.AddToGroupAsync(connectionId, team.Id);
         _logger.LogInformation("{} joined team hub for team {} ({})", user.UserName, team.Name, team.Id);
+    }
+
+    public async Task<Result> MessageTeam(string teamId, string message, string subject)
+    {
+        var team = await _contextManager.DbContext.Team.FirstOrDefaultAsync(t => t.Id == teamId);
+        if (team is null) return new TeamNotFoundError();
+
+        var recipients = team.Members.Select(u =>
+            new MailAddress(u.Email, $"{u.FirstName} {u.LastName}")
+        );
+        
+        var email = new EmailModel(recipients, subject, message);
+        await _mailManager.SendMail(email);
+        return Success();
     }
 
     private bool IsNameTaken(string teamName)

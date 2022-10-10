@@ -29,6 +29,10 @@ export class TeamService extends AbstractApiService {
     return this.apiService.delete<boolean>(this.endpoint());
   }
 
+  sendMessage(subject: string, message: string, teamId: string): Observable<void> {
+    return this.apiService.post<void>(this.endpoint(`/message`), {subject, message, teamId});
+  }
+
   public joinHub(): Observable<any> {
     return this.signalrService.connectionId$.pipe(
       filter(id => id != ""),

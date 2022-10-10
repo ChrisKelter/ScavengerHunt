@@ -2,16 +2,23 @@
 
 public class EmailModel
 {
-    public string RecipientEmail { get; set; }
-    public string RecipientName { get; set; }
+    public IEnumerable<MailAddress> Recipients;
     public string Subject { get; set; }
     public string Body { get; set; }
 
     public EmailModel(string recipientName, string recipientEmail, string subject, string body)
     {
-        RecipientEmail = recipientEmail;
-        RecipientName = recipientName;
+        Recipients = new List<MailAddress> { new(recipientName,recipientEmail) };
+        Subject = subject;
+        Body = body;
+    }
+
+    public EmailModel(IEnumerable<MailAddress> recipients, string subject, string body)
+    {
+        Recipients = recipients;
         Subject = subject;
         Body = body;
     }
 }
+
+public record MailAddress(string Email, string Name);
