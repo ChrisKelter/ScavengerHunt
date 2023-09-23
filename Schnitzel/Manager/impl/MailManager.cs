@@ -35,8 +35,6 @@ public class MailManager : IMailManager
     public async Task SendMail(EmailModel emailModel)
     {
         MimeMessage mimeMessage = new MimeMessage();
-        Console.WriteLine(_senderName);
-        Console.WriteLine(_senderEmail);
         mimeMessage.From.Add(new MailboxAddress(_senderName, _senderEmail));
         mimeMessage.Bcc.AddRange(emailModel.Recipients.Select(x => new MailboxAddress(x.Name, x.Email)));
         mimeMessage.Subject = emailModel.Subject;
