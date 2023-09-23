@@ -8,7 +8,7 @@ public class EmailModel
 
     public EmailModel(string recipientName, string recipientEmail, string subject, string body)
     {
-        Recipients = new List<MailAddress> { new(recipientName,recipientEmail) };
+        Recipients = new List<MailAddress> { new(recipientEmail,recipientName) };
         Subject = subject;
         Body = body;
     }
