@@ -1,4 +1,4 @@
-export class milestone {
+export class Milestone {
   constructor(
     public id: string,
     public active: boolean,

@@ -13,6 +13,7 @@ public class ApplicationUser : IdentityUser, ITrackingEntity
     /// <value>Gets and Sets the LastName</value>
     public string LastName { get; set; } = null!;
     /// <value>Gets and Sets the time of the creation of the user</value>
+    /// 
     public DateTime CreateObjectDateTime { get; set; } = DateTime.Now;
     /// <value>Gets and Sets the time of the last update of the user</value>
     public DateTime UpdateObjectDateTime { get; set; } = DateTime.Now;
@@ -29,7 +30,7 @@ public class ApplicationUser : IdentityUser, ITrackingEntity
 
     public Team? Team {get; set;}
     public Subject Subject { get; set; } = new();
-    
+
     public override bool Equals(object? obj)
     {
         // If the passed object is null

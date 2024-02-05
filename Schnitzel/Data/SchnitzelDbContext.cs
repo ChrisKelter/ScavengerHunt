@@ -7,8 +7,7 @@ namespace Schnitzel.Data;
 
 public sealed class SchnitzelDbContext : IdentityDbContext<ApplicationUser>
 {
-    public SchnitzelDbContext(DbContextOptions<SchnitzelDbContext> options)
-        : base(options)
+    public SchnitzelDbContext(DbContextOptions<SchnitzelDbContext> options) : base(options)
     {
         ChangeTracker.StateChanged += OnEntityStateChanged;
     }
@@ -23,8 +22,12 @@ public sealed class SchnitzelDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<PlacePoints> PlacePoints { get; set; } = null!;
     public DbSet<Subject> Subject { get; set; } = null!;
 
+    public DbSet<Milestone> Milestone { get; set; } = null!;
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        
+        
         // Modify models for ex. relationships between models
         modelBuilder.Entity<ApplicationUser>(builder =>
         {
@@ -36,7 +39,19 @@ public sealed class SchnitzelDbContext : IdentityDbContext<ApplicationUser>
                 .Navigation(u => u.Subject)
                 .AutoInclude();
         });
-        
+
+        // Modify models for ex. relationships between models
+        modelBuilder.Entity<ApplicationUser>(builder =>
+        {
+            builder.HasOne(u => u.CreateObjectUser)
+                .WithMany()
+                .HasForeignKey(u => u.CreateObjectUserForeignKey)
+                .OnDelete(DeleteBehavior.NoAction);
+            builder
+                .Navigation(u => u.Subject)
+                .AutoInclude();
+        });
+
         modelBuilder.Entity<ApplicationUser>()
             .HasOne(u => u.UpdateObjectUser)
             .WithMany()
