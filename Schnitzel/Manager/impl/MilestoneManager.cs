@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using Schnitzel.Data.Model;
+using Schnitzel.Data.Model.MilestoneModels;
 using System.Xml.Linq;
 
 

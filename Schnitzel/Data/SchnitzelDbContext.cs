@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Schnitzel.Data.Model;
+using Schnitzel.Data.Model.MilestoneModels;
 
 namespace Schnitzel.Data;
 
