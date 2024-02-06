@@ -32,6 +32,7 @@ builder.Services.AddScoped<IGameManager, GameManager>();
 builder.Services.AddScoped<IScoreboardManager, ScoreboardManager>();
 builder.Services.AddScoped<IFeedbackManager, FeedbackManager>();
 builder.Services.AddScoped<IMilestoneManager, MilestoneManager>();
+builder.Services.AddScoped<IUserMilestoneManager, UserMilestoneManager>();
 
 
 builder.Services.AddControllersWithViews();
@@ -44,6 +45,8 @@ if (builder.Environment.IsDevelopment())
         options.UseSqlite("Data Source=schnitzel.db"));
     builder.Services.AddSwaggerGen(options =>
         {
+            options.SwaggerDoc("v1", new OpenApiInfo { Title = "Schitzel Backend", Version = "v1" });
+            
             var jwtSecurityScheme = new OpenApiSecurityScheme
             {
                 Scheme = "bearer",
@@ -134,7 +137,10 @@ if (!app.Environment.IsDevelopment())
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
-    app.UseSwaggerUI();
+    app.UseSwaggerUI(option =>
+    {
+        option.SwaggerEndpoint("/swagger/v1/swagger.json", "Schnitzel Backend");
+    });
     app.UseHttpsRedirection();
 }
 

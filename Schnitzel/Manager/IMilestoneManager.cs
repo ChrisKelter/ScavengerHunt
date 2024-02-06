@@ -1,6 +1,6 @@
 ﻿using System.Security.Claims;
 using Schnitzel.Controllers.Dto;
-using Schnitzel.Data.Model.MilestoneModels;
+using Schnitzel.Data.Model;
 using Schnitzel.Manager.impl;
 
 namespace Schnitzel.Manager;

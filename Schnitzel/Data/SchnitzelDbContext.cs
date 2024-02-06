@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Schnitzel.Data.Model;
-using Schnitzel.Data.Model.MilestoneModels;
+using Schnitzel.Manager;
 
 namespace Schnitzel.Data;
 
@@ -24,6 +24,8 @@ public sealed class SchnitzelDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<Subject> Subject { get; set; } = null!;
 
     public DbSet<Milestone> Milestone { get; set; } = null!;
+
+    public DbSet<UserMilestone> UserMilestone { get; set; } = null!;
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

@@ -31,7 +31,7 @@ public class DbInitializer
         var configurationManager = services.GetRequiredService<IConfigurationManager>();
         var placePointManager = services.GetRequiredService<IPlacePointsManager>();
         var milestoneManager = services.GetRequiredService<IMilestoneManager>();
-
+        var userMilestoneManager = services.GetRequiredService<IUserMilestoneManager>();
 
         await context.Database.EnsureDeletedAsync();
         await context.Database.EnsureCreatedAsync();
@@ -42,22 +42,23 @@ public class DbInitializer
 
         // Add Seeding here
         logger.LogInformation("Initializing subjects");
-        var mathematik = new Subject() { Name = "Mathematik1" };
-        var informatik = new Subject() { Name = "Informatik1" };
-        var physik = new Subject() { Name = "Physik1" };
-        var lehramt = new Subject() { Name = "Lehramt1" };
-        var test = new Subject() { Name = "test" };
+        var mathematik = new Subject() { Name = "Mathematik" };
+        var informatik = new Subject() { Name = "Informatik" };
+        var physik = new Subject() { Name = "Physik" };
+        var lehramt = new Subject() { Name = "Lehramt" };
         await subjectManager.Create(mathematik);
         await subjectManager.Create(informatik);
         await subjectManager.Create(physik);
         await subjectManager.Create(lehramt);
-        await subjectManager.Create(test);
 
 
         // Add Seeding here
         logger.LogInformation("Initializing milestone subjects");
-        var milestone = new Milestone() { Points=5,
-                                          Description="this is a test" };
+        var milestone = new Milestone() 
+        { Points=5,
+          Description="this is a test",
+          Title= "philosopher's stone"
+        };
         await milestoneManager.Create(milestone);
 
 
