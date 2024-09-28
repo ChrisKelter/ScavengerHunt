@@ -53,7 +53,7 @@ export class AdminComponent implements OnInit {
         routerLink: 'scoreboard',
       },
       {
-        label: 'Configuration',
+        label: 'Konfiguration',
         icon: 'pi pi-cog',
         routerLink: 'configuration'
       }

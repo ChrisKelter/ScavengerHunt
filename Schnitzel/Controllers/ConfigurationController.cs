@@ -43,4 +43,12 @@ public class ConfigurationController : ControllerBase
         if (res.Succeeded) return Ok(config);
         return BadRequest();
     }
+
+    [Authorize(Roles = UserRoles.Admin)]
+    [HttpDelete]
+    public async Task<ActionResult> ResetGame()
+    {
+        await _configurationManager.ResetGame();
+        return Ok();
+    }
 }

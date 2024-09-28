@@ -1,5 +1,6 @@
 <p-toast></p-toast>
-<p-card header="Configuration" subheader="Zuletzt geändert: {{lastUpdated}}" styleClass="mt-2">
+<p-confirmDialog [style]="{width: '50vw'}"></p-confirmDialog>
+<p-card header="Konfiguration" subheader="Zuletzt geändert: {{lastUpdated}}" styleClass="mt-2">
   <form [formGroup]="configForm" (ngSubmit)="doSaveConfig()">
     <div class="field">
       <label for="challenge-status">Challenge Status</label>
@@ -36,6 +37,7 @@
 
   <ng-template pTemplate="footer">
     <p-button label="Speichern" icon="pi pi-check" (click)="doSaveConfig()"></p-button>
+    <p-button label="Schnitzeljagd zurücksetzen" icon="pi pi-exclamation-triangle" styleClass="p-button-danger" class="ml-1" (click)="doResetGame()"></p-button>
   </ng-template>
 
 </p-card>

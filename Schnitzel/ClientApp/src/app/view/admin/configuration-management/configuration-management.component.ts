@@ -7,7 +7,7 @@ import {ConfigurationService} from "../../../service/configuration.service";
   selector: 'app-configuration-management',
   templateUrl: './configuration-management.component.html',
   styleUrls: ['./configuration-management.component.css'],
-  providers: [MessageService]
+  providers: [MessageService, ConfirmationService]
 })
 export class ConfigurationManagementComponent implements OnInit {
   configForm: FormGroup;
@@ -15,7 +15,8 @@ export class ConfigurationManagementComponent implements OnInit {
 
   constructor(formBuilder: FormBuilder,
               private configService: ConfigurationService,
-              private messageService: MessageService) {
+              private messageService: MessageService,
+              private confirmationService: ConfirmationService) {
     this.configForm = formBuilder.group({
       active: [undefined],
       minPoints: [undefined],
@@ -45,6 +46,24 @@ export class ConfigurationManagementComponent implements OnInit {
         this.messageService.add({severity: 'error', summary: 'Failed to save config'})
       }
     )
+  }
+
+  doResetGame(): void {
+    this.confirmationService.confirm({
+      message: 'Wollen Sie die Schnitzeljagd wirklich zurücksetzen? Alles bis auf die Plätze und Administratoren wird gelöscht und kann nicht rückgängig gemacht werden.',
+      header: 'Bestätigung Schnitzeljagd zurücksetzen',
+      icon: 'pi pi-info-circle',
+      accept: () => {
+        this.configService.resetGame().subscribe({
+          next: () => {
+            this.messageService.add({severity: 'success', summary: 'Schnitzeljagd erfolgreich zurückgesetzt'})
+          },
+          error: () => {
+            this.messageService.add({severity: 'error', summary: 'Zurücksetzen fehlgeschlagen. Wenden Sie sich bitte an den Systementwickler!'})
+          }
+        })
+      }
+    });
   }
 
 }
