@@ -59,7 +59,7 @@ public class ConfigurationManager : IConfigurationManager
         }
         
         // Remove all place capture (reset statistics)
-        var placeCaptures = await _contextManager.DbContext.PlacePoints.ToListAsync();
+        var placeCaptures = await _contextManager.DbContext.PlaceCapture.ToListAsync();
         foreach (var placeCapture in placeCaptures)
         {
             await _contextManager.Remove(placeCapture);
