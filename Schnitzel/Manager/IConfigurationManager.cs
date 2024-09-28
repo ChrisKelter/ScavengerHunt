@@ -18,4 +18,14 @@ public interface IConfigurationManager
     /// <param name="configuration">to update</param>
     /// <returns>ManagerResult which gives information if the operation was successful or not</returns>
     public Task<ManagerResult> Update(Configuration configuration);
+
+    /// <summary>
+    /// Resets the entire game
+    /// 1. Removes all place Points entries (count begins with max. value of config)
+    /// 2. Removes all scanned places
+    /// 3. Removes all teams
+    /// 4. Removes all users that do not have the admin role
+    /// </summary>
+    /// <returns></returns>
+    public Task ResetGame();
 }

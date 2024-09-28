@@ -19,4 +19,8 @@ export class ConfigurationService extends AbstractApiService {
   public update(config: Configuration): Observable<Configuration> {
     return this.apiService.put(this.endpoint(), config);
   }
+
+  public resetGame(): Observable<void> {
+    return this.apiService.delete(this.endpoint());
+  }
 }
