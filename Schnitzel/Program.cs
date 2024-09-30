@@ -92,7 +92,7 @@ builder.Services.Configure<IdentityOptions>(options =>
     options.ClaimsIdentity.RoleClaimType = JwtClaimNames.Roles;
 
     // configure SignIn options
-    options.SignIn.RequireConfirmedEmail = true;
+    options.SignIn.RequireConfirmedEmail = false;
 
     options.Password.RequireNonAlphanumeric = false;
     options.Password.RequiredLength = 8;
